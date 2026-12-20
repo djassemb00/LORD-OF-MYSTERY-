@@ -7,3 +7,5 @@ pluginManagement {
 }
 
 rootProject.name = "LORD-OF-MYSTERY"
+
+include(":wasteland-android")

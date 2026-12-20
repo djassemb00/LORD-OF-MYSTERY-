@@ -1,0 +1,70 @@
+package com.arena.wasteland
+
+import org.json.JSONObject
+
+internal data class PackedPassage(val id: String, val name: String, val source: String)
+internal data class StoryPack(val startId: String, val passages: Map<String, PackedPassage>) {
+    private val byName = passages.values.groupBy { it.name }
+
+    fun blockedHint(id: String, initial: Map<String, Int>): String {
+        val source = passages.getValue(id).source
+        if (StoryCommands.evaluate(source, initial) == null) {
+            val names = MACROS.findAll(source).map { it.groupValues[1] }.distinct().take(12).toList()
+            return if (names.isEmpty()) "Unsupported or malformed command syntax."
+                else "Cannot run this command sequence. Commands present: ${names.joinToString(", ")}."
+        }
+        return "Unsupported formatting or link target. No state change was applied."
+    }
+
+    fun staticPassage(id: String, initial: Map<String, Int> = emptyMap()): StaticPassage? {
+        val result = StoryCommands.evaluate(passages.getValue(id).source, initial) ?: return null
+        val source = result.text
+        // Don't expose choices hidden by macros, setters, or other Twine markup.
+        if (listOf("<<", ">>", "{{", "@@", "[img[", "''", "//", "``", "^^", "~~")
+                .any { source.contains(it, ignoreCase = true) }) return null
+        val choices = mutableListOf<StoryChoice>()
+        var unsupported = false
+        val text = LINKS.replace(source) { match ->
+            val raw = match.groupValues[1]
+            val operator = listOf("->", "<-", "|").filter { raw.contains(it) }
+            val delimiter = operator.singleOrNull()
+            val parts = delimiter?.let { raw.split(it) } ?: listOf(raw)
+            val label = if (delimiter == "<-") parts.last() else parts.first()
+            val name = if (delimiter == "<-") parts.first() else parts.last()
+            val target = byName[name.trim()]?.singleOrNull()
+            if (operator.size > 1 || parts.size > 2 || target == null || label.isBlank() || raw.contains('<') && delimiter != "<-") {
+                unsupported = true
+            } else {
+                choices += StoryChoice(label.trim(), target.id)
+            }
+            ""
+        }.trim()
+        if (unsupported || text.contains("[[") || text.contains("]]") || text.contains('<')) return null
+        return StaticPassage(text, choices, result.variables, result.meters)
+    }
+
+    companion object {
+        private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
+        private val LINKS = Regex("\\[\\[([^\\[\\]\\n]+)\\]\\]")
+        fun parse(source: String): StoryPack {
+            val root = JSONObject(source)
+            require(root.getInt("schema_version") == 1) { "Unsupported story pack version" }
+            require(root.getString("format") == "SugarCube") { "Expected a SugarCube story pack" }
+            val entries = root.getJSONArray("passages")
+            val passages = buildMap {
+                repeat(entries.length()) { index ->
+                    val item = entries.getJSONObject(index)
+                    val id = item.getString("id")
+                    require(id.isNotBlank() && !containsKey(id)) { "Invalid or duplicate passage ID" }
+                    put(id, PackedPassage(id, item.getString("name"), item.getString("source")))
+                }
+            }
+            val start = root.getString("start_id")
+            require(passages.containsKey(start)) { "Missing start passage" }
+            return StoryPack(start, passages)
+        }
+    }
+}
+
+internal data class StoryChoice(val label: String, val targetId: String)
+internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>)
