@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -77,14 +78,16 @@ internal fun StoryImagePreview(image: StoryImage, assets: Uri?) {
         return
     }
     val resolver = LocalContext.current.contentResolver
-    val status by produceState<ImageStatus>(ImageStatus.Loading, assets, image.path) {
-        value = ImageStatus.Loading
-        value = withContext(Dispatchers.IO) {
-            try {
-                resolver.findStoryAsset(assets, image.path, "img", "image/")?.let { resolver.decodeStoryImage(it) }
-                    ?.let { ImageStatus.Ready(it) } ?: ImageStatus.Missing
-            } catch (_: Exception) {
-                ImageStatus.Missing
+    val status by key(assets, image.path) {
+        produceState<ImageStatus>(ImageStatus.Loading) {
+            value = ImageStatus.Loading
+            value = withContext(Dispatchers.IO) {
+                try {
+                    resolver.findStoryAsset(assets, image.path, "img", "image/")?.let { resolver.decodeStoryImage(it) }
+                        ?.let { ImageStatus.Ready(it) } ?: ImageStatus.Missing
+                } catch (_: Exception) {
+                    ImageStatus.Missing
+                }
             }
         }
     }
@@ -105,14 +108,16 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
         return
     }
     val context = LocalContext.current
-    val (resolved, uri) by produceState<Pair<Boolean, Uri?>>(false to null, assets, paths) {
-        value = false to null
-        val selected = withContext(Dispatchers.IO) {
-            try {
-                paths.firstNotNullOfOrNull { context.contentResolver.findStoryAsset(assets, it, "audio", "audio/") }
-            } catch (_: Exception) { null }
+    val (resolved, uri) by key(assets, paths) {
+        produceState<Pair<Boolean, Uri?>>(false to null) {
+            value = false to null
+            val selected = withContext(Dispatchers.IO) {
+                try {
+                    paths.firstNotNullOfOrNull { context.contentResolver.findStoryAsset(assets, it, "audio", "audio/") }
+                } catch (_: Exception) { null }
+            }
+            value = true to selected
         }
-        value = true to selected
     }
     if (!resolved) {
         Text("Finding audio file: ${cue.track}")

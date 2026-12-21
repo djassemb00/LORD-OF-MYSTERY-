@@ -209,3 +209,9 @@ wait_for_label 'Change Assets folder' up >/dev/null
 tap_label 'Check imported route' down
 wait_for_label 'Smoke fixture image' down >/dev/null
 echo 'Saved story and asset permissions survive an app restart.'
+
+# Confirm a selected folder with a missing file reports a different error from no selection.
+adb shell rm /sdcard/Download/WastelandSmokeAssets/img/smoke.png
+tap_label 'Return to entry' up
+tap_label 'Check imported route' down
+wait_for_label 'Image unavailable: Smoke fixture image' down >/dev/null
