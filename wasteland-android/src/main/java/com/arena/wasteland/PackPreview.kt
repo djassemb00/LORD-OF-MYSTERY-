@@ -22,7 +22,7 @@ import android.os.Looper
 private val storyReader = Executors.newSingleThreadExecutor()
 private const val MAX_PACK_BYTES = 12 * 1024 * 1024
 
-private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>)
+private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>, val strings: Map<String, String>)
 
 private val demoPack = StoryPack("1", listOf(
     PackedPassage("1", "Engine check", "<<set \$points to 1>>[[Advance the clock|Result][\$points += 2]]"),
@@ -53,6 +53,7 @@ internal fun PackPreview() {
     var pack by remember { mutableStateOf<StoryPack?>(null) }
     var id by remember { mutableStateOf("") }
     var entryVariables by remember { mutableStateOf(StoryCommands.initialClock) }
+    var storyStrings by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var fieldValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var popupDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
     var history by remember { mutableStateOf<List<PreviewSnapshot>>(emptyList()) }
@@ -61,6 +62,7 @@ internal fun PackPreview() {
         id = target
         entryVariables = next.initialVariables
         fieldValues = emptyMap()
+        storyStrings = emptyMap()
         history = emptyList()
         popupDialog = null
     }
@@ -113,12 +115,13 @@ internal fun PackPreview() {
                 history.lastOrNull()?.let { previous ->
                     entryVariables = previous.integers
                     fieldValues = previous.fields
+                    storyStrings = previous.strings
                     id = previous.id
                     history = history.dropLast(1)
                 }
             }, enabled = history.isNotEmpty()) { Text("Previous passage") }
             Text(currentPack.passages.getValue(id).name)
-            val passage = remember(currentPack, id, entryVariables, fieldValues) { currentPack.staticPassage(id, entryVariables, fieldValues) }
+            val passage = remember(currentPack, id, entryVariables, fieldValues, storyStrings) { currentPack.staticPassage(id, entryVariables, fieldValues, storyStrings) }
             if (passage == null) Text(currentPack.blockedHint(id, entryVariables))
             else {
                 val clock = passage.variables
@@ -149,7 +152,7 @@ internal fun PackPreview() {
                     TextButton(onClick = {
                         val view = currentPack.popupView(popup.passage, passage.variables)
                         // The enclosing passage is replayed on state change; reject changes it would overwrite.
-                        val compatible = view != null && currentPack.staticPassage(id, view.variables)
+                        val compatible = view != null && currentPack.staticPassage(id, view.variables, fieldValues, storyStrings)
                             ?.variables == view.variables
                         if (compatible && view != null) {
                             entryVariables = view.variables
@@ -165,14 +168,15 @@ internal fun PackPreview() {
                         confirmButton = { TextButton(onClick = { popupDialog = null }) { Text("Close") } })
                 }
                 passage.actions.forEach { action ->
-                    TextButton(onClick = { entryVariables = action.variables }, enabled = action.variables != passage.variables) {
+                    TextButton(onClick = { entryVariables = action.variables; storyStrings = action.strings }, enabled = action.variables != passage.variables || action.strings != passage.strings) {
                         Text(action.displayLabel())
                     }
                 }
                 passage.choices.forEach { choice ->
                     TextButton(onClick = {
-                        history = (history + PreviewSnapshot(id, entryVariables, fieldValues)).takeLast(32)
+                        history = (history + PreviewSnapshot(id, entryVariables, fieldValues, storyStrings)).takeLast(32)
                         entryVariables = choice.entryVariables
+                        storyStrings = choice.strings
                         id = choice.targetId
                     }) { Text(choice.label) }
                 }

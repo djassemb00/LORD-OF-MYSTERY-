@@ -44,8 +44,8 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         return PopupView(view.text, view.variables)
     }
 
-    fun staticPassage(id: String, initial: Map<String, Int> = emptyMap(), inputs: Map<String, String> = emptyMap()): StaticPassage? {
-        val result = StoryCommands.evaluate(passages.getValue(id).source, initial) ?: return null
+    fun staticPassage(id: String, initial: Map<String, Int> = emptyMap(), inputs: Map<String, String> = emptyMap(), strings: Map<String, String> = emptyMap()): StaticPassage? {
+        val result = StoryCommands.evaluate(passages.getValue(id).source, initial, strings) ?: return null
         val markup = projectStoryMarkup(result.text) ?: return null
         val source = markup.text
         // Don't expose choices hidden by macros, setters, or other Twine markup.
@@ -56,28 +56,28 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         val text = LINKS.replace(source) { match ->
             val raw = match.groupValues[1]
             val setter = match.groups[2]?.value
-            val nextVariables = if (setter == null) result.variables
+            val next = if (setter == null) result
                 else if (setter.contains('<') || setter.contains('>')) null
-                else StoryCommands.evaluate("<<set $setter>>", result.variables)?.variables
+                else StoryCommands.evaluate("<<set $setter>>", result.variables, result.strings)
             val operator = listOf("->", "<-", "|").filter { raw.contains(it) }
             val delimiter = operator.singleOrNull()
             val parts = delimiter?.let { raw.split(it) } ?: listOf(raw)
             val label = if (delimiter == "<-") parts.last() else parts.first()
             val name = if (delimiter == "<-") parts.first() else parts.last()
             val target = byName[name.trim()]?.singleOrNull()
-            if (operator.size > 1 || parts.size > 2 || target == null || nextVariables == null || label.isBlank() || raw.contains('<') && delimiter != "<-") {
+            if (operator.size > 1 || parts.size > 2 || target == null || next == null || label.isBlank() || raw.contains('<') && delimiter != "<-") {
                 unsupported = true
             } else {
-                choices += StoryChoice(label.trim(), target.id, nextVariables)
+                choices += StoryChoice(label.trim(), target.id, next.variables, next.strings)
             }
             ""
         }.trim()
         if (unsupported || text.contains("[[") || text.contains("]]") || text.contains('<')) return null
         val displayText = INLINE_VALUE.replace(text) { match ->
             val key = match.groupValues[1]
-            inputs[key] ?: result.variables[key]?.toString() ?: match.value
+            inputs[key] ?: result.variables[key]?.toString() ?: result.strings[key] ?: match.value
         }.replace("&emsp;", " ")
-        return StaticPassage(displayText, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals)
+        return StaticPassage(displayText, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals, result.strings)
     }
 
     companion object {
@@ -109,7 +109,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
     }
 }
 
-internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>)
-internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>)
+internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>, val strings: Map<String, String>)
+internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>, val strings: Map<String, String>)
 
 internal data class PopupView(val text: String, val variables: Map<String, Int>)

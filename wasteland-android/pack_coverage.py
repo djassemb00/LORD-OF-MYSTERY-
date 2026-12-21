@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-SUPPORTED_NAMES = {'set', 'if', 'elseif', 'else', 'print', 'button', 'IncTime', 'showmeter', 'updatemeter', 'audio', 'textbox', 'linkreplace'}
+SUPPORTED_NAMES = {'set', 'if', 'elseif', 'else', 'print', 'button', 'IncTime', 'showmeter', 'updatemeter', 'audio', 'textbox', 'linkreplace', 'SetDay'}
 
 
 def summarize(pack):

@@ -2,7 +2,7 @@ package com.arena.wasteland
 
 internal data class StoryMeter(val current: Int, val max: Int)
 internal data class StoryAudioCue(val track: String?, val volume: Double = 1.0, val loop: Boolean = false)
-internal data class StoryAction(val label: String, val variables: Map<String, Int>, val updatedSlots: Set<String> = emptySet())
+internal data class StoryAction(val label: String, val variables: Map<String, Int>, val updatedSlots: Set<String> = emptySet(), val strings: Map<String, String> = emptyMap())
 internal data class StoryReveal(val label: String, val content: String)
 internal data class StoryPopup(val label: String, val title: String, val passage: String)
 internal data class StoryField(val key: String, val default: String)
@@ -12,7 +12,8 @@ internal data class CommandResult(
     val fields: List<StoryField> = emptyList(),
     val actions: List<StoryAction> = emptyList(),
     val popups: List<StoryPopup> = emptyList(),
-    val reveals: List<StoryReveal> = emptyList()
+    val reveals: List<StoryReveal> = emptyList(),
+    val strings: Map<String, String> = emptyMap()
 )
 
 /** Strict integer-only subset. No JavaScript evaluation or side effects outside the returned state. */
@@ -32,6 +33,8 @@ internal object StoryCommands {
     private val textbox = Regex("""textbox\s+(['"])\$([A-Za-z_]\w*)\1\s+(['"])([^'"\r\n]*)\3""")
     private val printVariable = Regex("""\$([A-Za-z_]\w*)""")
     private val command = Regex("""<<((?:(?!<<|>>)[\s\S])*)>>""")
+    private val stringAssignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(['"])([^'"<>,\r\n]*)\2""")
+    private val setDay = Regex("""SetDay\s+(\d+)""")
     private val assignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(-?\d+)""")
     private val adjustment = Regex("""\$([A-Za-z_]\w*)\s*(\+=|-=)\s*(-?\d+)""")
     private val increment = Regex("""\$([A-Za-z_]\w*)\s*(\+\+|--)""")
@@ -70,11 +73,18 @@ internal object StoryCommands {
         return false
     }
 
-    private fun applySet(part: String, variables: MutableMap<String, Int>, active: Boolean): Boolean {
+    private fun applySet(part: String, variables: MutableMap<String, Int>, strings: MutableMap<String, String>, active: Boolean): Boolean {
+        stringAssignment.matchEntire(part)?.let { match ->
+            if (active) {
+                variables.remove(match.groupValues[1])
+                strings[match.groupValues[1]] = match.groupValues[3]
+            }
+            return true
+        }
         assignment.matchEntire(part)?.let { match ->
             val (name, raw) = match.destructured
             val value = raw.toIntOrNull() ?: return false
-            if (active) variables[name] = value
+            if (active) { strings.remove(name); variables[name] = value }
             return true
         }
         val adjustmentMatch = adjustment.matchEntire(part)
@@ -115,7 +125,7 @@ internal object StoryCommands {
         return true
     }
 
-    fun evaluate(rawSource: String, initial: Map<String, Int>): CommandResult? {
+    fun evaluate(rawSource: String, initial: Map<String, Int>, initialStrings: Map<String, String> = emptyMap()): CommandResult? {
         // A synthetic command is internal to this evaluator and cannot be injected by a pack.
         if (rawSource.contains("__previewAction") || rawSource.contains("__previewReveal")) return null
         val definitions = mutableListOf<ActionDefinition>()
@@ -155,6 +165,7 @@ internal object StoryCommands {
         var hasEntryEffect = false
         val entryConstants = mutableSetOf<String>()
         val variables = initial.toMutableMap()
+        val strings = initialStrings.toMutableMap()
         val meters = mutableMapOf<String, StoryMeter>()
         val audio = mutableListOf<StoryAudioCue>()
         val fields = linkedMapOf<String, StoryField>()
@@ -188,7 +199,22 @@ internal object StoryCommands {
                         val constant = assignment.matchEntire(statement)
                         if (constant == null || stack.isNotEmpty()) hasEntryEffect = true
                         else entryConstants += constant.groupValues[1]
-                        if (!applySet(statement, variables, active)) return null
+                        if (!applySet(statement, variables, strings, active)) return null
+                    }
+                }
+                body.startsWith("SetDay ") -> {
+                    hasEntryEffect = true
+                    val day = setDay.matchEntire(body)?.groupValues?.get(1)?.toIntOrNull() ?: return null
+                    if (day !in 1..365) return null
+                    if (active) {
+                        val startDays = listOf(0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334)
+                        val month = startDays.indexOfLast { it < day }
+                        val date = day - startDays[month]
+                        val suffix = when (date) { 1, 21, 31 -> "st"; 2, 22 -> "nd"; 3, 23 -> "rd"; else -> "th" }
+                        val weekday = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")[day % 7]
+                        val monthName = listOf("Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")[month]
+                        strings["DateDescription"] = "$weekday, $monthName $date$suffix"
+                        variables.putAll(mapOf("SunriseHour" to 6, "SunriseMinute" to 0, "SunsetHour" to 18, "SunsetMinute" to 0))
                     }
                 }
                 body.startsWith("IncTime ") || body.startsWith("IncTime\t") -> {
@@ -229,7 +255,7 @@ internal object StoryCommands {
                 }
                 body.startsWith("print ") -> {
                     val match = printVariable.matchEntire(body.removePrefix("print ").trim()) ?: return null
-                    if (active) text.append(variables[match.groupValues[1]] ?: return null)
+                    if (active) text.append(variables[match.groupValues[1]]?.toString() ?: strings[match.groupValues[1]] ?: return null)
                 }
                 body.startsWith("if ") || body.startsWith("elseif ") -> {
                     val alternative = body.startsWith("elseif ")
@@ -269,10 +295,10 @@ internal object StoryCommands {
             }
             if (command.replace(statements, "").isNotBlank() ||
                 command.findAll(statements).any { !actionCommand.matches(it.groupValues[1].trim()) }) return null
-            val next = evaluate(statements, variables) ?: return null
+            val next = evaluate(statements, variables, strings) ?: return null
             if (entryConstants.any { next.variables[it] != variables[it] }) return null
-            StoryAction(label, next.variables, updatedSlots)
+            StoryAction(label, next.variables, updatedSlots, next.strings)
         }
-        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups, reveals)
+        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups, reveals, strings.toMap())
     }
 }

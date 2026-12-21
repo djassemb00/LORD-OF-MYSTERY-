@@ -60,5 +60,17 @@ class OriginalOpeningTest {
         val summary = requireNotNull(pack.staticPassage(money.targetId, money.entryVariables, mapOf("name" to "Tester")))
         assertEquals(100, summary.variables["gunpowder"])
         assertTrue(summary.text.contains("Tester"))
+        val finish = summary.choices.single { it.label == "Finish" }
+        val tower = requireNotNull(pack.staticPassage(finish.targetId, finish.entryVariables, strings = finish.strings))
+        assertEquals(8, tower.variables["CurHr"])
+        assertEquals(53, tower.variables["CurMn"])
+        assertEquals("Monday, Jan. 1st", tower.strings["DateDescription"])
+        assertEquals("Clean Clothes", tower.strings["equipedarmour"])
+        assertEquals("Shoes", tower.strings["equipedfootwear"])
+        val onward = tower.choices.single()
+        val questIntro = requireNotNull(pack.staticPassage(onward.targetId, onward.entryVariables, strings = onward.strings))
+        assertEquals(1, questIntro.variables["questfindparents"])
+        assertEquals(1, questIntro.variables["questtowercpu"])
+        assertEquals("Clean Clothes", questIntro.strings["equipedarmour"])
     }
 }
