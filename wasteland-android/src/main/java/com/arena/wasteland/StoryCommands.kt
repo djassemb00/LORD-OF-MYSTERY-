@@ -33,6 +33,7 @@ internal object StoryCommands {
     private val textbox = Regex("""textbox\s+(['"])\$([A-Za-z_]\w*)\1\s+(['"])([^'"\r\n]*)\3""")
     private val printVariable = Regex("""\$([A-Za-z_]\w*)""")
     private val command = Regex("""<<((?:(?!<<|>>)[\s\S])*)>>""")
+    private val clampedLoss = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+Math\.clamp\(\s*\$([A-Za-z_]\w*)\s*-=\s*(\d+)\s*,\s*0\s*,\s*\$([A-Za-z_]\w*)\s*\)""")
     private val stringAssignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(['"])([^'"<>,\r\n]*)\2""")
     private val setDay = Regex("""SetDay\s+(\d+)""")
     private val assignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(-?\d+)""")
@@ -73,7 +74,40 @@ internal object StoryCommands {
         return false
     }
 
+    private fun splitStatements(source: String): List<String>? {
+        val result = mutableListOf<String>()
+        var start = 0
+        var depth = 0
+        var quote: Char? = null
+        source.forEachIndexed { index, ch ->
+            if (quote != null) {
+                if (ch == quote) quote = null
+            } else when (ch) {
+                '\'', '"' -> quote = ch
+                '(' -> depth++
+                ')' -> if (--depth < 0) return null
+                ',' -> if (depth == 0) {
+                    result += source.substring(start, index)
+                    start = index + 1
+                }
+            }
+        }
+        if (depth != 0 || quote != null) return null
+        result += source.substring(start)
+        return result
+    }
+
     private fun applySet(part: String, variables: MutableMap<String, Int>, strings: MutableMap<String, String>, active: Boolean): Boolean {
+        clampedLoss.matchEntire(part)?.let { match ->
+            val (name, source, amount, maximum) = match.destructured
+            if (name != source) return false
+            val loss = amount.toIntOrNull() ?: return false
+            if (!active) return true
+            val current = variables[name] ?: return false
+            val cap = variables[maximum]?.takeIf { it >= 0 } ?: return false
+            variables[name] = (current.toLong() - loss).coerceIn(0L, cap.toLong()).toInt()
+            return true
+        }
         stringAssignment.matchEntire(part)?.let { match ->
             if (active) {
                 variables.remove(match.groupValues[1])
@@ -193,7 +227,7 @@ internal object StoryCommands {
                     if (active) activeActions += index
                 }
                 body.startsWith("set ") -> {
-                    val assignments = body.removePrefix("set ").split(',')
+                    val assignments = splitStatements(body.removePrefix("set ")) ?: return null
                     for (part in assignments) {
                         val statement = part.trim()
                         val constant = assignment.matchEntire(statement)

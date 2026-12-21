@@ -83,4 +83,13 @@ class StoryChoiceTest {
         assertEquals(mapOf("thsystem" to 1), before)
         assertNull(pack("<<IncTime 5 minutes>>").popupView("Start", StoryCommands.initialClock))
     }
+    @Test fun handlesClampedPrologueHealthLossOnlyWhenFollowingTheChoice() {
+        val vars = mapOf("health" to 15, "maxHealth" to 100)
+        val source = "[[Next][\$inmenu to 0, \$health to Math.clamp(\$health -= 20, 0, \$maxHealth)]]"
+        val view = requireNotNull(pack(source).staticPassage("1", vars))
+        assertEquals(15, view.variables["health"])
+        assertEquals(0, view.choices.single().entryVariables["health"])
+        assertEquals(0, view.choices.single().entryVariables["inmenu"])
+        assertNull(pack("[[Next][\$health to Math.clamp(\$other -= 20, 0, \$maxHealth)]]").staticPassage("1", vars))
+    }
 }
