@@ -159,3 +159,5 @@ bash wasteland-android/smoke-test.sh path/to/debug.apk \
 The script copies only the two original media files needed for the opening, asks you to select the local folder, and checks image rendering and playback state before continuing to character creation. Confirm audible output on the device separately.
 
 The [API 35 smoke run for `601c172`](https://github.com/djassemb00/LORD-OF-MYSTERY-/actions/runs/50841506638) passed in airplane mode. It covers synthetic image loading, the missing-image label, audio start and return from the background, and reuse of document grants after process restart. It does not certify playback of the original files.
+
+For a phone-only UI acceptance walkthrough, see [the Arabic offline checklist](ANDROID_OFFLINE_CHECK_AR.md).
