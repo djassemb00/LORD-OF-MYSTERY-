@@ -81,9 +81,11 @@ internal fun PackPreview() {
         error?.let { Text(it) }
         pack?.let { currentPack ->
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
-            OutlinedTextField(lookup, { lookup = it }, label = { Text("Passage ID") }, singleLine = true)
+            if (currentPack !== demoPack) {
+                OutlinedTextField(lookup, { lookup = it }, label = { Text("Passage ID") }, singleLine = true)
             TextButton(onClick = { start(currentPack, lookup.trim()) }, enabled = lookup.trim() in currentPack.passages) {
                 Text("Open passage")
+            }
             }
             TextButton(onClick = { start(currentPack) }) { Text("Return to entry") }
             TextButton(onClick = {
