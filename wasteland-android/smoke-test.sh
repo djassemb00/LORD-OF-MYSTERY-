@@ -29,7 +29,7 @@ find_label() {
 import re, sys
 from xml.etree import ElementTree as ET
 for node in ET.fromstring(sys.stdin.read()).iter("node"):
-    text = node.get("text", "")
+    text = node.get("text", "") or node.get("content-desc", "")
     if (sys.argv[2] == "contains" and sys.argv[1] in text) or text == sys.argv[1]:
         coords = list(map(int, re.findall(r"\d+", node.get("bounds", ""))))
         if len(coords) == 4 and coords[2] > coords[0] and coords[3] > coords[1]:
@@ -112,3 +112,27 @@ wait_for_label 'Picked story' down >/dev/null
 tap_label 'Check imported route' down
 wait_for_label 'Document picker import verified.' down >/dev/null
 echo 'Document picker, JSON decoder and imported navigation verified.'
+
+# Generate a small valid PNG without fetching or packaging original game media.
+fixture=$(mktemp)
+python3 - "$fixture" <<'PYPNG'
+import struct, sys, zlib
+
+def chunk(kind, data):
+    return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
+
+with open(sys.argv[1], 'wb') as out:
+    out.write(b'\x89PNG\r\n\x1a\n')
+    out.write(chunk(b'IHDR', struct.pack('>IIBBBBB', 2, 2, 8, 2, 0, 0, 0)))
+    out.write(chunk(b'IDAT', zlib.compress((b'\x00' + b'\x2a\x8f\x80' * 2) * 2)))
+    out.write(chunk(b'IEND', b''))
+PYPNG
+adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/img
+adb push "$fixture" /sdcard/Download/WastelandSmokeAssets/img/smoke.png
+rm -f "$fixture"
+tap_label 'Select Assets folder' up
+tap_label 'WastelandSmokeAssets' down
+tap_label 'Use this folder'
+tap_label 'Allow'
+wait_for_label 'Smoke fixture image' down >/dev/null
+echo 'Android folder selection and native image rendering verified.'

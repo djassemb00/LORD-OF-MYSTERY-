@@ -4,6 +4,6 @@
   "start_id": "start",
   "passages": [
     {"id": "start", "name": "Picked story", "source": "[[Check imported route|Result][$points to 3]]"},
-    {"id": "result", "name": "Result", "source": "<<if $points is 3>>Document picker import verified.<</if>>"}
+    {"id": "result", "name": "Result", "source": "<img src=\"Assets/img/smoke.png\" alt=\"Smoke fixture image\"><<if $points is 3>>Document picker import verified.<</if>>"}
   ]
 }

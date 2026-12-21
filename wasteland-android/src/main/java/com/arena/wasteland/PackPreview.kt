@@ -82,8 +82,8 @@ internal fun PackPreview() {
     }
     var lookup by remember { mutableStateOf("") }
     var assetsRoot by remember { mutableStateOf<Uri?>(null) }
-    val chooseAssets = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) assetsRoot = uri
+    val chooseAssets = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) result.data?.data?.let { assetsRoot = it }
     }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -131,7 +131,10 @@ internal fun PackPreview() {
         error?.let { Text(it) }
         pack?.let { currentPack ->
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
-            if (currentPack !== demoPack) TextButton(onClick = { chooseAssets.launch(assetsRoot) }) {
+            if (currentPack !== demoPack) TextButton(onClick = { chooseAssets.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+                putExtra(DocumentsContract.EXTRA_INITIAL_URI, assetsRoot
+                    ?: Uri.parse("content://com.android.providers.downloads.documents/root/downloads"))
+            }) }) {
                 Text(if (assetsRoot == null) "Select Assets folder" else "Change Assets folder")
             }
             if (currentPack !== demoPack) {
