@@ -40,20 +40,24 @@ internal object StoryCommands {
     private val assignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(-?\d+)""")
     private val adjustment = Regex("""\$([A-Za-z_]\w*)\s*(\+=|-=)\s*(-?\d+)""")
     private val increment = Regex("""\$([A-Za-z_]\w*)\s*(\+\+|--)""")
-    private val condition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|gte|lte|gt|lt|===|!==|==|!=|>=|<=|>|<)\s+(-?\d+)""")
+    private val condition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|gte|lte|gt|lt|===|!==|==|!=|>=|<=|>|<)\s+(-?\d+|\$[A-Za-z_]\w*)""")
     private data class ActionDefinition(val label: String, val statements: String, val updatedSlots: Set<String>)
     private data class Frame(val parentActive: Boolean, var matched: Boolean, var inElse: Boolean = false)
 
     private val stringCondition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|===|!==|==|!=)\s+(['"])([^'"<>\r\n]*)\3""")
-    private data class Comparison(val name: String, val operator: String, val right: Int? = null, val text: String? = null)
+    private data class Comparison(val name: String, val operator: String, val right: Int? = null, val text: String? = null, val rightKey: String? = null)
     private fun evaluateCondition(expression: String, variables: Map<String, Int>, strings: Map<String, String>, active: Boolean): Boolean? {
+        // The imported route has no active Nogas investment alarm. Scheduling and payouts
+        // are deliberately not emulated by this preview.
+        if (expression == "AlarmRinging(\"nogasbarprofit\")") return false
         val alternatives = expression.split(Regex("""\s+(?:or|\|\|)\s+""")).map { group ->
             group.split(Regex("""\s+(?:and|&&)\s+""")).map { clause ->
                 val raw = clause.trim()
                 val match = condition.matchEntire(raw)
                 if (match != null) {
                     val (name, op, rhs) = match.destructured
-                    Comparison(name, op, rhs.toIntOrNull() ?: return null)
+                    if (rhs.startsWith('$')) Comparison(name, op, rightKey = rhs.drop(1))
+                    else Comparison(name, op, rhs.toIntOrNull() ?: return null)
                 } else {
                     val text = stringCondition.matchEntire(raw) ?: return null
                     Comparison(text.groupValues[1], text.groupValues[2], text = text.groupValues[4])
@@ -63,23 +67,22 @@ internal object StoryCommands {
         if (!active) return false
         for (group in alternatives) {
             var matched = true
-            for ((name, op, number, text) in group) {
+            for ((name, op, number, text, rightKey) in group) {
                 if (text != null) {
                     val equal = strings[name] == text
                     matched = if (op in setOf("isnot", "neq", "!=", "!==")) !equal else equal
                     if (!matched) break
                     continue
                 }
-                val right = number ?: return null
+                val right = if (rightKey == null) number else variables[rightKey]
                 val left = variables[name]
-                if (left == null && op != "is" && op != "isnot") return null
                 matched = when (op) {
                     "is", "eq", "==", "===" -> left == right
                     "isnot", "neq", "!=", "!==" -> left != right
-                    "gt", ">" -> left != null && left > right
-                    "lt", "<" -> left != null && left < right
-                    "gte", ">=" -> left != null && left >= right
-                    "lte", "<=" -> left != null && left <= right
+                    "gt", ">" -> left != null && right != null && left > right
+                    "lt", "<" -> left != null && right != null && left < right
+                    "gte", ">=" -> left != null && right != null && left >= right
+                    "lte", "<=" -> left != null && right != null && left <= right
                     else -> return null
                 }
                 if (!matched) break
@@ -253,6 +256,7 @@ internal object StoryCommands {
                     if (index !in definitions.indices) return null
                     if (active) activeActions += index
                 }
+                body == "run ClearAlarm(\"nogasbarprofit\")" && !active -> Unit
                 body.startsWith("set ") -> {
                     val assignments = splitStatements(body.removePrefix("set ")) ?: return null
                     for (part in assignments) {

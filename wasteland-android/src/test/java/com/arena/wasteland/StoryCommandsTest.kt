@@ -18,7 +18,7 @@ class StoryCommandsTest {
     }
 
     @Test fun rejectsMissingAndMalformedConditions() {
-        assertNull(StoryCommands.evaluate("<<if \$missing gt 1>>Hi<</if>>", emptyMap()))
+        assertEquals("", StoryCommands.evaluate("<<if \$missing gt 1>>Hi<</if>>", emptyMap())?.text)
         assertNull(StoryCommands.evaluate("<<if \$x is 1>>Hi", mapOf("x" to 1)))
     }
     @Test fun printsIntegersAndNormalizesEmptyNavigationButtons() {
@@ -115,5 +115,12 @@ class StoryCommandsTest {
         assertEquals(50, result.variables["CurMn"])
         assertEquals("Tuesday, Jan. 2nd", result.strings["DateDescription"])
         assertNull(StoryCommands.evaluate("<<IncGameDay>>", vars + ("GameDay" to 365)))
+    }
+    @Test fun comparesIntegerVariablesAndLeavesUnscheduledNogasAlarmInactive() {
+        val source = "<<if AlarmRinging(\"nogasbarprofit\")>><<run ClearAlarm(\"nogasbarprofit\")>><</if>>" +
+            "<<if \$count lt \$limit>>Available<<else>>Closed<</if>>"
+        assertEquals("Available", StoryCommands.evaluate(source, mapOf("count" to 1, "limit" to 2))?.text)
+        assertEquals("Closed", StoryCommands.evaluate(source, mapOf("limit" to 2))?.text)
+        assertNull(StoryCommands.evaluate("<<run ClearAlarm(\"nogasbarprofit\")>>", emptyMap()))
     }
 }
