@@ -105,13 +105,18 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
         return
     }
     val context = LocalContext.current
-    val uri by produceState<Uri?>(null, assets, paths) {
-        value = null
-        value = withContext(Dispatchers.IO) {
+    val (resolved, uri) by produceState<Pair<Boolean, Uri?>>(false to null, assets, paths) {
+        value = false to null
+        val selected = withContext(Dispatchers.IO) {
             try {
                 paths.firstNotNullOfOrNull { context.contentResolver.findStoryAsset(assets, it, "audio", "audio/") }
             } catch (_: Exception) { null }
         }
+        value = true to selected
+    }
+    if (!resolved) {
+        Text("Finding audio file: ${cue.track}")
+        return
     }
     val owner = generateSequence(context) { (it as? ContextWrapper)?.baseContext?.takeIf { base -> base !== it } }
         .filterIsInstance<LifecycleOwner>().firstOrNull()

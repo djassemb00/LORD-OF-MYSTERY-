@@ -192,6 +192,10 @@ echo 'Android folder selection and native image rendering verified.'
 
 tap_label 'Enable story audio' up
 wait_for_label 'Playing audio: fixture' down >/dev/null
+adb shell input keyevent KEYCODE_HOME
+adb shell am start -W -n "$component" >/dev/null
+wait_for_label 'Playing audio: fixture' down >/dev/null
+printf '\nAudio resumed after leaving and returning to the app.\n' >> "$report"
 tap_label 'Mute story audio' up
 wait_for_label 'Enable story audio' up >/dev/null
 echo 'Native MediaPlayer started and the mute control responded.'
