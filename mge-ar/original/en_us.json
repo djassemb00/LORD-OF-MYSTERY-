@@ -1,0 +1,4127 @@
+[
+ {
+  "key": "lorem_short",
+  "text": "Lorem",
+  "notes": "Testing"
+ },
+ {
+  "key": "lorem_medium",
+  "text": "Lorem ipsum dolor sit amet",
+  "notes": "Testing"
+ },
+ {
+  "key": "lorem_long",
+  "text": "Lorem ipsum dolor sit amet, consectetur adidiscing elit. Donec “accumsan” <color=ff0000>ipsum</color> sapien, vitae eleifend sem luctus eget. <pause=1>Duis vulputate dui est.",
+  "notes": "Testing"
+ },
+ {
+  "key": "socials_tooltip",
+  "text": "Follow for the latest development progress and updates!",
+  "notes": "UI"
+ },
+ {
+  "key": "start_button",
+  "text": "Start",
+  "notes": "UI"
+ },
+ {
+  "key": "collection_button",
+  "text": "Collection",
+  "notes": "UI"
+ },
+ {
+  "key": "settings_button",
+  "text": "Settings",
+  "notes": "UI"
+ },
+ {
+  "key": "quit_button",
+  "text": "Quit",
+  "notes": "UI"
+ },
+ {
+  "key": "close_button",
+  "text": "Close",
+  "notes": "UI"
+ },
+ {
+  "key": "tiles_button",
+  "text": "Tiles",
+  "notes": "UI – Collection"
+ },
+ {
+  "key": "encounters_button",
+  "text": "Encounters",
+  "notes": "UI – Collection"
+ },
+ {
+  "key": "replay_intro",
+  "text": "Replay Intro",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "replay_battle",
+  "text": "Replay Battle",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "replay_win",
+  "text": "Replay Win",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "replay_loss",
+  "text": "Replay Loss",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "unknown_boss",
+  "text": "Unknown (Boss)",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "unknown_elite",
+  "text": "Unknown (Elite)",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "unknown_battle",
+  "text": "Unknown (Battle)",
+  "notes": "UI – Bestiary"
+ },
+ {
+  "key": "settings_label",
+  "text": "Settings",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "resolution",
+  "text": "Resolution",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "1x",
+  "text": "1x",
+  "notes": "UI – Resolution"
+ },
+ {
+  "key": "2x",
+  "text": "2x",
+  "notes": "UI – Resolution"
+ },
+ {
+  "key": "3x",
+  "text": "3x",
+  "notes": "UI – Resolution"
+ },
+ {
+  "key": "4x",
+  "text": "4x",
+  "notes": "UI – Resolution"
+ },
+ {
+  "key": "fullscreen",
+  "text": "Fullscreen",
+  "notes": "UI – Resolution"
+ },
+ {
+  "key": "audio_label",
+  "text": "[ Audio ]",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "overall_volume",
+  "text": "Overall Volume",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "effect_volume",
+  "text": "Effect Volume",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "music_volume",
+  "text": "Music Volume",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "play_sound_bg",
+  "text": "Play Sound in BG",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "disable_dialogue_sound",
+  "text": "Disable Dialogue Sounds",
+  "notes": ""
+ },
+ {
+  "key": "graphics_label",
+  "text": "[ Graphics ]",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "v_sync",
+  "text": "V-Sync",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "crt_strength",
+  "text": "CRT Strength",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "chromatic_aberration",
+  "text": "Chromatic Aberration",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "film_grain",
+  "text": "Film Grain",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "disableGoalVisuals",
+  "text": "Disable Side Visuals",
+  "notes": ""
+ },
+ {
+  "key": "gameplay_label",
+  "text": "[ Gameplay ]",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "skip_already_seen",
+  "text": "Skip Previously Viewed Dialogue",
+  "notes": "UI – Settings"
+ },
+ {
+  "key": "confirm_resolution",
+  "text": "Keep resolution settings?",
+  "notes": "UI - Settings"
+ },
+ {
+  "key": "revert_button",
+  "text": "Revert",
+  "notes": "UI - Settings"
+ },
+ {
+  "key": "standard_mode",
+  "text": "Standard",
+  "notes": "Game Modes"
+ },
+ {
+  "key": "standard_mode_description",
+  "text": "Play through 10 levels to win. Boss coming soon (tm)!",
+  "notes": "Game Modes"
+ },
+ {
+  "key": "endless_mode",
+  "text": "Endless",
+  "notes": "Game Modes"
+ },
+ {
+  "key": "endless_mode_description",
+  "text": "Play through endlessly, with a boss at level 10. Die at floor 11+ to win.",
+  "notes": "Game Modes"
+ },
+ {
+  "key": "resume_button",
+  "text": "Resume",
+  "notes": "UI"
+ },
+ {
+  "key": "return_to_title",
+  "text": "Return To Title",
+  "notes": "UI"
+ },
+ {
+  "key": "drag_to_sell",
+  "text": "Drag Here to Sell",
+  "notes": "UI – Shop"
+ },
+ {
+  "key": "mode_selection",
+  "text": "Select Game Mode",
+  "notes": "UI – Intro"
+ },
+ {
+  "key": "enter_custom_seed",
+  "text": "Custom Seed:",
+  "notes": "UI – Intro"
+ },
+ {
+  "key": "custom_seed",
+  "text": "enter seed",
+  "notes": "UI – Intro"
+ },
+ {
+  "key": "return_button",
+  "text": "Return",
+  "notes": "UI"
+ },
+ {
+  "key": "confirm_button",
+  "text": "Confirm",
+  "notes": "UI"
+ },
+ {
+  "key": "item_selection",
+  "text": "Select <var=count> Items",
+  "notes": "UI – Intro"
+ },
+ {
+  "key": "take_button",
+  "text": "Take",
+  "notes": "UI – Battle"
+ },
+ {
+  "key": "game_over",
+  "text": "Maybe next time...",
+  "notes": "UI – Ending"
+ },
+ {
+  "key": "game_win",
+  "text": "Thanks for playing!",
+  "notes": ""
+ },
+ {
+  "key": "goal_double",
+  "text": "Double!",
+  "notes": ""
+ },
+ {
+  "key": "goal_triple",
+  "text": "Triple!",
+  "notes": ""
+ },
+ {
+  "key": "intro_1",
+  "text": "Monster girls...",
+  "notes": ""
+ },
+ {
+  "key": "intro_2",
+  "text": "Due to their overwhelming urge for human lifeforce, you've always been told to stay away. No one has returned alive after entering their home.",
+  "notes": ""
+ },
+ {
+  "key": "intro_3",
+  "text": "Despite this, your desire to know more outweighs the risks. Surely you can survive a few ravenous monster girls.",
+  "notes": ""
+ },
+ {
+  "key": "intro_4",
+  "text": "And like many other adventurers before, you enter the cave searching for secrets.",
+  "notes": ""
+ },
+ {
+  "key": "intro_5",
+  "text": "Reaching an underground river blocking your path, you decide to turn around and continue searching.",
+  "notes": ""
+ },
+ {
+  "key": "intro_6",
+  "text": "But you lose footing on a rock and...",
+  "notes": ""
+ },
+ {
+  "key": "intro_7",
+  "text": "You slip.",
+  "notes": ""
+ },
+ {
+  "key": "intro_8",
+  "text": "And by sheer luck, or maybe by an invisible guide, you are carried to safety deep in the cavern.",
+  "notes": ""
+ },
+ {
+  "key": "intro_9",
+  "text": "A large doorway stands before you, unlike anything else you had seen before.",
+  "notes": ""
+ },
+ {
+  "key": "intro_10",
+  "text": "You decide to walk through, entering the realm of monsters...",
+  "notes": ""
+ },
+ {
+  "key": "stat_total_exhaustion",
+  "text": "Total exhaustion dealt",
+  "notes": ""
+ },
+ {
+  "key": "stat_maximum_pump",
+  "text": "Maximum exhaustion per pump",
+  "notes": ""
+ },
+ {
+  "key": "stat_gold_gained",
+  "text": "Gold gained",
+  "notes": ""
+ },
+ {
+  "key": "stat_gold_spent",
+  "text": "Gold spent at shops",
+  "notes": ""
+ },
+ {
+  "key": "stat_new_items",
+  "text": "New items discovered",
+  "notes": ""
+ },
+ {
+  "key": "stat_new_battles",
+  "text": "New battles discovered",
+  "notes": ""
+ },
+ {
+  "key": "stat_normal_battles",
+  "text": "Normal battles entered",
+  "notes": ""
+ },
+ {
+  "key": "stat_elite_battles",
+  "text": "Elite battles entered",
+  "notes": ""
+ },
+ {
+  "key": "stat_random_encounters",
+  "text": "Random Encounters entered",
+  "notes": ""
+ },
+ {
+  "key": "stat_shops",
+  "text": "Shops entered",
+  "notes": ""
+ },
+ {
+  "key": "stat_legendary",
+  "text": "Legendary items obtained",
+  "notes": ""
+ },
+ {
+  "key": "stat_fairies",
+  "text": "Fairies visited",
+  "notes": ""
+ },
+ {
+  "key": "map_default",
+  "text": "Entrance",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "map_unknown",
+  "text": "???",
+  "notes": ""
+ },
+ {
+  "key": "map_randomEncounter",
+  "text": "Random Encounter",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "map_elite",
+  "text": "Elite Monster",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "map_battle",
+  "text": "Monster",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "map_shop",
+  "text": "Shop",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "map_boss",
+  "text": "Boss Monster",
+  "notes": "Map Tooltip"
+ },
+ {
+  "key": "epp_description",
+  "text": "Exhaustion per pump (EPP) - Exhaustion dealt to the monsters per pump through your inventory.",
+  "notes": "Inventory"
+ },
+ {
+  "key": "combines_with",
+  "text": "Combines: ",
+  "notes": "Item Combinations"
+ },
+ {
+  "key": "luck",
+  "text": "Luck",
+  "notes": ""
+ },
+ {
+  "key": "rarity_common",
+  "text": "Common",
+  "notes": ""
+ },
+ {
+  "key": "rarity_uncommon",
+  "text": "Uncommon",
+  "notes": ""
+ },
+ {
+  "key": "rarity_rare",
+  "text": "Rare",
+  "notes": ""
+ },
+ {
+  "key": "rarity_legendary",
+  "text": "Legendary",
+  "notes": ""
+ },
+ {
+  "key": "type_tile",
+  "text": "Tile",
+  "notes": "Item Type"
+ },
+ {
+  "key": "type_food",
+  "text": "Food",
+  "notes": "Tile Subtype"
+ },
+ {
+  "key": "type_toy",
+  "text": "Toy",
+  "notes": "Tile Subtype"
+ },
+ {
+  "key": "type_tool",
+  "text": "Tool",
+  "notes": "Tile Subtype"
+ },
+ {
+  "key": "type_relic",
+  "text": "Relic",
+  "notes": "Tile Subtype"
+ },
+ {
+  "key": "type_junk",
+  "text": "Junk",
+  "notes": "Tile Subtype"
+ },
+ {
+  "key": "type_buff",
+  "text": "Buff",
+  "notes": "Item Type"
+ },
+ {
+  "key": "type_power",
+  "text": "Power",
+  "notes": "Buff Subtype"
+ },
+ {
+  "key": "type_blessing",
+  "text": "Blessing",
+  "notes": "Buff Subtype"
+ },
+ {
+  "key": "type_curse",
+  "text": "Curse",
+  "notes": "Buff Subtype"
+ },
+ {
+  "key": "breeding_progress",
+  "text": "Breeding in \nProgress",
+  "notes": "Lose Battle Text"
+ },
+ {
+  "key": "battle_loss",
+  "text": "After being nearly drained to death, you manage to escape. On the way back to the main tunnel, you find some coins!",
+  "notes": ""
+ },
+ {
+  "key": "no_item",
+  "text": "None",
+  "notes": ""
+ },
+ {
+  "key": "canteen_name",
+  "text": "Canteen",
+  "notes": ""
+ },
+ {
+  "key": "canteen_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "sandwich_name",
+  "text": "Sandwich",
+  "notes": ""
+ },
+ {
+  "key": "sandwich_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=always>Always:</color> Modifies exhaustion dealt by items in the same row as this by <var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "lantern_name",
+  "text": "Lantern",
+  "notes": ""
+ },
+ {
+  "key": "lantern_description",
+  "text": "<color=always>Always:</color> Modifies exhaustion dealt by adjacent items by +<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "compass_name",
+  "text": "Compass",
+  "notes": ""
+ },
+ {
+  "key": "compass_description",
+  "text": "<color=always>Always:</color> Modifies exhaustion dealt by items on the same column by +<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "basket_name",
+  "text": "Picnic Basket",
+  "notes": ""
+ },
+ {
+  "key": "basket_description",
+  "text": "<color=onpump>On pump:</color> If placed on the lowest row, deal +<var=exhaustion> exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "map_name",
+  "text": "Old Map",
+  "notes": ""
+ },
+ {
+  "key": "map_description",
+  "text": "<color=always>Always:</color> Modifies exhaustion dealt by items on the same row by +<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "multitool_name",
+  "text": "Multi-tool",
+  "notes": ""
+ },
+ {
+  "key": "multitool_description",
+  "text": "<color=always>Always:</color> Modifies exhaustion dealt by all items by +<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "vibrating_egg_name",
+  "text": "Vibrating Egg",
+  "notes": ""
+ },
+ {
+  "key": "vibrating_egg_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion. Increase exhaustion dealt by +<var=increase>.\n\n<color=enterbattle>On enter battle:</color> Reset exhaustion gains.",
+  "notes": ""
+ },
+ {
+  "key": "binding_ropes_name",
+  "text": "Binding Ropes",
+  "notes": ""
+ },
+ {
+  "key": "binding_ropes_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=enterbattle>On enter elite battle:</color> Increase exhaustion dealt by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "ground_horn_name",
+  "text": "Ground Horn",
+  "notes": ""
+ },
+ {
+  "key": "ground_horn_description",
+  "text": "<color=always>Always:</color> Multiply exhaustion dealt by items diagonal of this by x<var=modifier>.\n\n<color=enterbattle>On enter battle:</color> Increase multiplier by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "slime_essence_name",
+  "text": "Slime Essence",
+  "notes": ""
+ },
+ {
+  "key": "slime_essence_description",
+  "text": "<color=enterbattle>On enter battle:</color> Increase exhaustion dealt by all items by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "bag_of_toys_name",
+  "text": "Bag of Toys",
+  "notes": ""
+ },
+ {
+  "key": "bag_of_toys_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=enterbattle>On enter battle:</color> Increase exhaustion dealt by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "lusty_elixir_name",
+  "text": "Lusty Elixir",
+  "notes": ""
+ },
+ {
+  "key": "lusty_elixir_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>. Increase multiplier by +<var=increase>.\n\n<color=enterbattle>On enter battle:</color> Reset multipliers.",
+  "notes": ""
+ },
+ {
+  "key": "bottomless_bag_of_toys_name",
+  "text": "Bottomless Bag of Toys",
+  "notes": ""
+ },
+ {
+  "key": "bottomless_bag_of_toys_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=enterbattle>On enter battle:</color> Increase exhaustion dealt by +<var=increase>.\n\n<color=entershop>On enter shop:</color> Reset exhaustion gains.",
+  "notes": ""
+ },
+ {
+  "key": "bloodgem_name",
+  "text": "Bloodgem",
+  "notes": ""
+ },
+ {
+  "key": "bloodgem_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=enterbattle>On enter battle:</color> Consume the item above this to increase exhaustion dealt by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "lifegem_name",
+  "text": "Lifegem",
+  "notes": ""
+ },
+ {
+  "key": "lifegem_description",
+  "text": "<color=ondestroy>On destroy <var=remaining> (<var=amount>) items:</color> Restore a life up to 3 maximum.",
+  "notes": ""
+ },
+ {
+  "key": "silver_tiara_name",
+  "text": "Silver Tiara",
+  "notes": ""
+ },
+ {
+  "key": "silver_tiara_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.\n\n<color=enterbattle>On enter battle:</color> Consume the item to the right of this to increase multipler by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "golden_bracelet_name",
+  "text": "Golden Bracelet",
+  "notes": ""
+ },
+ {
+  "key": "golden_bracelet_description",
+  "text": "<color=ondestroy>On destroy item:</color> Gain <var=amount> gold.",
+  "notes": ""
+ },
+ {
+  "key": "gem_of_consumption_name",
+  "text": "Gem of Consumption",
+  "notes": ""
+ },
+ {
+  "key": "gem_of_consumption_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.\n\n<color=enterbattle>On enter battle:</color> If the item below this is uncommon rarity or above, consume the item to increase multiplier by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "amulet_of_avarice_name",
+  "text": "Amulet of Avarice",
+  "notes": ""
+ },
+ {
+  "key": "amulet_of_avarice_description",
+  "text": "<color=ondestroy>On destroy <var=remaining> (<var=amount>) items:</color> Gain 1 inventory row up to 10 maximum.",
+  "notes": ""
+ },
+ {
+  "key": "vampiric_necklace_name",
+  "text": "Vampiric Necklace",
+  "notes": ""
+ },
+ {
+  "key": "vampiric_necklace_description",
+  "text": "<color=enterbattle>On enter battle:</color> Consume all adjacent items around this to increase exhaustion dealt by all items by +<var=increase> per consumed item.",
+  "notes": ""
+ },
+ {
+  "key": "handful_of_seeds_name",
+  "text": "Handful of Seeds",
+  "notes": ""
+ },
+ {
+  "key": "handful_of_seeds_description",
+  "text": "<color=enterbattle>On enter battle:</color> If the first row of your inventory is empty, create temporary common items to fill the slots.",
+  "notes": ""
+ },
+ {
+  "key": "dandelion_bouquet_name",
+  "text": "Dandelion Bouquet",
+  "notes": ""
+ },
+ {
+  "key": "dandelion_bouquet_description",
+  "text": "<color=onpump>On pump:</color> If this item is the only one in its row, deal +<var=exhaustion> exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "spacious_bag_name",
+  "text": "Spacious Bag",
+  "notes": ""
+ },
+ {
+  "key": "spacious_bag_description",
+  "text": "<color=always>Always:</color> Gain 1 inventory row up to 10 maximum.",
+  "notes": ""
+ },
+ {
+  "key": "lucky_clover_name",
+  "text": "Lucky Clover",
+  "notes": ""
+ },
+ {
+  "key": "lucky_clover_description",
+  "text": "<color=always>Always:</color> Increase luck by +<var=amount>, increasing by +<var=increase> for each empty inventory slot.",
+  "notes": ""
+ },
+ {
+  "key": "wildflowers_name",
+  "text": "Wildflowers",
+  "notes": ""
+ },
+ {
+  "key": "wildflowers_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> for each empty inventory slot.",
+  "notes": ""
+ },
+ {
+  "key": "potted_clover_name",
+  "text": "Potted Clover",
+  "notes": ""
+ },
+ {
+  "key": "potted_clover_description",
+  "text": "<color=winbattle>On win battle:</color> Gain <var=amount> gold per empty inventory slot.",
+  "notes": ""
+ },
+ {
+  "key": "blessed_herbs_name",
+  "text": "Blessed Herbs",
+  "notes": ""
+ },
+ {
+  "key": "blessed_herbs_description",
+  "text": "<color=onpump>On pump:</color> If you have at least <var=amount> empty inventory slots, multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "rock_name",
+  "text": "Rock",
+  "notes": ""
+ },
+ {
+  "key": "rock_description",
+  "text": "<color=always>Always:</color> It's just a rock.",
+  "notes": ""
+ },
+ {
+  "key": "gardening_gloves_name",
+  "text": "Gardening Gloves",
+  "notes": ""
+ },
+ {
+  "key": "gardening_gloves_description",
+  "text": "<color=enterbattle>On enter battle:</color> You find a rock and add it to your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "wrench_name",
+  "text": "Wrench",
+  "notes": ""
+ },
+ {
+  "key": "wrench_description",
+  "text": "<color=enterbattle>On enter battle:</color> Combine junk objects adjacent to this into a random object of any rarity. More junk objects used increases the chance for higher rarities.",
+  "notes": ""
+ },
+ {
+  "key": "sack_of_junk_name",
+  "text": "Sack of Junk",
+  "notes": ""
+ },
+ {
+  "key": "sack_of_junk_description",
+  "text": "<color=sell>On sell item:</color> If item is not junk, gain a random piece of junk to replace it.\n\n<color=onpump>On pump:</color> <var=amount>% chance to replace a random piece of junk in your inventory with a useful item. Chance is affected by luck.",
+  "notes": ""
+ },
+ {
+  "key": "boulder_name",
+  "text": "Boulder",
+  "notes": ""
+ },
+ {
+  "key": "boulder_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "toolbox_name",
+  "text": "Toolbox",
+  "notes": ""
+ },
+ {
+  "key": "toolbox_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> for each junk item in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "magic_box_name",
+  "text": "Magic Box",
+  "notes": ""
+ },
+ {
+  "key": "magic_box_description",
+  "text": "<color=onpump>On pump:</color> If adjacent to a junk item, consume that item and deal <var=amount>% of the battle's total required exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "mini_slime_name",
+  "text": "Mini Slime",
+  "notes": ""
+ },
+ {
+  "key": "mini_slime_description",
+  "text": "<color=enterbattle>On enter battle:</color> Copy a random item for the rest of the battle.\n\n<color=always>Currently Copying:</color> <var=current>.",
+  "notes": ""
+ },
+ {
+  "key": "doll_name",
+  "text": "Doll",
+  "notes": ""
+ },
+ {
+  "key": "doll_description",
+  "text": "<color=losebattle>On lose battle:</color> Prevent losing a life, destroying this in the process.",
+  "notes": ""
+ },
+ {
+  "key": "buff_slime_name",
+  "text": "Buff Slime",
+  "notes": ""
+ },
+ {
+  "key": "buff_slime_description",
+  "text": "<color=enterbattle>On enter battle:</color> Copy a random buff for the rest of the battle. Buff will be triggered when this item is triggered.\n\n<color=always>Currently Copying:</color> <var=current>.",
+  "notes": ""
+ },
+ {
+  "key": "swirling_orb_name",
+  "text": "Swirling Orb",
+  "notes": ""
+ },
+ {
+  "key": "swirling_orb_description",
+  "text": "<color=enterbattle>On enter battle:</color> Permanently multiply all item's exhaustion randomly from x<var=min> to x<var=max>.",
+  "notes": ""
+ },
+ {
+  "key": "half_slime_name",
+  "text": "Half Slime",
+  "notes": ""
+ },
+ {
+  "key": "half_slime_description",
+  "text": "<color=onpump>On pump:</color> Retrigger the item's \"On Pump\" to the left of this.",
+  "notes": ""
+ },
+ {
+  "key": "chaotic_orb_name",
+  "text": "Chaotic Orb",
+  "notes": ""
+ },
+ {
+  "key": "chaotic_orb_description",
+  "text": "<color=enterbattle>On enter battle:</color> Destroy a random item to multiply all other item's exhaustion by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "leftovers_name",
+  "text": "Leftovers",
+  "notes": ""
+ },
+ {
+  "key": "leftovers_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.\n\n<color=onpump>On pump:</color> <var=chance>% chance to be destroyed.",
+  "notes": ""
+ },
+ {
+  "key": "coupon_name",
+  "text": "Coupon",
+  "notes": ""
+ },
+ {
+  "key": "coupon_description",
+  "text": "<color=always>Always:</color> Reduce shop costs by <var=amount>%.",
+  "notes": ""
+ },
+ {
+  "key": "spider_charm_name",
+  "text": "Spider Charm",
+  "notes": ""
+ },
+ {
+  "key": "spider_charm_description",
+  "text": "<color=reroll>On reroll:</color> Permanently increase luck by <var=amount>.",
+  "notes": ""
+ },
+ {
+  "key": "alchemical_orb_name",
+  "text": "Alchemical Orb",
+  "notes": ""
+ },
+ {
+  "key": "alchemical_orb_description",
+  "text": "<color=enterencounter>On enter encounter:</color> Gain <var=amount>% (or at least 1 gold) interest on your gold.",
+  "notes": ""
+ },
+ {
+  "key": "web_covered_rope_name",
+  "text": "Web-covered Rope",
+  "notes": ""
+ },
+ {
+  "key": "web_covered_rope_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.\n\n<color=reroll>On reroll:</color> Increase exhaustion dealt by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "golden_idol_name",
+  "text": "Golden Idol",
+  "notes": ""
+ },
+ {
+  "key": "golden_idol_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> per gold you have.",
+  "notes": ""
+ },
+ {
+  "key": "golden_elixir_name",
+  "text": "Golden Elixir",
+  "notes": ""
+ },
+ {
+  "key": "golden_elixir_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold you have.",
+  "notes": ""
+ },
+ {
+  "key": "golden_slime_name",
+  "text": "Golden Slime",
+  "notes": ""
+ },
+ {
+  "key": "golden_slime_description",
+  "text": "<color=sell>On sell item:</color> <var=chance>% chance to duplicate a random item in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "paper_name",
+  "text": "Paper",
+  "notes": ""
+ },
+ {
+  "key": "paper_description",
+  "text": "<color=onpump>On pump:</color> Increase this item's value by +<var=amount>.",
+  "notes": ""
+ },
+ {
+  "key": "contract_name",
+  "text": "Contract",
+  "notes": ""
+ },
+ {
+  "key": "contract_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> per gold value of all items in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "dated_certificate_name",
+  "text": "Dated Certificate",
+  "notes": ""
+ },
+ {
+  "key": "dated_certificate_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.\n\n<color=entershop>On enter shop:</color> Reduce multiplier by -<var=decrease>.",
+  "notes": ""
+ },
+ {
+  "key": "paintbrush_name",
+  "text": "Paintbrush",
+  "notes": ""
+ },
+ {
+  "key": "paintbrush_description",
+  "text": "<color=always>Always:</color> Increase value of all junk items by +<var=amount>.",
+  "notes": ""
+ },
+ {
+  "key": "ring_of_charming_name",
+  "text": "Ring of Charming",
+  "notes": ""
+ },
+ {
+  "key": "ring_of_charming_description",
+  "text": "<color=enterbattle>On enter battle:</color> Increase value of all of your items by +<var=increase>.",
+  "notes": ""
+ },
+ {
+  "key": "hungry_slime_name",
+  "text": "Hungry Slime",
+  "notes": ""
+ },
+ {
+  "key": "hungry_slime_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold value of this item.\n\n<color=enterbattle>On enter battle:</color> Destroy the items items to the left and right of this, and add their gold values to this item.",
+  "notes": ""
+ },
+ {
+  "key": "golden_scroll_name",
+  "text": "Golden Scroll",
+  "notes": ""
+ },
+ {
+  "key": "golden_scroll_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold value of all items in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "polymorphic_elixir_name",
+  "text": "Polymorphic Elixir",
+  "notes": ""
+ },
+ {
+  "key": "polymorphic_elixir_description",
+  "text": "<color=onpump>On pump:</color> Randomly deal -<var=min> to +<var=max> exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "polymorphic_gem_name",
+  "text": "Polymorphic Gem",
+  "notes": ""
+ },
+ {
+  "key": "polymorphic_gem_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt randomly by x<var=min> to x<var=max>.",
+  "notes": ""
+ },
+ {
+  "key": "cursed_charm_name",
+  "text": "Cursed Charm",
+  "notes": ""
+ },
+ {
+  "key": "cursed_charm_description",
+  "text": "<color=onpump>On pump:</color> Deal +<var=amount> exhaustion.\n\n<color=always>Always:</color> Decrease luck by -<var=decrease>.",
+  "notes": ""
+ },
+ {
+  "key": "stone_crown_name",
+  "text": "Stone Crown",
+  "notes": ""
+ },
+ {
+  "key": "stone_crown_description",
+  "text": "<color=onpump>On pump:</color> If all items in your inventory are common quality, multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "thorns_name",
+  "text": "Thorns",
+  "notes": ""
+ },
+ {
+  "key": "thorns_description",
+  "text": "<color=onpump>On pump:</color> If in an elite or boss battle, multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "sleepy_slime_name",
+  "text": "Sleepy Slime",
+  "notes": ""
+ },
+ {
+  "key": "sleepy_slime_description",
+  "text": "<color=onpump>On pump:</color> <var=amount>% chance to retrigger all items before this.",
+  "notes": ""
+ },
+ {
+  "key": "sparkling_crown_name",
+  "text": "Sparkling Crown",
+  "notes": ""
+ },
+ {
+  "key": "sparkling_crown_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per rare or higher quality item in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "broken_doll_name",
+  "text": "Broken Doll",
+  "notes": ""
+ },
+ {
+  "key": "broken_doll_description",
+  "text": "Just an abandoned doll with silver hair and red eyes.",
+  "notes": ""
+ },
+ {
+  "key": "bone_name",
+  "text": "Bone",
+  "notes": ""
+ },
+ {
+  "key": "bone_description",
+  "text": "Hopefully not from a human.",
+  "notes": ""
+ },
+ {
+  "key": "gravel_name",
+  "text": "Gravel",
+  "notes": ""
+ },
+ {
+  "key": "gravel_description",
+  "text": "You can barely hold onto it.",
+  "notes": ""
+ },
+ {
+  "key": "queen_slime_name",
+  "text": "Queen Slime",
+  "notes": ""
+ },
+ {
+  "key": "queen_slime_description",
+  "text": "<color=enterbattle>On enter battle:</color> If you have space, create a permanent copy of the first item in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "oni_killer_name",
+  "text": "Oni Killer",
+  "notes": ""
+ },
+ {
+  "key": "oni_killer_description",
+  "text": "<color=onpump>On pump:</color> <var=chance>% chance to retrigger the item above this, and all items in between.",
+  "notes": ""
+ },
+ {
+  "key": "black_card_name",
+  "text": "Black Card",
+  "notes": ""
+ },
+ {
+  "key": "black_card_description",
+  "text": "<color=always>Always:</color> Reduce shop reroll costs by <var=reduce>%. Increase luck by +<var=luckIncrease>.\n\n<color=entershop>On enter shop:</color> First item bought is free.",
+  "notes": ""
+ },
+ {
+  "key": "vampiric_slime_name",
+  "text": "Vampiric Slime",
+  "notes": ""
+ },
+ {
+  "key": "vampiric_slime_description",
+  "text": "<color=onpump>On pump:</color> If below 100% of the battle's required exhaustion, consume a random item and deal <var=amount>% of the battle's total required exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "king_crown_name",
+  "text": "King's Crown",
+  "notes": ""
+ },
+ {
+  "key": "king_crown_description",
+  "text": "<color=always>Always:</color> All items other than this are considered junk.",
+  "notes": ""
+ },
+ {
+  "key": "jester_hat_name",
+  "text": "Jester's Hat",
+  "notes": ""
+ },
+ {
+  "key": "jester_hat_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> for each unique item in your inventory.",
+  "notes": ""
+ },
+ {
+  "key": "ectoplasmic_slime_name",
+  "text": "Ectoplasmic Slime",
+  "notes": ""
+ },
+ {
+  "key": "ectoplasmic_slime_description",
+  "text": "<color=entershop>On exit shop:</color> Activate, making your inventory always feel full.\n\n<color=onpump>On pump:</color> When active, retrigger all items before this.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_name",
+  "text": "Sylph's Blessing",
+  "notes": ""
+ },
+ {
+  "key": "sylph_description",
+  "text": "<color=onpump>On pump:</color> <var=amount>% chance to gain 1 gold. Chance is affected by luck.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_name",
+  "text": "Salamander's Blessing",
+  "notes": ""
+ },
+ {
+  "key": "salamander_description",
+  "text": "<color=onpump>On pump:</color> If active, multiply exhaustion dealt by x<var=modifier>. Remaining battles: <var=remaining>.\n\n<color=losebattle>On lose battle:</color> Activate for <var=amount> battles.",
+  "notes": ""
+ },
+ {
+  "key": "undine_name",
+  "text": "Undine's Blessing",
+  "notes": ""
+ },
+ {
+  "key": "undine_description",
+  "text": "<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_name",
+  "text": "Gnome's Blessing",
+  "notes": ""
+ },
+ {
+  "key": "gnome_description",
+  "text": "<color=onpump>On pump:</color> <var=amount>% chance to retrigger all items. Chance is affected by luck.",
+  "notes": ""
+ },
+ {
+  "key": "well_rested_name",
+  "text": "Well Rested",
+  "notes": ""
+ },
+ {
+  "key": "well_rested_description",
+  "text": "<color=always>Duration:</color> <var=remaining> battles.\n\n<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "tired_name",
+  "text": "Tired",
+  "notes": ""
+ },
+ {
+  "key": "tired_description",
+  "text": "<color=always>Duration:</color> <var=remaining> battles.\n\n<color=enterbattle>On enter battle:</color> Gain <var=amount> gold.\n\n<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "determination_name",
+  "text": "Determination",
+  "notes": ""
+ },
+ {
+  "key": "determination_description",
+  "text": "<color=always>Duration:</color> <var=remaining> battles.\n\n<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.",
+  "notes": ""
+ },
+ {
+  "key": "growing_strength_name",
+  "text": "Growing Strength",
+  "notes": ""
+ },
+ {
+  "key": "growing_strength_description",
+  "text": "<color=always>Remaining Duration:</color> <var=duration>.\n\n<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.\n\n<color=enterbattle>On enter battle:</color> Increase multiplier by +<var=increase>.\n\n<color=losebattle>On exit battle:</color> Reduce duration by 1.",
+  "notes": ""
+ },
+ {
+  "key": "shadowed_backpack_name",
+  "text": "Second Shadow",
+  "notes": ""
+ },
+ {
+  "key": "shadowed_backpack_description",
+  "text": "<color=always>Always:</color> Increase your inventory size to the maximum allowed.\n\n<color=entershop>On enter shop:</color> Reduce item cost by <var=reduction>%.\n\n<color=entershop>On exit shop:</color> Shrink your inventory back to its normal size and remove this buff.",
+  "notes": ""
+ },
+ {
+  "key": "shop_1_welcome_back",
+  "text": "Welcome back～",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_welcome",
+  "text": "Welcome～",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_thank",
+  "text": "Thanks for your purchase.",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_wow",
+  "text": "Wow, you bought so much～",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_plenty",
+  "text": "We have plenty in stock.",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_rare",
+  "text": "It’s a rare one!",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "shop_1_very_rare",
+  "text": "I don’t see too many of those!",
+  "notes": "Dialogue – Spider Girl 1"
+ },
+ {
+  "key": "pink_slime_intro_1",
+  "text": "<pause=1.0>》You approach a secluded spring. This pool seems to be disconnected from the surrounding water but looks clean.<pause=1> Would you like to have a drink?",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_choice_1",
+  "text": "Drink",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_choice_2",
+  "text": "Walk Away",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_2",
+  "text": "》You scoop some water in your hands and take a sip...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_3",
+  "text": "》It's surprisingly refreshing! The water is cool and crisp with a slightly sweet taste.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_4",
+  "text": "Ahhn～!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_5",
+  "text": "》A slime emerges from the water!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_6",
+  "text": "Oh, it's a human! Most of the monsters living here know a slime when they see one, but it seems you aren't so perceptive...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_7",
+  "text": "Did you enjoy <color=accent>drinking</color> me? Did you enjoy having a part of me <color=accent>inside</color> of you?",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_8",
+  "text": "》Suddenly, you notice your skin tingling. It feels significantly more sensitive than before.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_9",
+  "text": "My flesh has a strong <color=accent>aphrodisiac</color> effect on humans, you know. I wonder if you're already <color=accent>feeling</color> its power～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_10",
+  "text": "Maybe I can help you...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_11",
+  "text": "》The slime climbs out of her pool and jumps on top of you!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_2b",
+  "text": "W-<pause=0.5>wait!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_3b",
+  "text": "》A slime emerges from the water!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_4b",
+  "text": "Why did you walk away, and not have a sip of my <color=accent>delicious<pause=0.3> slime</color>?<pause=0.3> You were <color=accent>staring</color> at me with such a parched expression too...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_5b",
+  "text": "I haven't seen a human in a long time, and I need to <color=accent>replenish</color> my core so...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_6b",
+  "text": "Maybe you can help me～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_intro_7b",
+  "text": "》The slime climbs out of her pool and jumps on top of you!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_battle_1",
+  "text": "Do you prefer <color=accent>breasts</color>?",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_battle_2",
+  "text": "How about...<pause=1> <color=accent>butts</color>?",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_battle_3",
+  "text": "I can change my form to <color=accent>anything</color> you desire～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_battle_4",
+  "text": "You are rather<pause=0.3> ahnn～<pause=0.3> large, though. Your cock is almost able to touch my <color=accent>core</color>.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_battle_5",
+  "text": "But does your <color=accent>stamina</color> match your<pause=0.3> <color=accent>huge<pause=0.3> size～</color><pause=1> Let's find out!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_win_1",
+  "text": "Hah, hah...<pause=1> Amazing, you <color=accent>filled</color> me up with soo～<pause=0.3> much of your essence. You even<pause=0.3> <color=accent>covered</color><pause=0.3> my core...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_win_2",
+  "text": "You must have been soo <pause=0.3><color=accent>pent-<pause=0.3>up～</color><pause=0.3> I bet you could satisfy a slime like me<color=accent><pause=0.3> all<pause=0.3> night<pause=0.3> long</color>.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_win_3",
+  "text": "I wish I could keep going, but I'm completely <color=accent>exhausted</color>...",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_win_4",
+  "text": "Let me know if you ever need me to <color=accent>drain</color> you of that<pause=0.3> <color=accent>delicious<pause=0.3> essence</color><pause=0.3> again.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_1",
+  "text": "Eeeh... you're already <color=accent>exhausted</color>?",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_2",
+  "text": "It looks like your<pause=0.3> <color=accent>uselessly<pause=0.3> huge</color><pause=0.3> cock is all bark and no bite!",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_3",
+  "text": "Oh, you think we're stopping? I'm not <color=accent>satisfied</color> yet～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_4",
+  "text": "<pause=1.5>Wha-?<pause=0.5> Already <color=accent>cumming</color> again? Go ahead, just give in and let it<pause=0.3> <color=accent>all<pause=0.3> out</color>～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_5",
+  "text": "This dick<pause=0.3> <color=accent>desperately</color><pause=0.3> needs some training～ It's practically <color=accent>begging</color> for it.",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_6",
+  "text": "I would tell you not to hold back, but I know you couldn't even if you wanted to～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_loss_7",
+  "text": "Keep on <color=accent>filling</color> me with your<pause=0.3> <color=accent>pathetic<pause=0.3> essence</color>,<pause=1> I won't be stopping any time soon～",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_name",
+  "text": "Pink Slime",
+  "notes": ""
+ },
+ {
+  "key": "pink_slime_description",
+  "text": "Commonly found in stagnant water. Slimes are sought after for their flesh, which is prized by some for its extremely powerful aphrodisiac effects. Slime cores are very sensitive, and touching one is said to give slimes an overwhelming amount of pleasure.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_1",
+  "text": "》You arrive in a forested area teeming with berry bushes.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_2",
+  "text": "》Looking around you spot a girl humming to herself while searching through one of the bushes.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_3",
+  "text": "* Mmm-mm<pause=0.5> mm-<pause=0.3>hmmm hmm<pause=0.5> mmm *",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_4",
+  "text": "》She notices you and quickly turns around.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_5",
+  "text": "A h-<pause=0.3>human? How did you get here?",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_6",
+  "text": "I-<pause=0.3>I've heard about humans from the other bears. They take whatever they want without asking. Our food, our shelters, or even our<pause=0.5> <color=accent>bodies</color>...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_7",
+  "text": "Is it true that...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_8",
+  "text": "》She glances at your pants while mumbling to herself. You can't help yourself as your blood starts flow into your crotch.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_9",
+  "text": "Big... thick...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_10",
+  "text": "...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_11",
+  "text": "Please don't take the other bears for yourself! I-<pause=0.3>I'll take their place instead. P-<pause=0.3>please <color=accent>use me</color> as much as you want.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_intro_12",
+  "text": "Promise me you'll be gentle...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_1",
+  "text": "Y-<pause=0.3>you can go a little faster, I think I'm ready for it...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_2",
+  "text": "Ooouhhnnn～ Y-<pause=0.3>You're plunging so <color=accent>deep</color> inside of me!",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_3",
+  "text": "I could smell your<pause=0.3> <color=accent>potent<pause=0.3> pheremones</color><pause=0.3> from the beginning.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_4",
+  "text": "I-<pause=0.3>I'm sure any girl who smells those pheremones would quickly turn into one of your<pause=0.3> <color=accent>cocksleeves</color>.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_5",
+  "text": "How could any of us resist...<pause=0.5> us bears were <color=accent>made to be bred</color> by humans like you～!",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_6",
+  "text": "Y-<pause=0.3>you're going even faster?<pause=0.5> Ooouuuggnn!",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_7",
+  "text": "F-<pause=0.3>Faster! Make me your<pause=0.3> <color=accent>breeding<pause=0.3> bitch</color>～!",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_battle_8",
+  "text": "C-<pause=0.3>cumming!",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_win_1",
+  "text": "Haah... haa...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_win_2",
+  "text": "You shot so many<pause=0.3> <color=accent>thick<pause=0.3> ropes</color><pause=0.3> all over～ You covered me, inside and out...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_win_3",
+  "text": "You've<pause=0.3> <color=accent>ruined</color><pause=0.3> me for anyone else after how rough you were... you <color=accent>beast</color>～",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_win_4",
+  "text": "You better <color=accent>take responsibility</color>...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_1",
+  "text": "M-<pause=0.3>more...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_2",
+  "text": "》She starts moving on her own.",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_3",
+  "text": "I bet you can still go on, right? No need to be reserved,<pause=0.3> <color=accent>fill<pause=0.3> me</color><pause=0.3> with more of your cum～",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_4",
+  "text": "I'll be the best<pause=0.3> <color=accent>cocksleeve</color><pause=0.3> that I can be...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_5",
+  "text": "Humans were made to be<pause=0.3> <color=accent>worshipped</color><pause=0.3> by us bears...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_6",
+  "text": "Give me more of those<pause=0.3> <color=accent>thick,<pause=0.3> virile</color><pause=0.3> strands of cum. Let out <color=accent>rope after rope</color>～",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_7",
+  "text": "<pause=1.5>Such a<pause=0.3> <color=accent>huge<pause=0.3> amount</color><pause=0.3> even though you've cum so many times already...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_loss_8",
+  "text": "Maybe I should show you to my <color=accent>sisters</color> next. You can <color=accent>breed</color> all of us to your<pause=0.3> <color=accent>heart's<pause=0.3> content</color>～. We'll need to keep you<pause=0.3> <color=accent>properly<pause=0.3> satisfied</color><pause=0.3> from now on...",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_name",
+  "text": "Onikuma",
+  "notes": ""
+ },
+ {
+  "key": "onikuma_description",
+  "text": "Male onikuma are very rarely seen and live in solitude, while females usually live together in small groups. Humans have been known to sometimes trigger breeding instincts of female onikuma, causing them to enter a state of endless lust until satisfied.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_1",
+  "text": "》Making your way through the cavern, you find an area covered in overgrown vines.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_2",
+  "text": "》You are unable to progress any further past the tangled mass.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_3",
+  "text": "》The vines seem to be in bloom, with sweet smelling flowers dripping in an unknown fluid.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_4",
+  "text": "》As you spend more time standing here, the scent becomes increasingly stronger.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_5",
+  "text": "》Suddenly the vines start to move!",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_6",
+  "text": "...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_7",
+  "text": "》A girl-shaped plant emerges from the vines. She stares at you motionless, her arms held out towards you.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_8",
+  "text": "》An intoxicatingly sweet aroma overwhelms you. You can't help yourself as you start to approach the girl.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_9",
+  "text": "Come...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_intro_10",
+  "text": "》Once you get within range, she slowly encloses you in her arms and covers you in vines...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_1",
+  "text": "》She engulfs your penis in a flower bulb dripping with warm, viscous fluids.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_2",
+  "text": "Need... nectar...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_3",
+  "text": "》The stamen inside her flower bulb massages your tip gently as she steadily tightens her grip around the bulb.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_4",
+  "text": "Delicious...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_5",
+  "text": "》Her hand's speed slowly increases. You feel a sense of warmth pulsating throughout your body.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_battle_6",
+  "text": "Cum...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_win_1",
+  "text": "》After filling her bulb's ovule, she collects the remaining semen in her hands.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_win_2",
+  "text": "》She drinks the semen while looking at you, seemingly satisfied with the amount.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_win_3",
+  "text": "Full...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_win_4",
+  "text": "》Her vines slowly untangle you, and she once again disappears into the entanglement of vines.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_1",
+  "text": "》You completely filled her bulb's ovule with semen. You think that it is finally over...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_2",
+  "text": "》Her vines tighten slightly around you. She brings another bulb near your head, dripping a sweet tasting liquid into your mouth.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_3",
+  "text": "》Despite cumming a moment ago, you feel completely revitalized.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_4",
+  "text": "Give... more...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_5",
+  "text": "》She continues pumping the soft bulb while looking at you with disappointment.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_6",
+  "text": "》Up and down, up and down, up and down.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_7",
+  "text": "》You feel an inhuman amount of seed being squeezed out of you while her velvety soft bulb absorbs every single rope you release.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_8",
+  "text": "More...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_9",
+  "text": "》The sweet nectar feeding you continues to bring you close to another orgasm.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_10",
+  "text": "》As you cum again, the softness and warmth of her flower seems to envelop your entire body.",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_loss_11",
+  "text": "》Maybe you can stay like this for a little longer...",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_name",
+  "text": "Mandragora",
+  "notes": ""
+ },
+ {
+  "key": "mandragora_description",
+  "text": "A plant that looks shockingly similar to a human girl. They are rumored to obtain their nutrients from semen extracted after capturing their prey not unlike a venus flytrap. Their roots and flowers are also said to completely cure sterility in males.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_1",
+  "text": "》You find a small well covered in weeds. Looking into the well, you see something shining at the bottom.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_choice_1",
+  "text": "Throw coin in",
+  "notes": ""
+ },
+ {
+  "key": "sylph_choice_2",
+  "text": "Reach in",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_1",
+  "text": "》You reach in, searching for the shiny object.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_2",
+  "text": "》...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_3",
+  "text": "》Finally, you grab onto something solid.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_4",
+  "text": "》As you try to remove it from the water it dissolves in between your fingers...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_5",
+  "text": "》When you start to walk away, a voice calls out to you.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_6",
+  "text": "Trying to steal from my well? I'm a bit disappointed...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_reach_7",
+  "text": "》A fairy appears before you!",
+  "notes": ""
+ },
+ {
+  "key": "sylph_toss_1",
+  "text": "》You take a coin out of your pocket and toss it in the well.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_toss_2",
+  "text": "》The coin seems to disappear into the water. Suddenly, a voice calls out to you.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_toss_3",
+  "text": "So generous! I'm pleased with your offering.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_toss_4",
+  "text": "》A fairy appears before you!",
+  "notes": ""
+ },
+ {
+  "key": "sylph_empty_1",
+  "text": "》You search through your pockets, but don't find anything.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_empty_2",
+  "text": "》It seems that you're out of coins...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_empty_3",
+  "text": "》When you start to walk away, a voice calls out to you.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_empty_4",
+  "text": "You don't have any gold to offer? I suppose it's the thought that counts...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_empty_5",
+  "text": "》A fairy appears before you!",
+  "notes": ""
+ },
+ {
+  "key": "sylph_2",
+  "text": "I've been watching you for awhile now, ever since you made your way through the gate. It's not very often a human finds this place.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_3",
+  "text": "You have a lot of<pause=0.3><color=accent> potential</color>. I wouldn't want to see you squander it.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_4",
+  "text": "Hmm, I know. I'll give you something helpful to help you survive all those<pause=0.3> <color=accent>ravenous</color><pause=0.3> girls you seem to find.",
+  "notes": ""
+ },
+ {
+  "key": "sylph_5",
+  "text": "Hopefully I can see you again, soon...",
+  "notes": ""
+ },
+ {
+  "key": "sylph_6",
+  "text": "》As she fades away, you can feel yourself being draped in golden warmth.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_1",
+  "text": "》You discover an active lava cave while looking for a place to rest.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_2",
+  "text": "》An old, chipped statue of some animal stands before you. While you're examining the statue, a voice calls out.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_3",
+  "text": "I'm impressed you managed to find this place.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_4",
+  "text": "》A fairy appears before you!",
+  "notes": ""
+ },
+ {
+  "key": "salamander_5",
+  "text": "Hello, human～ Me and my sisters have been watching you since you passed the gate into our world.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_6",
+  "text": "You seem very <color=accent>skilled</color> for a human. They usually don't last long once coming here, but you're different.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_7",
+  "text": "After seeing what you can do, you've definitely piqued my interest.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_8",
+  "text": "I'd love to see you succeed with your journey through the caverns.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_9",
+  "text": "I'll give you something useful to help...",
+  "notes": ""
+ },
+ {
+  "key": "salamander_10",
+  "text": "Whenever you feel like you're too exhausted to go on, just think of me～",
+  "notes": ""
+ },
+ {
+  "key": "salamander_11",
+  "text": "I'll give you the<pause=0.3> <color=accent>energy</color><pause=0.3> you need to help against any girl you encounter.",
+  "notes": ""
+ },
+ {
+  "key": "salamander_12",
+  "text": "Maybe we'll see each other again...",
+  "notes": ""
+ },
+ {
+  "key": "salamander_13",
+  "text": "》As she fades away, you are embraced with a sense of warmth and encouragement.",
+  "notes": ""
+ },
+ {
+  "key": "undine_1",
+  "text": "》Tucked deep inside one of the cavern passages, you find a spring.",
+  "notes": ""
+ },
+ {
+  "key": "undine_2",
+  "text": "》It looks like a good place to rest.",
+  "notes": ""
+ },
+ {
+  "key": "undine_choice_1",
+  "text": "Bathe",
+  "notes": ""
+ },
+ {
+  "key": "undine_choice_2",
+  "text": "Rest",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_1",
+  "text": "》You remove your belongings and place them nearby.",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_2",
+  "text": "》You enter the spring. The fresh water cleanses all exhaustion from your body.",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_3",
+  "text": "》You close your eyes for a moment.",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_4",
+  "text": "I see that you're enjoying my spring.",
+  "notes": ""
+ },
+ {
+  "key": "undine_rest_1",
+  "text": "》You place your backpack on the ground, using it as a pillow as you close your eyes for a bit.",
+  "notes": ""
+ },
+ {
+  "key": "undine_rest_2",
+  "text": "I see that you're enjoying the atmosphere here.",
+  "notes": ""
+ },
+ {
+  "key": "undine_3",
+  "text": "》You open your eyes to find a fairy floating near you.",
+  "notes": ""
+ },
+ {
+  "key": "undine_4",
+  "text": "My sisters have been watching your journey through the caverns.",
+  "notes": ""
+ },
+ {
+  "key": "undine_5",
+  "text": "They seem to be impressed with your<pause=0.3> <color=accent>abilities</color>...",
+  "notes": ""
+ },
+ {
+  "key": "undine_6",
+  "text": "...",
+  "notes": ""
+ },
+ {
+  "key": "undine_7",
+  "text": "I'll give you something to help you relax.",
+  "notes": ""
+ },
+ {
+  "key": "undine_8",
+  "text": "You'll be able to focus even during the most <color=accent>intense</color> encounters with the girls you find.",
+  "notes": ""
+ },
+ {
+  "key": "undine_9",
+  "text": "Um...",
+  "notes": ""
+ },
+ {
+  "key": "undine_10",
+  "text": "Nevermind.",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_5",
+  "text": "》The fairy fades away, and you decide to get out of the spring.",
+  "notes": ""
+ },
+ {
+  "key": "undine_bathe_6",
+  "text": "》You feel thoroughly relaxed and refreshed.",
+  "notes": ""
+ },
+ {
+  "key": "undine_rest_3",
+  "text": "》The fairy fades away, and you decide to get up from your rest.",
+  "notes": ""
+ },
+ {
+  "key": "undine_rest_4",
+  "text": "》You feel thoroughly relaxed and refreshed.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_1",
+  "text": "》You arrive at a dead-end covered in sand. A glowing orb floats on a platform in the center of the room.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_2",
+  "text": "》As you approach the orb, you hear a voice call out.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_3",
+  "text": "H-how did you manage to find my room?",
+  "notes": ""
+ },
+ {
+  "key": "gnome_4",
+  "text": "》A fairy suddenly appears before you!",
+  "notes": ""
+ },
+ {
+  "key": "gnome_5",
+  "text": "That orb is precious, be careful around it!",
+  "notes": ""
+ },
+ {
+  "key": "gnome_6",
+  "text": "My sisters are very <color=accent>interested</color> in your progress through these caverns.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_7",
+  "text": "I wouldn't want to see you fail,<pause=0.3> not that I care much or anything! I just don't want to see my sisters disappointed.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_8",
+  "text": "I'll give you my blessing for luck.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_9",
+  "text": "Be grateful for it, I don't help just anyone that passes through here.",
+  "notes": ""
+ },
+ {
+  "key": "gnome_10",
+  "text": "I'll-<pause=0.3> I mean my sisters will be looking forward to the rest of your journey...",
+  "notes": ""
+ },
+ {
+  "key": "gnome_11",
+  "text": "》The fairy fades away with a slightly flustered look.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_name",
+  "text": "Sphinx",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_description",
+  "text": "A proud and powerful mythical creature who is part lion and part human. Her commanding words can easily convince others to do her bidding. Due to a strong desire to rule over others, she is known to keep humans as sex slaves if they satisfy her.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_1",
+  "text": "》You enter a temple and find a girl sitting on a throne.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_2",
+  "text": "》She seems to notice you approaching.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_3",
+  "text": "Hmm, a human? And one lacking in manners, it seems.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_4",
+  "text": "You stand before a powerful sphinx, human. Show some <color=accent>courtesy</color>, and I might forgive you.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_5",
+  "text": "》Her <color=accent>words</color> paralyze you. Unable to move or response, you continue to stare at her.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_6",
+  "text": "Ignoring my request? Humans like you need to be taught some manners.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_7",
+  "text": "<color=accent>Kneel.</color>",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_8",
+  "text": "<pause=0.5>》Her commanding <color=accent>words</color> seem to take control of you, instantly bringing you to your knees.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_intro_9",
+  "text": "》She slowly approaches you...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_1",
+  "text": "I only commanded you to kneel, not to get as hard as a rock.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_2",
+  "text": "Aren't you <color=accent>enjoying</color> this a bit too much?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_3",
+  "text": "Your<pause=0.3><color=accent> pathetic</color><pause=0.3> cock looks like it will lose at any second～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_4",
+  "text": "Uwah, you got even<pause=0.3><color=accent> harder</color>～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_5",
+  "text": "You can hold it in, right? You wouldn't want to cum so quickly just from my foot, <color=accent>right</color>?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_6",
+  "text": "This<pause=0.3><color=accent> weak</color><pause=0.3> cock looks like it will blow at any moment～ I bet you would instantly lose to my <color=accent>command</color>...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle1_7",
+  "text": "<color=accent>Cum.</color>",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_1",
+  "text": "You came so much, and you're still so hard. Oh-",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_2",
+  "text": "It looks like my <color=accent>command</color> was too powerful. You've completely submitted to me.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_3",
+  "text": "You're so <color=accent>pathetic</color>, it's a bit entertaining.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_4",
+  "text": "This huge cock might be the only good thing about you...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_5",
+  "text": "I wonder how many more times you can <color=accent>cum</color>～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_6",
+  "text": "Hmm, if you can keep on cumming then I might have a use for you after all. You can be my <color=accent>slave</color>, forever～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_7",
+  "text": "You came again!",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_8",
+  "text": "Do you have a hint of shame, human? Or should I call you <color=accent>my slave</color>?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_9",
+  "text": "Your cock is still so energetic, too...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss1_10",
+  "text": "It looks like I have a new <color=accent>slave</color> that can keep me entertained. Let's keep on going～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_1",
+  "text": "Wow, you completely covered me. It looks like you still have your conscious, too...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_2",
+  "text": "Did your giant cock want to <color=accent>impregnate</color> my feet that badly?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_3",
+  "text": "How is your cock is still so energetic～?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_4",
+  "text": "You seem to have a bit of willpower left. I wonder if you could last for another round.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_5",
+  "text": "It's not often a human's mind can survive my commands. Surely, you won't lose control after a few more.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win1_6",
+  "text": "<color=accent>Keep on going.</color>",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_1",
+  "text": "Such a perverted human. Why my armpits?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_2",
+  "text": "You're rutting me like a <color=accent>mindless beast</color>～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_3",
+  "text": "If you keep up this pace you might cum even faster than last time, you know...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_4",
+  "text": "I'll admit, a pathetic quick-shot like you is a bit entertaining.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_5",
+  "text": "C'mon, hold it in a bit more～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_battle2_6",
+  "text": "Not yet...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_1",
+  "text": "You blasted out so much for your second time. You might have let out even more than earlier-",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_2",
+  "text": "Oh, it looks like you actually did become a <color=accent>mindless beast</color>...",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_3",
+  "text": "I guess my <color=accent>commands</color> were too strong for you after all～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_4",
+  "text": "I'm surprised you're still at full mast after all that. Did you like my armpits that much?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_5",
+  "text": "Maybe you can keep me entertained after all.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_6",
+  "text": "<color=accent>Continue pumping.</color>",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_7",
+  "text": "If you can keep on going long enough to <color=accent>satisfy me</color>, maybe I'll allow you to become my slave. What do you think of that?",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_8",
+  "text": "Oh wait, you don't think at all anymore!",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_9",
+  "text": "At least you're still able to release such a huge amount of cum.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_10",
+  "text": "A pathetic human like you only has one purpose.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_11",
+  "text": "To keep me entertained with your endless stamina, and huge cock～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_loss2_12",
+  "text": "I'm sure you'll enjoy being my <color=accent>slave</color>, forever.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_1",
+  "text": "You blasted out so much for your second time. You might have let out even more than earlier～",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_2",
+  "text": "And you still have your mind intact.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_3",
+  "text": "For a<pause=0.3><color=accent> pathetic<pause=0.3> pervert</color><pause=0.3> such as yourself, I'm slightly impressed.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_4",
+  "text": "You managed to entertain me for now.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_5",
+  "text": "I permit you to come back if you wish to entertain me again.",
+  "notes": ""
+ },
+ {
+  "key": "sphinx_win2_6",
+  "text": "Maybe I'll even allow you to become my <color=accent>slave</color>～",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_name",
+  "text": "Cyclops",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_description",
+  "text": "Solitary creatures who mostly resemble humans except for their one eye. In the distant past, cyclops lived along with humans. At some point, for unknown reasons, the humans and cyclops distanced themselves and started to live separately.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_1",
+  "text": "》You find a ladder hidden in a nook of the cave.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_2",
+  "text": "》You can hear some water flowing below, but cannot peer down far enough to see the bottom.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_3",
+  "text": "》You decide to climb down...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_4",
+  "text": "》Once you finally reach the bottom, you discover the source of the water.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_5",
+  "text": "》Looking up, you see a cyclops girl is preoccupied with cleaning herself.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_6",
+  "text": "》As you approach closer, she notices you!",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_7",
+  "text": "W-who is there? A human?!",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_8",
+  "text": "You must be disgusted by my eye, right? Humans always run away when they see someone like me.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_9",
+  "text": "Why aren't you running? M-maybe you don't mind it? That makes me happy...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_intro_10",
+  "text": "Those pants look a bit tighter than before... If you don't mind, how about you <color=accent>undress</color> and come a little closer～",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_battle_1",
+  "text": "Ahhn～! You're the first human I've ever been with, but I think you might be my perfect match.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_battle_2",
+  "text": "I love this soo～ much. Are you feeling good, too?",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_battle_3",
+  "text": "Haah～",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_battle_4",
+  "text": "I can feel your rod pulsing harder! You must be close now, right?",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_battle_5",
+  "text": "Come on, don't hold back. Give me <color=accent>everything</color> you have～",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_1",
+  "text": "Wow, you <color=accent>filled</color> me up soo～ much.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_2",
+  "text": "You can still go on, right? I want to make you feel <color=accent>even better</color>...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_3",
+  "text": "》Without waiting for your response, she continues bouncing up and down in a frenzy.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_4",
+  "text": "You might be my <color=accent>soulmate</color>. We're so compatible～",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_5",
+  "text": "Oh, you're trying to hold back for me? Don't worry about that, cum as much as you want!",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_6",
+  "text": "See? Didn't that <color=accent>feel good</color>?",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_loss_7",
+  "text": "I hope you aren't exhausted yet. I want to show you my love<pause=0.3><color=accent> all<pause=0.3> night<pause=0.3> long</color>...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_1",
+  "text": "How was it? Did you feel as good as I hope～?",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_2",
+  "text": "Despite my eye, you're still so nice to me...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_3",
+  "text": "Maybe we were meant to be soulma-? Hah, nevermind. I'm sure you want to explore more before settling down.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_4",
+  "text": "<color=accent>Unless</color>...",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_5",
+  "text": "If you want to, I mean. Maybe, when you're not busy, we can get to <color=accent>know eachother</color> a little more.",
+  "notes": ""
+ },
+ {
+  "key": "cyclops_win_6",
+  "text": "I hope I get to see you again～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_name",
+  "text": "Goblin Innkeeper",
+  "notes": ""
+ },
+ {
+  "key": "goblin_description",
+  "text": "Money and sex are the only things on a goblin's mind. Despite their small stature, or maybe because of it, their lust is unmatched. Be careful around goblins, or you may find yourself completely drained of both semen and gold.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_1",
+  "text": "》You find a door in one of the winding passages.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_2",
+  "text": "》It looks like an inn, and the lights are still on.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_3",
+  "text": "》You are feeling a bit exhausted from journeying. Maybe you can find a bed inside.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_4",
+  "text": "》You open the door...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_5",
+  "text": "Welcome to- oh, a human?",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_6",
+  "text": "It's rare that a human comes here to rest!",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_7",
+  "text": "It will cost you 3 gold pieces for the night, but...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_8",
+  "text": "Maybe I can lower that inn fee if you can show me a good time.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_9",
+  "text": "I've heard some humans<pause=0.3> absolutely<pause=0.3> <color=accent>love</color><pause=0.3> goblins.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_10",
+  "text": "Our small bodies are <color=accent>soo～ convenient</color>, don't you think?",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_11",
+  "text": "You can just carry us around while <color=accent>breeding</color> us to your heart's content～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_12",
+  "text": "You wouldn't happen to be one of those <color=accent>goblin-lovers</color>, would you?",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_13",
+  "text": "Be warned though, us goblins are notoriously difficult to <color=accent>satisf-</color>",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_14",
+  "text": "<pause=0.5>Wha- I-it's a bit<pause=0.3> <color=accent>bigger</color><pause=0.3> than I expected...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_15",
+  "text": "Huh? Y-you're not even <color=accent>fully hard</color> yet?! Um...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_intro_16",
+  "text": "I-I bet it's just all for show, right, haah... There's <color=accent>no way</color> you could-",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_1",
+  "text": "A～n... Haa Haa...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_2",
+  "text": "Ahh～ Your cock is so <color=accent>thick</color>～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_3",
+  "text": "Faster～ Faster～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_4",
+  "text": "Keep on pumping me with your <color=accent>huge cock</color>!",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_5",
+  "text": "Semen... Sperm～ Hurry! <color=accent>Fill me</color>, ahhn～!",
+  "notes": ""
+ },
+ {
+  "key": "goblin_battle_6",
+  "text": "C-cumming! N-no, I can't, ahhn～, lose. If I cum I lose～! Cumming! Cumming! <color=accent>Cummiing～</color>!",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_1",
+  "text": "It was close, but I guess you lost～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_2",
+  "text": "You're still <color=accent>soo～</color> hard. Your <color=accent>gigantic cock</color> is begging me for more.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_3",
+  "text": "How do you like my boobs, aren't they <color=accent>soft～</color>?",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_4",
+  "text": "What if I gave it a bit more pressure...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_5",
+  "text": "Squeeeze～ Squeeze～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_6",
+  "text": "You're cumming so much. Uwaa～, you just won't stop <color=accent>splurting</color>...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_7",
+  "text": "You sure have some <color=accent>amazing</color> stamina. Too bad you let it out so quickly～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_8",
+  "text": "With a bit of training, you could have <color=accent>easily</color> defeated me.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_9",
+  "text": "Weak～ Weak～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_loss_10",
+  "text": "I'll have to keep <color=accent>training</color> this <color=accent>weak cock</color> until it learns! No time for resting tonight, human～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_win_1",
+  "text": "Haah～ Haah～ Soo much～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_win_2",
+  "text": "It's <color=accent>flowing</color> out～",
+  "notes": ""
+ },
+ {
+  "key": "goblin_win_3",
+  "text": "Y-you win...",
+  "notes": ""
+ },
+ {
+  "key": "goblin_win_4",
+  "text": "》The goblin girl continues to hang off your cock, twitching in delight.",
+  "notes": ""
+ },
+ {
+  "key": "goblin_win_5",
+  "text": "》You decide to let her rest and head to a room to sleep for the night.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_name",
+  "text": "Succubus",
+  "notes": ""
+ },
+ {
+  "key": "succubus_description",
+  "text": "They may look like a cute girl, but these monsters will drain all but the most enduring humans until death. Their mere presence can turn men into beasts who are only interested in releasing load after load of their semen until exhaustion.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_1",
+  "text": "》You find a dark room, lit only by candles and a glowing sigil on the ground.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_2",
+  "text": "》As you step into the room, a creature appears to materialize in front of you!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_3",
+  "text": "Who summons me...?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_4",
+  "text": "Hmm? A human? You must have a lot of confidence to summon a succubus.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_5",
+  "text": "Feeling scared, big boy～? You haven't laid a hand on me yet, even though you're raring to go.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_6",
+  "text": "Your cock has been as hard as can be since I appeared. Sure is pathetic that you haven't taken me yet...",
+  "notes": ""
+ },
+ {
+  "key": "succubus_intro_7",
+  "text": "C'mon, be a man and make me yours～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_1",
+  "text": "》The second you grab onto her horns, she starts sucking harder than you've ever felt before.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_2",
+  "text": "Slurp, slurp, slurp～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_3",
+  "text": "Mnf, slurp, mn～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_4",
+  "text": "》You can't keep this up. She's sucking everything out of you!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_5",
+  "text": "Sluuuurp, Mnngh, sluurp～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_6",
+  "text": "》You can't help but speed up and give into the pleasure. This damn succubus, how is she so good at this?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle1_7",
+  "text": "Sluurp, slurp, Slurrrp～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win1_1",
+  "text": "You were hesitant to start, but you sure gave me a<color=accent><pause=0.3> really<pause=0.3> thick<pause=0.3> load</color>...",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win1_2",
+  "text": "Don't tell me you're tired already?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win1_3",
+  "text": "I'm sure your<color=accent><pause=0.3> huge<pause=0.3> cock<pause=0.3></color> can keep on going.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win1_4",
+  "text": "You won't<color=accent> lose</color> so easily to a little succubus, right～?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win1_5",
+  "text": "Hurry up and show me what you can do!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_1",
+  "text": "》Despite cumming a moment ago, she doesn't stop pleasuring your cock for a moment.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_2",
+  "text": "You sure let out a ton of<color=accent><pause=0.3> thick,<pause=0.3> raunchy<pause=0.3> cum</color>～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_3",
+  "text": "You're still <color=accent>soo～ hard</color>, too...",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_4",
+  "text": "Maybe you can satiate me after a few more rounds, big boy～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_5",
+  "text": "》She continues sucking your cock with all her might.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_6",
+  "text": "C'mon, hold it in～ Give me the <color=accent>tastiest semen</color> you can churn up～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_7",
+  "text": "Eeh, you couldn't hold it in at all...",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_8",
+  "text": "I'll have to <color=accent>punish</color> you until you learn some self-control.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose1_9",
+  "text": "Now get those balls working and churn me up another <color=accent>thick load</color> to drink～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_1",
+  "text": "Ahhn～ You're so rough～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_2",
+  "text": "Did my taunting turn you on that much?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_3",
+  "text": "Mnn, this is amazing!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_4",
+  "text": "Keep it up, keep it up～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_5",
+  "text": "C'mon stud, put that cock to work.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_6",
+  "text": "Hold it in as long as you can～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_battle2_7",
+  "text": "And fill me up lots and lots of your <color=accent>delicious semen</color>!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win2_1",
+  "text": "Aaah...",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win2_2",
+  "text": "You gave me another <color=accent>huge load</color>～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win2_3",
+  "text": "You must have been really pent-up, or maybe you're just as <color=accent>insatiable</color> as me～?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win2_4",
+  "text": "Not bad for a human.",
+  "notes": ""
+ },
+ {
+  "key": "succubus_win2_5",
+  "text": "Thanks for the meal, big boy. Hopefully I didn't take too much of your energy～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_1",
+  "text": "Don't stop yet, that was only round two. I'm sure you can keep going on, right?",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_2",
+  "text": "You let out even more the second time, I bet you could give me<color=accent><pause=0.3> soo<pause=0.3> much<pause=0.3></color> more～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_3",
+  "text": "Go on, cum. Cum!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_4",
+  "text": "Haha! More～ more～",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_5",
+  "text": "Shoot out your huge loads until you're all dried up!",
+  "notes": ""
+ },
+ {
+  "key": "succubus_lose2_6",
+  "text": "You think it's over already? The night's still young, big boy, so churn up more of that<color=accent><pause=0.3> thick<pause=0.3> semen</color>～",
+  "notes": ""
+ },
+ {
+  "key": "imps_name",
+  "text": "Imps",
+  "notes": ""
+ },
+ {
+  "key": "imps_description",
+  "text": "Small and curious demons who like to play tricks on others. Frequently found in small groups, they spend most of their time searching for entertainment.",
+  "notes": ""
+ },
+ {
+  "key": "imps_intro_1",
+  "text": "》You find a quiet area in the cave. It looks like a nice place for a rest.",
+  "notes": ""
+ },
+ {
+  "key": "imps_intro_2",
+  "text": "》You close your eyes...",
+  "notes": ""
+ },
+ {
+  "key": "imps_intro_3",
+  "text": "<color=AB5555>What is this... it's<pause=0.3> huge!</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_intro_4",
+  "text": "<color=557687>I'm not sure it will fit...</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_intro_5",
+  "text": "<color=63782D>It keeps<pause=0.3> twitching, so gross～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_intro_6",
+  "text": "<color=846897>Oh! He's waking up!</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_intro_7",
+  "text": "》You feel something soft and heavy lying on your body. You start to open your eyes...",
+  "notes": ""
+ },
+ {
+  "key": "imps_intro_8",
+  "text": "<color=846897>Good morning～</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_intro_9",
+  "text": "<color=557687>It twitched again!</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_intro_10",
+  "text": "<color=AB5555>Hey human, why is your thing so big?</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_intro_11",
+  "text": "<color=63782D>Maybe all humans are like this.</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_intro_12",
+  "text": "》You're surrounded by a group of imps fawning over your cock.",
+  "notes": ""
+ },
+ {
+  "key": "imps_intro_13",
+  "text": "<color=557687>I heard if you rub it enough it lets out a bunch of essence...</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_intro_14",
+  "text": "<color=63782D>It's already leaking some out～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_intro_15",
+  "text": "<color=846897>Can you give us a<pause=0.3> bunch of your essence～?</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_intro_16",
+  "text": "<color=AB5555>Pleease～</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_intro_17",
+  "text": "<color=63782D>I wanted to go first!</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_intro_18",
+  "text": "<color=557687>I found him first, it should be me.</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_intro_19",
+  "text": "<color=AB5555>You just saw him sleeping in the corner, though...</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_intro_20",
+  "text": "<color=846897>Hey, no fair!</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_battle_1",
+  "text": "<color=846897>He's going so fast!</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_battle_2",
+  "text": "<color=557687>Wow, she's totally out of it after you<pause=0.3> shoved that thing inside her...</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_battle_3",
+  "text": "<color=63782D>Ahnn ahnn aa～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_battle_4",
+  "text": "<color=557687>It must feel really good～</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_battle_5",
+  "text": "<color=AB5555>Mmm mmm～</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_battle_6",
+  "text": "<color=557687>I wonder if he has enough stamina for all of us.</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_battle_7",
+  "text": "<color=63782D>Mnngg aahhnn ah～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_battle_8",
+  "text": "<color=846897>I don't know if we could handle it...</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_battle_9",
+  "text": "<color=846897>He's going faster now!</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_battle_10",
+  "text": "<color=557687>C'mon, fill her with as much essence as you can shoot out～!</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_battle_11",
+  "text": "<color=63782D>Ahh! Ahhnn～! Ahh～!</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_win_1",
+  "text": "<color=AB5555>It won't stop flowing out～</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_win_2",
+  "text": "<color=63782D>Haah haah～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_win_3",
+  "text": "<color=557687>You let out so much, it must have felt<pause=0.3> amazing～</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_win_4",
+  "text": "<color=846897>Humans are kind of scary...</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_win_5",
+  "text": "<color=AB5555>You definitely let out enough for all of us!</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_win_6",
+  "text": "<color=557687>It must be because I encouraged him so much.</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_win_7",
+  "text": "<color=846897>Thanks for the meal～</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_loss_1",
+  "text": "<color=63782D>You filled me up to the brim～</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_loss_2",
+  "text": "<color=AB5555>It's my turn now!</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_loss_3",
+  "text": "<color=846897>I'll help out～</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_loss_4",
+  "text": "<color=557687>I'm sure he has enough for all of us, his cock is still as hard as can be!</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_loss_5",
+  "text": "<color=AB5555>Slurrrp, slurp, sluuurp～</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_loss_6",
+  "text": "<color=63782D>I think he's close...</color>",
+  "notes": "imp3"
+ },
+ {
+  "key": "imps_loss_7",
+  "text": "<color=AB5555>Yay!</color>",
+  "notes": "imp1"
+ },
+ {
+  "key": "imps_loss_8",
+  "text": "<color=557687>Don't waste it! Make sure to lick up every drop～</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "imps_loss_9",
+  "text": "<color=846897>Do me with that<pause=0.3> huge<pause=0.3> cock<pause=0.3> next～</color>",
+  "notes": "imp4"
+ },
+ {
+  "key": "imps_loss_10",
+  "text": "<color=557687>No giving up until we're all satisfied～</color>",
+  "notes": "imp2"
+ },
+ {
+  "key": "treasure_1",
+  "text": "》You find an old looking chest.",
+  "notes": ""
+ },
+ {
+  "key": "treasure_2",
+  "text": "》You decide to open it...",
+  "notes": ""
+ },
+ {
+  "key": "treasure_3",
+  "text": "》You obtained something interesting!",
+  "notes": ""
+ },
+ {
+  "key": "treasure_4",
+  "text": "》You see something inside, but can't find anywhere to store it...",
+  "notes": ""
+ },
+ {
+  "key": "treasure_5",
+  "text": "》There's nothing inside...",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_1",
+  "text": "》You find a large hotspring, with separated pools of various colors.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_2",
+  "text": "》Most of the pools seem occupied by monsters. You decide to sneak away...",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_3",
+  "text": "》But a few horned girls quickly notice you!",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_4",
+  "text": "What's the matter human, do you fear oni that much?",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_5",
+  "text": "You should join us, we're just getting started!",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_6",
+  "text": "Or do you want to wash off first? Let us help～",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_7",
+  "text": "How is it? Enjoying being cleaned by two beautiful girls?",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_8",
+  "text": "He seems to be enjoying this a lot, seeing how hard his thing is pressing against me.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_9",
+  "text": "You have quite a large back for a human, almost on par with an oni!",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_10",
+  "text": "Maybe we should continue in the bathe.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_11",
+  "text": "》Which bathe will you enter?",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_choice_1",
+  "text": "Sulfur Bath",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_choice_2",
+  "text": "Iron Bath",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_1",
+  "text": "》You get into the sulfur bath with the two girls.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_2",
+  "text": "》They continue to dote you, but the temperature is too much for a human.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_3",
+  "text": "》You decide to get out after a few minutes.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_4",
+  "text": "Aww, already done? I guess you are just a human...",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_5",
+  "text": "Come visit again soon!",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_sulfur_6",
+  "text": "》Despite the short bath, you feel like your strength is replenished.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_1",
+  "text": "》You get into the iron bath with the two girls.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_2",
+  "text": "》It's hotter than any hotspring you've been in before.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_3",
+  "text": "》The two girls continue to dote you, but the temperature is too much.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_4",
+  "text": "》You decide to get out after a few minutes.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_5",
+  "text": "》Before you leave, one of the girls stops you.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_6",
+  "text": "Pretty weak, but I guess you are just a human after all...",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_7",
+  "text": "Take this, and maybe you can last a bit longer next time～",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_8",
+  "text": "》She hands you the cup of alcohol that she was drinking from earlier.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_9",
+  "text": "》Unable to store the cup anywhere, you take a sip and leave it as you exit the hotspring.",
+  "notes": ""
+ },
+ {
+  "key": "hotspring_iron_10",
+  "text": "》You feel like your strength is replenished.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_1",
+  "text": "》You find an abandoned hostel. You decide to enter and rest for the night.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_2",
+  "text": "》Inside you find a bed that has seen better days.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_3",
+  "text": "》You decide to sleep here...",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_4",
+  "text": "》You wake up, something cold starts to cover your body.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_5",
+  "text": "》A ghost is sitting on top of you with your pants already pulled down. You can't move at all!",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_6",
+  "text": "》She slowly mounts you. You can feel a slight pressure embracing you as she starts to move.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_7",
+  "text": "》She continues to smile at you without talking. You can't control your muscles at all, and start to lose control.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_8",
+  "text": "》Unable to delay it any longer, you shoot ropes of cum into the air, straight through her clear body.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_9",
+  "text": "》Seemingly satisfied, she fades away...",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_10",
+  "text": "》You slowly blackout.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_11",
+  "text": "》It's morning, but for some reason you don't feel very well rested.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_12",
+  "text": "》Unable to remember what happened last night, you prepare to leave.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_13",
+  "text": "》You see something sticking to your bed.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_choice_1",
+  "text": "Pick it up",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_choice_2",
+  "text": "Ignore it",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_a_1",
+  "text": "》You pick up the slimy substance and put it into your backpack.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_a_2",
+  "text": "》You want to pick up the slimy substance, but can't find any space to store it.",
+  "notes": ""
+ },
+ {
+  "key": "spirit_girl_b_1",
+  "text": "》You feel like something is following you...",
+  "notes": ""
+ },
+ {
+  "key": "fairies_name",
+  "text": "Great Fairies",
+  "notes": ""
+ },
+ {
+  "key": "fairies_description",
+  "text": "Gnome, Salamander, Sylph, and Undine act as the guardians of the four elements and the monster's realm. Despite their serious roles, they still enjoy teasing and tricks like most other fairies.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_intro_1",
+  "text": "》The caverns open up to a large forest, covered in unfamiliar trees and foliage.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_intro_2",
+  "text": "》After a few moments of looking around, some fairies appear in front of you.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_intro_3",
+  "text": "<color=A36262>It's the human! You finally made it here～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_intro_4",
+  "text": "<color=63782D>Ahn, don't touch me there! H-he's looking...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_intro_5",
+  "text": "<color=A36262>We've been soo～ excited for you to find us here. Gnome has been thinking about it all day long!</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_intro_6",
+  "text": "<color=63782D>Wha- don't say that! Ahnn, you're rubbing too much～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_intro_7",
+  "text": "<color=A36262>We saw you conquer all those other girls. So much vigor for a human!</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_intro_8",
+  "text": "<color=63782D>He's just a human, though. T-there no way he could make it past us...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_intro_9",
+  "text": "<color=807138>Don't get started without us!</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_intro_10",
+  "text": "<color=807138>You may be impressive with that huge, twitching, thing... And your infinite stamina, but...</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_intro_11",
+  "text": "<color=557687>Mnn... He is pretty impressive.</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_intro_12",
+  "text": "<color=807138>Let's even things out, then we can see how strong you really are～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_intro_13",
+  "text": "》She waves her hand while flying near your chest. You feel a tinge.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_intro_14",
+  "text": "<color=807138>Surely you won't need any restarts or help to survive some small fairies like us.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_intro_15",
+  "text": "》Your HP is reduced to one, and can no longer be restored!",
+  "notes": ""
+ },
+ {
+  "key": "fairies_intro_16",
+  "text": "<color=557687>Ahn- too hard. You're getting too excited Sylph...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_intro_17",
+  "text": "<color=807138>Let's teach this human what kind of pleasures us fairies are capable of～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_battle_1_1",
+  "text": "<color=807138>Feeling more sensitive～? That magic I used earlier had some side-effects.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_battle_1_2",
+  "text": "<color=A36262>Every little rub and lick on your magnificent cock must be magnified at least three times by now～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_battle_1_3",
+  "text": "<color=807138>Hehe, maybe it was a bit too strong for you! You're pulsing so hard that it's difficult to not fall off this thing.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_battle_1_4",
+  "text": "<color=63782D>Mnn...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_battle_1_5",
+  "text": "<color=557687>Ahhhn～ Faster...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_1_6",
+  "text": "<color=A36262>Hang on a bit more～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_battle_1_7",
+  "text": "<color=807138>Build up a big load for us～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_1_1",
+  "text": "<color=A36262>Did that feel good? You let out so much, even after being milked by all those other monsters before us.</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_1_2",
+  "text": "<color=807138>See, I knew he was the perfect choice.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_1_3",
+  "text": "》Even while talking, they don't stop rubbing your cock with their tiny bodies.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_win_1_4",
+  "text": "<color=807138>You can still go on, right?</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_1_5",
+  "text": "<color=A36262>We still have plenty of stamina left. We can use it to drain you of all that pent-up cum～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_1_6",
+  "text": "<color=807138>Gnome and Undine seem to be at their limits too, let's change positions.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_1_7",
+  "text": "》The fairies glide around your sensitive cock, making sure you feel every little motion.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_win_1_8",
+  "text": "<color=557687>I was soo close from your finger, but you had to cum all over us before I was finished...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_1_9",
+  "text": "<color=63782D>I-I've been masturbating all day thinking about this, you better not disappoint me!</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_1_10",
+  "text": "<color=A36262>See, it pays off to not hide your feelings. Now this human can show you the pleasure you've been missing out on～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_1_11",
+  "text": "<color=63782D>I'm sure I can take it...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_1_12",
+  "text": "<color=557687>This relentless cock hasn't gone down at all after cumming, though...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_1_13",
+  "text": "<color=807138>That just means we'll have to keep going. We'll milk rope after rope out of him until he can finally be satisfied～!</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_1_1",
+  "text": "<color=63782D>Eeeh, already?</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_1_2",
+  "text": "<color=557687>I'm disappointed in you, I was looking forward to much more...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_1_3",
+  "text": "<color=807138>All that build up, and you couldn't even survive one round...</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_1_4",
+  "text": "<color=A36262>I guess we'll have to force you to give us what we want～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_loss_1_5",
+  "text": "<color=63782D>You're twitching so much already, is your masochistic cock going to blast us with more ropes of cum?</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_1_6",
+  "text": "<color=557687>He must really enjoy being insulted...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_1_7",
+  "text": "<color=807138>Maybe we went a bit too hard on him.</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_1_8",
+  "text": "<color=A36262>Or maybe we should punish him a lot more～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_loss_1_9",
+  "text": "<color=63782D>Useless human～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_1_10",
+  "text": "<color=63782D>A-again?!</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_1_11",
+  "text": "<color=A36262>There's no helping him at this point...</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_loss_1_12",
+  "text": "<color=557687>Get ready, we're going to put that useless cock to much more work.</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_1_13",
+  "text": "<color=807138>Let's find out if he truly has the infinite amount of stamina we expected!</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_battle_2_1",
+  "text": "<color=557687>I can barely wrap my arms around this giant thing...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_2_2",
+  "text": "<color=63782D>And he's pressing his tip against me soo hard～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_battle_2_3",
+  "text": "<color=557687>You must be feeling even more sensitive than before. Every little movement I make, you twitch like you're about to explode all over us again.</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_2_4",
+  "text": "<color=63782D>You just came earlier, so hold it in a bit more...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_battle_2_5",
+  "text": "<color=807138>Mmmn... Yeah, you'll need to try more to satisfy us～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_battle_2_6",
+  "text": "<color=A36262>Haah... don't stop yet...</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_battle_2_7",
+  "text": "<color=557687>Hold it in, hold it in～</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_2_8",
+  "text": "<color=63782D>Not yet～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_battle_2_9a",
+  "text": "<color=A36262>4...</color>",
+  "notes": ""
+ },
+ {
+  "key": "fairies_battle_2_9",
+  "text": "<color=807138>3...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_2_10",
+  "text": "<color=557687>2...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_battle_2_11",
+  "text": "<color=63782D>1!</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_2_1",
+  "text": "<color=63782D>Again, so much～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_2_2",
+  "text": "<color=557687>He really does have infinite stamina...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_2_3",
+  "text": "<color=A36262>You covered us even more the second time～ You really are relentless.</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_2_4",
+  "text": "<color=807138>You'll be busy from now on, human～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_2_5",
+  "text": "<color=63782D>Let's play with him a bit more first!</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_2_6",
+  "text": "<color=A36262>You managed to conquer all those other monster girls, and now you've added us to your harem～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_2_7",
+  "text": "<color=807138>I bet keeping us all satisfied would be no trouble at all～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_2_8",
+  "text": "<color=63782D>He's such a beast...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_2_9",
+  "text": "<color=557687>And we'll have to keep him thoroughly satisfied as payment～</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_2_10",
+  "text": "<color=63782D>A-ahnn～ You're rubbing me so much with that giant dick...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_2_11",
+  "text": "<color=807138>Are you going to cover us in ropes of thick cum again～?</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_win_2_12",
+  "text": "<color=A36262>Amazing...</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_win_2_13",
+  "text": "<color=557687>His never-ending libido is hard to resist～</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_win_2_14",
+  "text": "<color=63782D>Do you want to keep going?</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_win_2_15",
+  "text": "<color=807138>Hehe, we'll have a lot of fun from now on～</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_2_1",
+  "text": "<color=63782D>More...</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_2_2",
+  "text": "》The fairies look at you with hunger in their eyes.",
+  "notes": ""
+ },
+ {
+  "key": "fairies_loss_2_3",
+  "text": "<color=557687>You let out so much...</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_2_4",
+  "text": "<color=807138>You want to keep going, right?</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_2_5",
+  "text": "<color=A36262>We can test his infinite stamina to its limits～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_loss_2_6",
+  "text": "<color=807138>How did you let out even more than before?</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_2_7",
+  "text": "<color=63782D>Amazing～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "fairies_loss_2_8",
+  "text": "<color=A36262>It must feel amazing letting out all of that thick cum over and over with your heightened sensitivty～</color>",
+  "notes": "Salamander"
+ },
+ {
+  "key": "fairies_loss_2_9",
+  "text": "<color=557687>We're not going to stop, human.</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_2_10",
+  "text": "<color=807138>Wow!</color>",
+  "notes": "Sylph"
+ },
+ {
+  "key": "fairies_loss_2_11",
+  "text": "<color=557687>You're ours now.</color>",
+  "notes": "Undine"
+ },
+ {
+  "key": "fairies_loss_2_12",
+  "text": "<color=63782D>Let's keep going～</color>",
+  "notes": "Gnome"
+ },
+ {
+  "key": "ending_1",
+  "text": "Another monster girl conquered.",
+  "notes": ""
+ },
+ {
+  "key": "ending_2",
+  "text": "Maybe you can finally find some time to rest...",
+  "notes": ""
+ },
+ {
+  "key": "ending_3",
+  "text": "But it seems the others have already caught up to you.",
+  "notes": ""
+ },
+ {
+  "key": "ending_4",
+  "text": "Just a few more rounds...",
+  "notes": ""
+ }
+]

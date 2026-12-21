@@ -1,0 +1,888 @@
+[0] lorem_short :: Lorem
+[1] lorem_medium :: Lorem ipsum dolor sit amet
+[2] lorem_long :: Lorem ipsum dolor sit amet, consectetur adidiscing elit. Donec “accumsan” <color=ff0000>ipsum</color> sapien, vitae eleifend sem luctus eget. <pause=1>Duis vulputate dui est.
+[3] socials_tooltip :: Follow for the latest development progress and updates!
+[4] start_button :: Start
+[5] collection_button :: Collection
+[6] settings_button :: Settings
+[7] quit_button :: Quit
+[8] close_button :: Close
+[9] tiles_button :: Tiles
+[10] encounters_button :: Encounters
+[11] replay_intro :: Replay Intro
+[12] replay_battle :: Replay Battle
+[13] replay_win :: Replay Win
+[14] replay_loss :: Replay Loss
+[15] unknown_boss :: Unknown (Boss)
+[16] unknown_elite :: Unknown (Elite)
+[17] unknown_battle :: Unknown (Battle)
+[18] settings_label :: Settings
+[19] resolution :: Resolution
+[20] 1x :: 1x
+[21] 2x :: 2x
+[22] 3x :: 3x
+[23] 4x :: 4x
+[24] fullscreen :: Fullscreen
+[25] audio_label :: [ Audio ]
+[26] overall_volume :: Overall Volume
+[27] effect_volume :: Effect Volume
+[28] music_volume :: Music Volume
+[29] play_sound_bg :: Play Sound in BG
+[30] disable_dialogue_sound :: Disable Dialogue Sounds
+[31] graphics_label :: [ Graphics ]
+[32] v_sync :: V-Sync
+[33] crt_strength :: CRT Strength
+[34] chromatic_aberration :: Chromatic Aberration
+[35] film_grain :: Film Grain
+[36] disableGoalVisuals :: Disable Side Visuals
+[37] gameplay_label :: [ Gameplay ]
+[38] skip_already_seen :: Skip Previously Viewed Dialogue
+[39] confirm_resolution :: Keep resolution settings?
+[40] revert_button :: Revert
+[41] standard_mode :: Standard
+[42] standard_mode_description :: Play through 10 levels to win. Boss coming soon (tm)!
+[43] endless_mode :: Endless
+[44] endless_mode_description :: Play through endlessly, with a boss at level 10. Die at floor 11+ to win.
+[45] resume_button :: Resume
+[46] return_to_title :: Return To Title
+[47] drag_to_sell :: Drag Here to Sell
+[48] mode_selection :: Select Game Mode
+[49] enter_custom_seed :: Custom Seed:
+[50] custom_seed :: enter seed
+[51] return_button :: Return
+[52] confirm_button :: Confirm
+[53] item_selection :: Select <var=count> Items
+[54] take_button :: Take
+[55] game_over :: Maybe next time...
+[56] game_win :: Thanks for playing!
+[57] goal_double :: Double!
+[58] goal_triple :: Triple!
+[59] intro_1 :: Monster girls...
+[60] intro_2 :: Due to their overwhelming urge for human lifeforce, you've always been told to stay away. No one has returned alive after entering their home.
+[61] intro_3 :: Despite this, your desire to know more outweighs the risks. Surely you can survive a few ravenous monster girls.
+[62] intro_4 :: And like many other adventurers before, you enter the cave searching for secrets.
+[63] intro_5 :: Reaching an underground river blocking your path, you decide to turn around and continue searching.
+[64] intro_6 :: But you lose footing on a rock and...
+[65] intro_7 :: You slip.
+[66] intro_8 :: And by sheer luck, or maybe by an invisible guide, you are carried to safety deep in the cavern.
+[67] intro_9 :: A large doorway stands before you, unlike anything else you had seen before.
+[68] intro_10 :: You decide to walk through, entering the realm of monsters...
+[69] stat_total_exhaustion :: Total exhaustion dealt
+[70] stat_maximum_pump :: Maximum exhaustion per pump
+[71] stat_gold_gained :: Gold gained
+[72] stat_gold_spent :: Gold spent at shops
+[73] stat_new_items :: New items discovered
+[74] stat_new_battles :: New battles discovered
+[75] stat_normal_battles :: Normal battles entered
+[76] stat_elite_battles :: Elite battles entered
+[77] stat_random_encounters :: Random Encounters entered
+[78] stat_shops :: Shops entered
+[79] stat_legendary :: Legendary items obtained
+[80] stat_fairies :: Fairies visited
+[81] map_default :: Entrance
+[82] map_unknown :: ???
+[83] map_randomEncounter :: Random Encounter
+[84] map_elite :: Elite Monster
+[85] map_battle :: Monster
+[86] map_shop :: Shop
+[87] map_boss :: Boss Monster
+[88] epp_description :: Exhaustion per pump (EPP) - Exhaustion dealt to the monsters per pump through your inventory.
+[89] combines_with :: Combines: 
+[90] luck :: Luck
+[91] rarity_common :: Common
+[92] rarity_uncommon :: Uncommon
+[93] rarity_rare :: Rare
+[94] rarity_legendary :: Legendary
+[95] type_tile :: Tile
+[96] type_food :: Food
+[97] type_toy :: Toy
+[98] type_tool :: Tool
+[99] type_relic :: Relic
+[100] type_junk :: Junk
+[101] type_buff :: Buff
+[102] type_power :: Power
+[103] type_blessing :: Blessing
+[104] type_curse :: Curse
+[105] breeding_progress :: Breeding in 
+Progress
+[106] battle_loss :: After being nearly drained to death, you manage to escape. On the way back to the main tunnel, you find some coins!
+[107] no_item :: None
+[108] canteen_name :: Canteen
+[109] canteen_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+[110] sandwich_name :: Sandwich
+[111] sandwich_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=always>Always:</color> Modifies exhaustion dealt by items in the same row as this by <var=modifier>.
+[112] lantern_name :: Lantern
+[113] lantern_description :: <color=always>Always:</color> Modifies exhaustion dealt by adjacent items by +<var=modifier>.
+[114] compass_name :: Compass
+[115] compass_description :: <color=always>Always:</color> Modifies exhaustion dealt by items on the same column by +<var=modifier>.
+[116] basket_name :: Picnic Basket
+[117] basket_description :: <color=onpump>On pump:</color> If placed on the lowest row, deal +<var=exhaustion> exhaustion.
+[118] map_name :: Old Map
+[119] map_description :: <color=always>Always:</color> Modifies exhaustion dealt by items on the same row by +<var=modifier>.
+[120] multitool_name :: Multi-tool
+[121] multitool_description :: <color=always>Always:</color> Modifies exhaustion dealt by all items by +<var=modifier>.
+[122] vibrating_egg_name :: Vibrating Egg
+[123] vibrating_egg_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion. Increase exhaustion dealt by +<var=increase>.
+
+<color=enterbattle>On enter battle:</color> Reset exhaustion gains.
+[124] binding_ropes_name :: Binding Ropes
+[125] binding_ropes_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=enterbattle>On enter elite battle:</color> Increase exhaustion dealt by +<var=increase>.
+[126] ground_horn_name :: Ground Horn
+[127] ground_horn_description :: <color=always>Always:</color> Multiply exhaustion dealt by items diagonal of this by x<var=modifier>.
+
+<color=enterbattle>On enter battle:</color> Increase multiplier by +<var=increase>.
+[128] slime_essence_name :: Slime Essence
+[129] slime_essence_description :: <color=enterbattle>On enter battle:</color> Increase exhaustion dealt by all items by +<var=increase>.
+[130] bag_of_toys_name :: Bag of Toys
+[131] bag_of_toys_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=enterbattle>On enter battle:</color> Increase exhaustion dealt by +<var=increase>.
+[132] lusty_elixir_name :: Lusty Elixir
+[133] lusty_elixir_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>. Increase multiplier by +<var=increase>.
+
+<color=enterbattle>On enter battle:</color> Reset multipliers.
+[134] bottomless_bag_of_toys_name :: Bottomless Bag of Toys
+[135] bottomless_bag_of_toys_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=enterbattle>On enter battle:</color> Increase exhaustion dealt by +<var=increase>.
+
+<color=entershop>On enter shop:</color> Reset exhaustion gains.
+[136] bloodgem_name :: Bloodgem
+[137] bloodgem_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=enterbattle>On enter battle:</color> Consume the item above this to increase exhaustion dealt by +<var=increase>.
+[138] lifegem_name :: Lifegem
+[139] lifegem_description :: <color=ondestroy>On destroy <var=remaining> (<var=amount>) items:</color> Restore a life up to 3 maximum.
+[140] silver_tiara_name :: Silver Tiara
+[141] silver_tiara_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+
+<color=enterbattle>On enter battle:</color> Consume the item to the right of this to increase multipler by +<var=increase>.
+[142] golden_bracelet_name :: Golden Bracelet
+[143] golden_bracelet_description :: <color=ondestroy>On destroy item:</color> Gain <var=amount> gold.
+[144] gem_of_consumption_name :: Gem of Consumption
+[145] gem_of_consumption_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+
+<color=enterbattle>On enter battle:</color> If the item below this is uncommon rarity or above, consume the item to increase multiplier by +<var=increase>.
+[146] amulet_of_avarice_name :: Amulet of Avarice
+[147] amulet_of_avarice_description :: <color=ondestroy>On destroy <var=remaining> (<var=amount>) items:</color> Gain 1 inventory row up to 10 maximum.
+[148] vampiric_necklace_name :: Vampiric Necklace
+[149] vampiric_necklace_description :: <color=enterbattle>On enter battle:</color> Consume all adjacent items around this to increase exhaustion dealt by all items by +<var=increase> per consumed item.
+[150] handful_of_seeds_name :: Handful of Seeds
+[151] handful_of_seeds_description :: <color=enterbattle>On enter battle:</color> If the first row of your inventory is empty, create temporary common items to fill the slots.
+[152] dandelion_bouquet_name :: Dandelion Bouquet
+[153] dandelion_bouquet_description :: <color=onpump>On pump:</color> If this item is the only one in its row, deal +<var=exhaustion> exhaustion.
+[154] spacious_bag_name :: Spacious Bag
+[155] spacious_bag_description :: <color=always>Always:</color> Gain 1 inventory row up to 10 maximum.
+[156] lucky_clover_name :: Lucky Clover
+[157] lucky_clover_description :: <color=always>Always:</color> Increase luck by +<var=amount>, increasing by +<var=increase> for each empty inventory slot.
+[158] wildflowers_name :: Wildflowers
+[159] wildflowers_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> for each empty inventory slot.
+[160] potted_clover_name :: Potted Clover
+[161] potted_clover_description :: <color=winbattle>On win battle:</color> Gain <var=amount> gold per empty inventory slot.
+[162] blessed_herbs_name :: Blessed Herbs
+[163] blessed_herbs_description :: <color=onpump>On pump:</color> If you have at least <var=amount> empty inventory slots, multiply exhaustion dealt by x<var=modifier>.
+[164] rock_name :: Rock
+[165] rock_description :: <color=always>Always:</color> It's just a rock.
+[166] gardening_gloves_name :: Gardening Gloves
+[167] gardening_gloves_description :: <color=enterbattle>On enter battle:</color> You find a rock and add it to your inventory.
+[168] wrench_name :: Wrench
+[169] wrench_description :: <color=enterbattle>On enter battle:</color> Combine junk objects adjacent to this into a random object of any rarity. More junk objects used increases the chance for higher rarities.
+[170] sack_of_junk_name :: Sack of Junk
+[171] sack_of_junk_description :: <color=sell>On sell item:</color> If item is not junk, gain a random piece of junk to replace it.
+
+<color=onpump>On pump:</color> <var=amount>% chance to replace a random piece of junk in your inventory with a useful item. Chance is affected by luck.
+[172] boulder_name :: Boulder
+[173] boulder_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+[174] toolbox_name :: Toolbox
+[175] toolbox_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> for each junk item in your inventory.
+[176] magic_box_name :: Magic Box
+[177] magic_box_description :: <color=onpump>On pump:</color> If adjacent to a junk item, consume that item and deal <var=amount>% of the battle's total required exhaustion.
+[178] mini_slime_name :: Mini Slime
+[179] mini_slime_description :: <color=enterbattle>On enter battle:</color> Copy a random item for the rest of the battle.
+
+<color=always>Currently Copying:</color> <var=current>.
+[180] doll_name :: Doll
+[181] doll_description :: <color=losebattle>On lose battle:</color> Prevent losing a life, destroying this in the process.
+[182] buff_slime_name :: Buff Slime
+[183] buff_slime_description :: <color=enterbattle>On enter battle:</color> Copy a random buff for the rest of the battle. Buff will be triggered when this item is triggered.
+
+<color=always>Currently Copying:</color> <var=current>.
+[184] swirling_orb_name :: Swirling Orb
+[185] swirling_orb_description :: <color=enterbattle>On enter battle:</color> Permanently multiply all item's exhaustion randomly from x<var=min> to x<var=max>.
+[186] half_slime_name :: Half Slime
+[187] half_slime_description :: <color=onpump>On pump:</color> Retrigger the item's "On Pump" to the left of this.
+[188] chaotic_orb_name :: Chaotic Orb
+[189] chaotic_orb_description :: <color=enterbattle>On enter battle:</color> Destroy a random item to multiply all other item's exhaustion by x<var=modifier>.
+[190] leftovers_name :: Leftovers
+[191] leftovers_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+
+<color=onpump>On pump:</color> <var=chance>% chance to be destroyed.
+[192] coupon_name :: Coupon
+[193] coupon_description :: <color=always>Always:</color> Reduce shop costs by <var=amount>%.
+[194] spider_charm_name :: Spider Charm
+[195] spider_charm_description :: <color=reroll>On reroll:</color> Permanently increase luck by <var=amount>.
+[196] alchemical_orb_name :: Alchemical Orb
+[197] alchemical_orb_description :: <color=enterencounter>On enter encounter:</color> Gain <var=amount>% (or at least 1 gold) interest on your gold.
+[198] web_covered_rope_name :: Web-covered Rope
+[199] web_covered_rope_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion.
+
+<color=reroll>On reroll:</color> Increase exhaustion dealt by +<var=increase>.
+[200] golden_idol_name :: Golden Idol
+[201] golden_idol_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> per gold you have.
+[202] golden_elixir_name :: Golden Elixir
+[203] golden_elixir_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold you have.
+[204] golden_slime_name :: Golden Slime
+[205] golden_slime_description :: <color=sell>On sell item:</color> <var=chance>% chance to duplicate a random item in your inventory.
+[206] paper_name :: Paper
+[207] paper_description :: <color=onpump>On pump:</color> Increase this item's value by +<var=amount>.
+[208] contract_name :: Contract
+[209] contract_description :: <color=onpump>On pump:</color> Deal +<var=exhaustion> exhaustion, increasing by +<var=increase> per gold value of all items in your inventory.
+[210] dated_certificate_name :: Dated Certificate
+[211] dated_certificate_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+
+<color=entershop>On enter shop:</color> Reduce multiplier by -<var=decrease>.
+[212] paintbrush_name :: Paintbrush
+[213] paintbrush_description :: <color=always>Always:</color> Increase value of all junk items by +<var=amount>.
+[214] ring_of_charming_name :: Ring of Charming
+[215] ring_of_charming_description :: <color=enterbattle>On enter battle:</color> Increase value of all of your items by +<var=increase>.
+[216] hungry_slime_name :: Hungry Slime
+[217] hungry_slime_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold value of this item.
+
+<color=enterbattle>On enter battle:</color> Destroy the items items to the left and right of this, and add their gold values to this item.
+[218] golden_scroll_name :: Golden Scroll
+[219] golden_scroll_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per gold value of all items in your inventory.
+[220] polymorphic_elixir_name :: Polymorphic Elixir
+[221] polymorphic_elixir_description :: <color=onpump>On pump:</color> Randomly deal -<var=min> to +<var=max> exhaustion.
+[222] polymorphic_gem_name :: Polymorphic Gem
+[223] polymorphic_gem_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt randomly by x<var=min> to x<var=max>.
+[224] cursed_charm_name :: Cursed Charm
+[225] cursed_charm_description :: <color=onpump>On pump:</color> Deal +<var=amount> exhaustion.
+
+<color=always>Always:</color> Decrease luck by -<var=decrease>.
+[226] stone_crown_name :: Stone Crown
+[227] stone_crown_description :: <color=onpump>On pump:</color> If all items in your inventory are common quality, multiply exhaustion dealt by x<var=modifier>.
+[228] thorns_name :: Thorns
+[229] thorns_description :: <color=onpump>On pump:</color> If in an elite or boss battle, multiply exhaustion dealt by x<var=modifier>.
+[230] sleepy_slime_name :: Sleepy Slime
+[231] sleepy_slime_description :: <color=onpump>On pump:</color> <var=amount>% chance to retrigger all items before this.
+[232] sparkling_crown_name :: Sparkling Crown
+[233] sparkling_crown_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> per rare or higher quality item in your inventory.
+[234] broken_doll_name :: Broken Doll
+[235] broken_doll_description :: Just an abandoned doll with silver hair and red eyes.
+[236] bone_name :: Bone
+[237] bone_description :: Hopefully not from a human.
+[238] gravel_name :: Gravel
+[239] gravel_description :: You can barely hold onto it.
+[240] queen_slime_name :: Queen Slime
+[241] queen_slime_description :: <color=enterbattle>On enter battle:</color> If you have space, create a permanent copy of the first item in your inventory.
+[242] oni_killer_name :: Oni Killer
+[243] oni_killer_description :: <color=onpump>On pump:</color> <var=chance>% chance to retrigger the item above this, and all items in between.
+[244] black_card_name :: Black Card
+[245] black_card_description :: <color=always>Always:</color> Reduce shop reroll costs by <var=reduce>%. Increase luck by +<var=luckIncrease>.
+
+<color=entershop>On enter shop:</color> First item bought is free.
+[246] vampiric_slime_name :: Vampiric Slime
+[247] vampiric_slime_description :: <color=onpump>On pump:</color> If below 100% of the battle's required exhaustion, consume a random item and deal <var=amount>% of the battle's total required exhaustion.
+[248] king_crown_name :: King's Crown
+[249] king_crown_description :: <color=always>Always:</color> All items other than this are considered junk.
+[250] jester_hat_name :: Jester's Hat
+[251] jester_hat_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>, increasing by +<var=increase> for each unique item in your inventory.
+[252] ectoplasmic_slime_name :: Ectoplasmic Slime
+[253] ectoplasmic_slime_description :: <color=entershop>On exit shop:</color> Activate, making your inventory always feel full.
+
+<color=onpump>On pump:</color> When active, retrigger all items before this.
+[254] sylph_name :: Sylph's Blessing
+[255] sylph_description :: <color=onpump>On pump:</color> <var=amount>% chance to gain 1 gold. Chance is affected by luck.
+[256] salamander_name :: Salamander's Blessing
+[257] salamander_description :: <color=onpump>On pump:</color> If active, multiply exhaustion dealt by x<var=modifier>. Remaining battles: <var=remaining>.
+
+<color=losebattle>On lose battle:</color> Activate for <var=amount> battles.
+[258] undine_name :: Undine's Blessing
+[259] undine_description :: <color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+[260] gnome_name :: Gnome's Blessing
+[261] gnome_description :: <color=onpump>On pump:</color> <var=amount>% chance to retrigger all items. Chance is affected by luck.
+[262] well_rested_name :: Well Rested
+[263] well_rested_description :: <color=always>Duration:</color> <var=remaining> battles.
+
+<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+[264] tired_name :: Tired
+[265] tired_description :: <color=always>Duration:</color> <var=remaining> battles.
+
+<color=enterbattle>On enter battle:</color> Gain <var=amount> gold.
+
+<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+[266] determination_name :: Determination
+[267] determination_description :: <color=always>Duration:</color> <var=remaining> battles.
+
+<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+[268] growing_strength_name :: Growing Strength
+[269] growing_strength_description :: <color=always>Remaining Duration:</color> <var=duration>.
+
+<color=onpump>On pump:</color> Multiply exhaustion dealt by x<var=modifier>.
+
+<color=enterbattle>On enter battle:</color> Increase multiplier by +<var=increase>.
+
+<color=losebattle>On exit battle:</color> Reduce duration by 1.
+[270] shadowed_backpack_name :: Second Shadow
+[271] shadowed_backpack_description :: <color=always>Always:</color> Increase your inventory size to the maximum allowed.
+
+<color=entershop>On enter shop:</color> Reduce item cost by <var=reduction>%.
+
+<color=entershop>On exit shop:</color> Shrink your inventory back to its normal size and remove this buff.
+[272] shop_1_welcome_back :: Welcome back～
+[273] shop_1_welcome :: Welcome～
+[274] shop_1_thank :: Thanks for your purchase.
+[275] shop_1_wow :: Wow, you bought so much～
+[276] shop_1_plenty :: We have plenty in stock.
+[277] shop_1_rare :: It’s a rare one!
+[278] shop_1_very_rare :: I don’t see too many of those!
+[279] pink_slime_intro_1 :: <pause=1.0>》You approach a secluded spring. This pool seems to be disconnected from the surrounding water but looks clean.<pause=1> Would you like to have a drink?
+[280] pink_slime_choice_1 :: Drink
+[281] pink_slime_choice_2 :: Walk Away
+[282] pink_slime_intro_2 :: 》You scoop some water in your hands and take a sip...
+[283] pink_slime_intro_3 :: 》It's surprisingly refreshing! The water is cool and crisp with a slightly sweet taste.
+[284] pink_slime_intro_4 :: Ahhn～!
+[285] pink_slime_intro_5 :: 》A slime emerges from the water!
+[286] pink_slime_intro_6 :: Oh, it's a human! Most of the monsters living here know a slime when they see one, but it seems you aren't so perceptive...
+[287] pink_slime_intro_7 :: Did you enjoy <color=accent>drinking</color> me? Did you enjoy having a part of me <color=accent>inside</color> of you?
+[288] pink_slime_intro_8 :: 》Suddenly, you notice your skin tingling. It feels significantly more sensitive than before.
+[289] pink_slime_intro_9 :: My flesh has a strong <color=accent>aphrodisiac</color> effect on humans, you know. I wonder if you're already <color=accent>feeling</color> its power～
+[290] pink_slime_intro_10 :: Maybe I can help you...
+[291] pink_slime_intro_11 :: 》The slime climbs out of her pool and jumps on top of you!
+[292] pink_slime_intro_2b :: W-<pause=0.5>wait!
+[293] pink_slime_intro_3b :: 》A slime emerges from the water!
+[294] pink_slime_intro_4b :: Why did you walk away, and not have a sip of my <color=accent>delicious<pause=0.3> slime</color>?<pause=0.3> You were <color=accent>staring</color> at me with such a parched expression too...
+[295] pink_slime_intro_5b :: I haven't seen a human in a long time, and I need to <color=accent>replenish</color> my core so...
+[296] pink_slime_intro_6b :: Maybe you can help me～
+[297] pink_slime_intro_7b :: 》The slime climbs out of her pool and jumps on top of you!
+[298] pink_slime_battle_1 :: Do you prefer <color=accent>breasts</color>?
+[299] pink_slime_battle_2 :: How about...<pause=1> <color=accent>butts</color>?
+[300] pink_slime_battle_3 :: I can change my form to <color=accent>anything</color> you desire～
+[301] pink_slime_battle_4 :: You are rather<pause=0.3> ahnn～<pause=0.3> large, though. Your cock is almost able to touch my <color=accent>core</color>.
+[302] pink_slime_battle_5 :: But does your <color=accent>stamina</color> match your<pause=0.3> <color=accent>huge<pause=0.3> size～</color><pause=1> Let's find out!
+[303] pink_slime_win_1 :: Hah, hah...<pause=1> Amazing, you <color=accent>filled</color> me up with soo～<pause=0.3> much of your essence. You even<pause=0.3> <color=accent>covered</color><pause=0.3> my core...
+[304] pink_slime_win_2 :: You must have been soo <pause=0.3><color=accent>pent-<pause=0.3>up～</color><pause=0.3> I bet you could satisfy a slime like me<color=accent><pause=0.3> all<pause=0.3> night<pause=0.3> long</color>.
+[305] pink_slime_win_3 :: I wish I could keep going, but I'm completely <color=accent>exhausted</color>...
+[306] pink_slime_win_4 :: Let me know if you ever need me to <color=accent>drain</color> you of that<pause=0.3> <color=accent>delicious<pause=0.3> essence</color><pause=0.3> again.
+[307] pink_slime_loss_1 :: Eeeh... you're already <color=accent>exhausted</color>?
+[308] pink_slime_loss_2 :: It looks like your<pause=0.3> <color=accent>uselessly<pause=0.3> huge</color><pause=0.3> cock is all bark and no bite!
+[309] pink_slime_loss_3 :: Oh, you think we're stopping? I'm not <color=accent>satisfied</color> yet～
+[310] pink_slime_loss_4 :: <pause=1.5>Wha-?<pause=0.5> Already <color=accent>cumming</color> again? Go ahead, just give in and let it<pause=0.3> <color=accent>all<pause=0.3> out</color>～
+[311] pink_slime_loss_5 :: This dick<pause=0.3> <color=accent>desperately</color><pause=0.3> needs some training～ It's practically <color=accent>begging</color> for it.
+[312] pink_slime_loss_6 :: I would tell you not to hold back, but I know you couldn't even if you wanted to～
+[313] pink_slime_loss_7 :: Keep on <color=accent>filling</color> me with your<pause=0.3> <color=accent>pathetic<pause=0.3> essence</color>,<pause=1> I won't be stopping any time soon～
+[314] pink_slime_name :: Pink Slime
+[315] pink_slime_description :: Commonly found in stagnant water. Slimes are sought after for their flesh, which is prized by some for its extremely powerful aphrodisiac effects. Slime cores are very sensitive, and touching one is said to give slimes an overwhelming amount of pleasure.
+[316] onikuma_intro_1 :: 》You arrive in a forested area teeming with berry bushes.
+[317] onikuma_intro_2 :: 》Looking around you spot a girl humming to herself while searching through one of the bushes.
+[318] onikuma_intro_3 :: * Mmm-mm<pause=0.5> mm-<pause=0.3>hmmm hmm<pause=0.5> mmm *
+[319] onikuma_intro_4 :: 》She notices you and quickly turns around.
+[320] onikuma_intro_5 :: A h-<pause=0.3>human? How did you get here?
+[321] onikuma_intro_6 :: I-<pause=0.3>I've heard about humans from the other bears. They take whatever they want without asking. Our food, our shelters, or even our<pause=0.5> <color=accent>bodies</color>...
+[322] onikuma_intro_7 :: Is it true that...
+[323] onikuma_intro_8 :: 》She glances at your pants while mumbling to herself. You can't help yourself as your blood starts flow into your crotch.
+[324] onikuma_intro_9 :: Big... thick...
+[325] onikuma_intro_10 :: ...
+[326] onikuma_intro_11 :: Please don't take the other bears for yourself! I-<pause=0.3>I'll take their place instead. P-<pause=0.3>please <color=accent>use me</color> as much as you want.
+[327] onikuma_intro_12 :: Promise me you'll be gentle...
+[328] onikuma_battle_1 :: Y-<pause=0.3>you can go a little faster, I think I'm ready for it...
+[329] onikuma_battle_2 :: Ooouhhnnn～ Y-<pause=0.3>You're plunging so <color=accent>deep</color> inside of me!
+[330] onikuma_battle_3 :: I could smell your<pause=0.3> <color=accent>potent<pause=0.3> pheremones</color><pause=0.3> from the beginning.
+[331] onikuma_battle_4 :: I-<pause=0.3>I'm sure any girl who smells those pheremones would quickly turn into one of your<pause=0.3> <color=accent>cocksleeves</color>.
+[332] onikuma_battle_5 :: How could any of us resist...<pause=0.5> us bears were <color=accent>made to be bred</color> by humans like you～!
+[333] onikuma_battle_6 :: Y-<pause=0.3>you're going even faster?<pause=0.5> Ooouuuggnn!
+[334] onikuma_battle_7 :: F-<pause=0.3>Faster! Make me your<pause=0.3> <color=accent>breeding<pause=0.3> bitch</color>～!
+[335] onikuma_battle_8 :: C-<pause=0.3>cumming!
+[336] onikuma_win_1 :: Haah... haa...
+[337] onikuma_win_2 :: You shot so many<pause=0.3> <color=accent>thick<pause=0.3> ropes</color><pause=0.3> all over～ You covered me, inside and out...
+[338] onikuma_win_3 :: You've<pause=0.3> <color=accent>ruined</color><pause=0.3> me for anyone else after how rough you were... you <color=accent>beast</color>～
+[339] onikuma_win_4 :: You better <color=accent>take responsibility</color>...
+[340] onikuma_loss_1 :: M-<pause=0.3>more...
+[341] onikuma_loss_2 :: 》She starts moving on her own.
+[342] onikuma_loss_3 :: I bet you can still go on, right? No need to be reserved,<pause=0.3> <color=accent>fill<pause=0.3> me</color><pause=0.3> with more of your cum～
+[343] onikuma_loss_4 :: I'll be the best<pause=0.3> <color=accent>cocksleeve</color><pause=0.3> that I can be...
+[344] onikuma_loss_5 :: Humans were made to be<pause=0.3> <color=accent>worshipped</color><pause=0.3> by us bears...
+[345] onikuma_loss_6 :: Give me more of those<pause=0.3> <color=accent>thick,<pause=0.3> virile</color><pause=0.3> strands of cum. Let out <color=accent>rope after rope</color>～
+[346] onikuma_loss_7 :: <pause=1.5>Such a<pause=0.3> <color=accent>huge<pause=0.3> amount</color><pause=0.3> even though you've cum so many times already...
+[347] onikuma_loss_8 :: Maybe I should show you to my <color=accent>sisters</color> next. You can <color=accent>breed</color> all of us to your<pause=0.3> <color=accent>heart's<pause=0.3> content</color>～. We'll need to keep you<pause=0.3> <color=accent>properly<pause=0.3> satisfied</color><pause=0.3> from now on...
+[348] onikuma_name :: Onikuma
+[349] onikuma_description :: Male onikuma are very rarely seen and live in solitude, while females usually live together in small groups. Humans have been known to sometimes trigger breeding instincts of female onikuma, causing them to enter a state of endless lust until satisfied.
+[350] mandragora_intro_1 :: 》Making your way through the cavern, you find an area covered in overgrown vines.
+[351] mandragora_intro_2 :: 》You are unable to progress any further past the tangled mass.
+[352] mandragora_intro_3 :: 》The vines seem to be in bloom, with sweet smelling flowers dripping in an unknown fluid.
+[353] mandragora_intro_4 :: 》As you spend more time standing here, the scent becomes increasingly stronger.
+[354] mandragora_intro_5 :: 》Suddenly the vines start to move!
+[355] mandragora_intro_6 :: ...
+[356] mandragora_intro_7 :: 》A girl-shaped plant emerges from the vines. She stares at you motionless, her arms held out towards you.
+[357] mandragora_intro_8 :: 》An intoxicatingly sweet aroma overwhelms you. You can't help yourself as you start to approach the girl.
+[358] mandragora_intro_9 :: Come...
+[359] mandragora_intro_10 :: 》Once you get within range, she slowly encloses you in her arms and covers you in vines...
+[360] mandragora_battle_1 :: 》She engulfs your penis in a flower bulb dripping with warm, viscous fluids.
+[361] mandragora_battle_2 :: Need... nectar...
+[362] mandragora_battle_3 :: 》The stamen inside her flower bulb massages your tip gently as she steadily tightens her grip around the bulb.
+[363] mandragora_battle_4 :: Delicious...
+[364] mandragora_battle_5 :: 》Her hand's speed slowly increases. You feel a sense of warmth pulsating throughout your body.
+[365] mandragora_battle_6 :: Cum...
+[366] mandragora_win_1 :: 》After filling her bulb's ovule, she collects the remaining semen in her hands.
+[367] mandragora_win_2 :: 》She drinks the semen while looking at you, seemingly satisfied with the amount.
+[368] mandragora_win_3 :: Full...
+[369] mandragora_win_4 :: 》Her vines slowly untangle you, and she once again disappears into the entanglement of vines.
+[370] mandragora_loss_1 :: 》You completely filled her bulb's ovule with semen. You think that it is finally over...
+[371] mandragora_loss_2 :: 》Her vines tighten slightly around you. She brings another bulb near your head, dripping a sweet tasting liquid into your mouth.
+[372] mandragora_loss_3 :: 》Despite cumming a moment ago, you feel completely revitalized.
+[373] mandragora_loss_4 :: Give... more...
+[374] mandragora_loss_5 :: 》She continues pumping the soft bulb while looking at you with disappointment.
+[375] mandragora_loss_6 :: 》Up and down, up and down, up and down.
+[376] mandragora_loss_7 :: 》You feel an inhuman amount of seed being squeezed out of you while her velvety soft bulb absorbs every single rope you release.
+[377] mandragora_loss_8 :: More...
+[378] mandragora_loss_9 :: 》The sweet nectar feeding you continues to bring you close to another orgasm.
+[379] mandragora_loss_10 :: 》As you cum again, the softness and warmth of her flower seems to envelop your entire body.
+[380] mandragora_loss_11 :: 》Maybe you can stay like this for a little longer...
+[381] mandragora_name :: Mandragora
+[382] mandragora_description :: A plant that looks shockingly similar to a human girl. They are rumored to obtain their nutrients from semen extracted after capturing their prey not unlike a venus flytrap. Their roots and flowers are also said to completely cure sterility in males.
+[383] sylph_1 :: 》You find a small well covered in weeds. Looking into the well, you see something shining at the bottom.
+[384] sylph_choice_1 :: Throw coin in
+[385] sylph_choice_2 :: Reach in
+[386] sylph_reach_1 :: 》You reach in, searching for the shiny object.
+[387] sylph_reach_2 :: 》...
+[388] sylph_reach_3 :: 》Finally, you grab onto something solid.
+[389] sylph_reach_4 :: 》As you try to remove it from the water it dissolves in between your fingers...
+[390] sylph_reach_5 :: 》When you start to walk away, a voice calls out to you.
+[391] sylph_reach_6 :: Trying to steal from my well? I'm a bit disappointed...
+[392] sylph_reach_7 :: 》A fairy appears before you!
+[393] sylph_toss_1 :: 》You take a coin out of your pocket and toss it in the well.
+[394] sylph_toss_2 :: 》The coin seems to disappear into the water. Suddenly, a voice calls out to you.
+[395] sylph_toss_3 :: So generous! I'm pleased with your offering.
+[396] sylph_toss_4 :: 》A fairy appears before you!
+[397] sylph_empty_1 :: 》You search through your pockets, but don't find anything.
+[398] sylph_empty_2 :: 》It seems that you're out of coins...
+[399] sylph_empty_3 :: 》When you start to walk away, a voice calls out to you.
+[400] sylph_empty_4 :: You don't have any gold to offer? I suppose it's the thought that counts...
+[401] sylph_empty_5 :: 》A fairy appears before you!
+[402] sylph_2 :: I've been watching you for awhile now, ever since you made your way through the gate. It's not very often a human finds this place.
+[403] sylph_3 :: You have a lot of<pause=0.3><color=accent> potential</color>. I wouldn't want to see you squander it.
+[404] sylph_4 :: Hmm, I know. I'll give you something helpful to help you survive all those<pause=0.3> <color=accent>ravenous</color><pause=0.3> girls you seem to find.
+[405] sylph_5 :: Hopefully I can see you again, soon...
+[406] sylph_6 :: 》As she fades away, you can feel yourself being draped in golden warmth.
+[407] salamander_1 :: 》You discover an active lava cave while looking for a place to rest.
+[408] salamander_2 :: 》An old, chipped statue of some animal stands before you. While you're examining the statue, a voice calls out.
+[409] salamander_3 :: I'm impressed you managed to find this place.
+[410] salamander_4 :: 》A fairy appears before you!
+[411] salamander_5 :: Hello, human～ Me and my sisters have been watching you since you passed the gate into our world.
+[412] salamander_6 :: You seem very <color=accent>skilled</color> for a human. They usually don't last long once coming here, but you're different.
+[413] salamander_7 :: After seeing what you can do, you've definitely piqued my interest.
+[414] salamander_8 :: I'd love to see you succeed with your journey through the caverns.
+[415] salamander_9 :: I'll give you something useful to help...
+[416] salamander_10 :: Whenever you feel like you're too exhausted to go on, just think of me～
+[417] salamander_11 :: I'll give you the<pause=0.3> <color=accent>energy</color><pause=0.3> you need to help against any girl you encounter.
+[418] salamander_12 :: Maybe we'll see each other again...
+[419] salamander_13 :: 》As she fades away, you are embraced with a sense of warmth and encouragement.
+[420] undine_1 :: 》Tucked deep inside one of the cavern passages, you find a spring.
+[421] undine_2 :: 》It looks like a good place to rest.
+[422] undine_choice_1 :: Bathe
+[423] undine_choice_2 :: Rest
+[424] undine_bathe_1 :: 》You remove your belongings and place them nearby.
+[425] undine_bathe_2 :: 》You enter the spring. The fresh water cleanses all exhaustion from your body.
+[426] undine_bathe_3 :: 》You close your eyes for a moment.
+[427] undine_bathe_4 :: I see that you're enjoying my spring.
+[428] undine_rest_1 :: 》You place your backpack on the ground, using it as a pillow as you close your eyes for a bit.
+[429] undine_rest_2 :: I see that you're enjoying the atmosphere here.
+[430] undine_3 :: 》You open your eyes to find a fairy floating near you.
+[431] undine_4 :: My sisters have been watching your journey through the caverns.
+[432] undine_5 :: They seem to be impressed with your<pause=0.3> <color=accent>abilities</color>...
+[433] undine_6 :: ...
+[434] undine_7 :: I'll give you something to help you relax.
+[435] undine_8 :: You'll be able to focus even during the most <color=accent>intense</color> encounters with the girls you find.
+[436] undine_9 :: Um...
+[437] undine_10 :: Nevermind.
+[438] undine_bathe_5 :: 》The fairy fades away, and you decide to get out of the spring.
+[439] undine_bathe_6 :: 》You feel thoroughly relaxed and refreshed.
+[440] undine_rest_3 :: 》The fairy fades away, and you decide to get up from your rest.
+[441] undine_rest_4 :: 》You feel thoroughly relaxed and refreshed.
+[442] gnome_1 :: 》You arrive at a dead-end covered in sand. A glowing orb floats on a platform in the center of the room.
+[443] gnome_2 :: 》As you approach the orb, you hear a voice call out.
+[444] gnome_3 :: H-how did you manage to find my room?
+[445] gnome_4 :: 》A fairy suddenly appears before you!
+[446] gnome_5 :: That orb is precious, be careful around it!
+[447] gnome_6 :: My sisters are very <color=accent>interested</color> in your progress through these caverns.
+[448] gnome_7 :: I wouldn't want to see you fail,<pause=0.3> not that I care much or anything! I just don't want to see my sisters disappointed.
+[449] gnome_8 :: I'll give you my blessing for luck.
+[450] gnome_9 :: Be grateful for it, I don't help just anyone that passes through here.
+[451] gnome_10 :: I'll-<pause=0.3> I mean my sisters will be looking forward to the rest of your journey...
+[452] gnome_11 :: 》The fairy fades away with a slightly flustered look.
+[453] sphinx_name :: Sphinx
+[454] sphinx_description :: A proud and powerful mythical creature who is part lion and part human. Her commanding words can easily convince others to do her bidding. Due to a strong desire to rule over others, she is known to keep humans as sex slaves if they satisfy her.
+[455] sphinx_intro_1 :: 》You enter a temple and find a girl sitting on a throne.
+[456] sphinx_intro_2 :: 》She seems to notice you approaching.
+[457] sphinx_intro_3 :: Hmm, a human? And one lacking in manners, it seems.
+[458] sphinx_intro_4 :: You stand before a powerful sphinx, human. Show some <color=accent>courtesy</color>, and I might forgive you.
+[459] sphinx_intro_5 :: 》Her <color=accent>words</color> paralyze you. Unable to move or response, you continue to stare at her.
+[460] sphinx_intro_6 :: Ignoring my request? Humans like you need to be taught some manners.
+[461] sphinx_intro_7 :: <color=accent>Kneel.</color>
+[462] sphinx_intro_8 :: <pause=0.5>》Her commanding <color=accent>words</color> seem to take control of you, instantly bringing you to your knees.
+[463] sphinx_intro_9 :: 》She slowly approaches you...
+[464] sphinx_battle1_1 :: I only commanded you to kneel, not to get as hard as a rock.
+[465] sphinx_battle1_2 :: Aren't you <color=accent>enjoying</color> this a bit too much?
+[466] sphinx_battle1_3 :: Your<pause=0.3><color=accent> pathetic</color><pause=0.3> cock looks like it will lose at any second～
+[467] sphinx_battle1_4 :: Uwah, you got even<pause=0.3><color=accent> harder</color>～
+[468] sphinx_battle1_5 :: You can hold it in, right? You wouldn't want to cum so quickly just from my foot, <color=accent>right</color>?
+[469] sphinx_battle1_6 :: This<pause=0.3><color=accent> weak</color><pause=0.3> cock looks like it will blow at any moment～ I bet you would instantly lose to my <color=accent>command</color>...
+[470] sphinx_battle1_7 :: <color=accent>Cum.</color>
+[471] sphinx_loss1_1 :: You came so much, and you're still so hard. Oh-
+[472] sphinx_loss1_2 :: It looks like my <color=accent>command</color> was too powerful. You've completely submitted to me.
+[473] sphinx_loss1_3 :: You're so <color=accent>pathetic</color>, it's a bit entertaining.
+[474] sphinx_loss1_4 :: This huge cock might be the only good thing about you...
+[475] sphinx_loss1_5 :: I wonder how many more times you can <color=accent>cum</color>～
+[476] sphinx_loss1_6 :: Hmm, if you can keep on cumming then I might have a use for you after all. You can be my <color=accent>slave</color>, forever～
+[477] sphinx_loss1_7 :: You came again!
+[478] sphinx_loss1_8 :: Do you have a hint of shame, human? Or should I call you <color=accent>my slave</color>?
+[479] sphinx_loss1_9 :: Your cock is still so energetic, too...
+[480] sphinx_loss1_10 :: It looks like I have a new <color=accent>slave</color> that can keep me entertained. Let's keep on going～
+[481] sphinx_win1_1 :: Wow, you completely covered me. It looks like you still have your conscious, too...
+[482] sphinx_win1_2 :: Did your giant cock want to <color=accent>impregnate</color> my feet that badly?
+[483] sphinx_win1_3 :: How is your cock is still so energetic～?
+[484] sphinx_win1_4 :: You seem to have a bit of willpower left. I wonder if you could last for another round.
+[485] sphinx_win1_5 :: It's not often a human's mind can survive my commands. Surely, you won't lose control after a few more.
+[486] sphinx_win1_6 :: <color=accent>Keep on going.</color>
+[487] sphinx_battle2_1 :: Such a perverted human. Why my armpits?
+[488] sphinx_battle2_2 :: You're rutting me like a <color=accent>mindless beast</color>～
+[489] sphinx_battle2_3 :: If you keep up this pace you might cum even faster than last time, you know...
+[490] sphinx_battle2_4 :: I'll admit, a pathetic quick-shot like you is a bit entertaining.
+[491] sphinx_battle2_5 :: C'mon, hold it in a bit more～
+[492] sphinx_battle2_6 :: Not yet...
+[493] sphinx_loss2_1 :: You blasted out so much for your second time. You might have let out even more than earlier-
+[494] sphinx_loss2_2 :: Oh, it looks like you actually did become a <color=accent>mindless beast</color>...
+[495] sphinx_loss2_3 :: I guess my <color=accent>commands</color> were too strong for you after all～
+[496] sphinx_loss2_4 :: I'm surprised you're still at full mast after all that. Did you like my armpits that much?
+[497] sphinx_loss2_5 :: Maybe you can keep me entertained after all.
+[498] sphinx_loss2_6 :: <color=accent>Continue pumping.</color>
+[499] sphinx_loss2_7 :: If you can keep on going long enough to <color=accent>satisfy me</color>, maybe I'll allow you to become my slave. What do you think of that?
+[500] sphinx_loss2_8 :: Oh wait, you don't think at all anymore!
+[501] sphinx_loss2_9 :: At least you're still able to release such a huge amount of cum.
+[502] sphinx_loss2_10 :: A pathetic human like you only has one purpose.
+[503] sphinx_loss2_11 :: To keep me entertained with your endless stamina, and huge cock～
+[504] sphinx_loss2_12 :: I'm sure you'll enjoy being my <color=accent>slave</color>, forever.
+[505] sphinx_win2_1 :: You blasted out so much for your second time. You might have let out even more than earlier～
+[506] sphinx_win2_2 :: And you still have your mind intact.
+[507] sphinx_win2_3 :: For a<pause=0.3><color=accent> pathetic<pause=0.3> pervert</color><pause=0.3> such as yourself, I'm slightly impressed.
+[508] sphinx_win2_4 :: You managed to entertain me for now.
+[509] sphinx_win2_5 :: I permit you to come back if you wish to entertain me again.
+[510] sphinx_win2_6 :: Maybe I'll even allow you to become my <color=accent>slave</color>～
+[511] cyclops_name :: Cyclops
+[512] cyclops_description :: Solitary creatures who mostly resemble humans except for their one eye. In the distant past, cyclops lived along with humans. At some point, for unknown reasons, the humans and cyclops distanced themselves and started to live separately.
+[513] cyclops_intro_1 :: 》You find a ladder hidden in a nook of the cave.
+[514] cyclops_intro_2 :: 》You can hear some water flowing below, but cannot peer down far enough to see the bottom.
+[515] cyclops_intro_3 :: 》You decide to climb down...
+[516] cyclops_intro_4 :: 》Once you finally reach the bottom, you discover the source of the water.
+[517] cyclops_intro_5 :: 》Looking up, you see a cyclops girl is preoccupied with cleaning herself.
+[518] cyclops_intro_6 :: 》As you approach closer, she notices you!
+[519] cyclops_intro_7 :: W-who is there? A human?!
+[520] cyclops_intro_8 :: You must be disgusted by my eye, right? Humans always run away when they see someone like me.
+[521] cyclops_intro_9 :: Why aren't you running? M-maybe you don't mind it? That makes me happy...
+[522] cyclops_intro_10 :: Those pants look a bit tighter than before... If you don't mind, how about you <color=accent>undress</color> and come a little closer～
+[523] cyclops_battle_1 :: Ahhn～! You're the first human I've ever been with, but I think you might be my perfect match.
+[524] cyclops_battle_2 :: I love this soo～ much. Are you feeling good, too?
+[525] cyclops_battle_3 :: Haah～
+[526] cyclops_battle_4 :: I can feel your rod pulsing harder! You must be close now, right?
+[527] cyclops_battle_5 :: Come on, don't hold back. Give me <color=accent>everything</color> you have～
+[528] cyclops_loss_1 :: Wow, you <color=accent>filled</color> me up soo～ much.
+[529] cyclops_loss_2 :: You can still go on, right? I want to make you feel <color=accent>even better</color>...
+[530] cyclops_loss_3 :: 》Without waiting for your response, she continues bouncing up and down in a frenzy.
+[531] cyclops_loss_4 :: You might be my <color=accent>soulmate</color>. We're so compatible～
+[532] cyclops_loss_5 :: Oh, you're trying to hold back for me? Don't worry about that, cum as much as you want!
+[533] cyclops_loss_6 :: See? Didn't that <color=accent>feel good</color>?
+[534] cyclops_loss_7 :: I hope you aren't exhausted yet. I want to show you my love<pause=0.3><color=accent> all<pause=0.3> night<pause=0.3> long</color>...
+[535] cyclops_win_1 :: How was it? Did you feel as good as I hope～?
+[536] cyclops_win_2 :: Despite my eye, you're still so nice to me...
+[537] cyclops_win_3 :: Maybe we were meant to be soulma-? Hah, nevermind. I'm sure you want to explore more before settling down.
+[538] cyclops_win_4 :: <color=accent>Unless</color>...
+[539] cyclops_win_5 :: If you want to, I mean. Maybe, when you're not busy, we can get to <color=accent>know eachother</color> a little more.
+[540] cyclops_win_6 :: I hope I get to see you again～
+[541] goblin_name :: Goblin Innkeeper
+[542] goblin_description :: Money and sex are the only things on a goblin's mind. Despite their small stature, or maybe because of it, their lust is unmatched. Be careful around goblins, or you may find yourself completely drained of both semen and gold.
+[543] goblin_intro_1 :: 》You find a door in one of the winding passages.
+[544] goblin_intro_2 :: 》It looks like an inn, and the lights are still on.
+[545] goblin_intro_3 :: 》You are feeling a bit exhausted from journeying. Maybe you can find a bed inside.
+[546] goblin_intro_4 :: 》You open the door...
+[547] goblin_intro_5 :: Welcome to- oh, a human?
+[548] goblin_intro_6 :: It's rare that a human comes here to rest!
+[549] goblin_intro_7 :: It will cost you 3 gold pieces for the night, but...
+[550] goblin_intro_8 :: Maybe I can lower that inn fee if you can show me a good time.
+[551] goblin_intro_9 :: I've heard some humans<pause=0.3> absolutely<pause=0.3> <color=accent>love</color><pause=0.3> goblins.
+[552] goblin_intro_10 :: Our small bodies are <color=accent>soo～ convenient</color>, don't you think?
+[553] goblin_intro_11 :: You can just carry us around while <color=accent>breeding</color> us to your heart's content～
+[554] goblin_intro_12 :: You wouldn't happen to be one of those <color=accent>goblin-lovers</color>, would you?
+[555] goblin_intro_13 :: Be warned though, us goblins are notoriously difficult to <color=accent>satisf-</color>
+[556] goblin_intro_14 :: <pause=0.5>Wha- I-it's a bit<pause=0.3> <color=accent>bigger</color><pause=0.3> than I expected...
+[557] goblin_intro_15 :: Huh? Y-you're not even <color=accent>fully hard</color> yet?! Um...
+[558] goblin_intro_16 :: I-I bet it's just all for show, right, haah... There's <color=accent>no way</color> you could-
+[559] goblin_battle_1 :: A～n... Haa Haa...
+[560] goblin_battle_2 :: Ahh～ Your cock is so <color=accent>thick</color>～
+[561] goblin_battle_3 :: Faster～ Faster～
+[562] goblin_battle_4 :: Keep on pumping me with your <color=accent>huge cock</color>!
+[563] goblin_battle_5 :: Semen... Sperm～ Hurry! <color=accent>Fill me</color>, ahhn～!
+[564] goblin_battle_6 :: C-cumming! N-no, I can't, ahhn～, lose. If I cum I lose～! Cumming! Cumming! <color=accent>Cummiing～</color>!
+[565] goblin_loss_1 :: It was close, but I guess you lost～
+[566] goblin_loss_2 :: You're still <color=accent>soo～</color> hard. Your <color=accent>gigantic cock</color> is begging me for more.
+[567] goblin_loss_3 :: How do you like my boobs, aren't they <color=accent>soft～</color>?
+[568] goblin_loss_4 :: What if I gave it a bit more pressure...
+[569] goblin_loss_5 :: Squeeeze～ Squeeze～
+[570] goblin_loss_6 :: You're cumming so much. Uwaa～, you just won't stop <color=accent>splurting</color>...
+[571] goblin_loss_7 :: You sure have some <color=accent>amazing</color> stamina. Too bad you let it out so quickly～
+[572] goblin_loss_8 :: With a bit of training, you could have <color=accent>easily</color> defeated me.
+[573] goblin_loss_9 :: Weak～ Weak～
+[574] goblin_loss_10 :: I'll have to keep <color=accent>training</color> this <color=accent>weak cock</color> until it learns! No time for resting tonight, human～
+[575] goblin_win_1 :: Haah～ Haah～ Soo much～
+[576] goblin_win_2 :: It's <color=accent>flowing</color> out～
+[577] goblin_win_3 :: Y-you win...
+[578] goblin_win_4 :: 》The goblin girl continues to hang off your cock, twitching in delight.
+[579] goblin_win_5 :: 》You decide to let her rest and head to a room to sleep for the night.
+[580] succubus_name :: Succubus
+[581] succubus_description :: They may look like a cute girl, but these monsters will drain all but the most enduring humans until death. Their mere presence can turn men into beasts who are only interested in releasing load after load of their semen until exhaustion.
+[582] succubus_intro_1 :: 》You find a dark room, lit only by candles and a glowing sigil on the ground.
+[583] succubus_intro_2 :: 》As you step into the room, a creature appears to materialize in front of you!
+[584] succubus_intro_3 :: Who summons me...?
+[585] succubus_intro_4 :: Hmm? A human? You must have a lot of confidence to summon a succubus.
+[586] succubus_intro_5 :: Feeling scared, big boy～? You haven't laid a hand on me yet, even though you're raring to go.
+[587] succubus_intro_6 :: Your cock has been as hard as can be since I appeared. Sure is pathetic that you haven't taken me yet...
+[588] succubus_intro_7 :: C'mon, be a man and make me yours～
+[589] succubus_battle1_1 :: 》The second you grab onto her horns, she starts sucking harder than you've ever felt before.
+[590] succubus_battle1_2 :: Slurp, slurp, slurp～
+[591] succubus_battle1_3 :: Mnf, slurp, mn～
+[592] succubus_battle1_4 :: 》You can't keep this up. She's sucking everything out of you!
+[593] succubus_battle1_5 :: Sluuuurp, Mnngh, sluurp～
+[594] succubus_battle1_6 :: 》You can't help but speed up and give into the pleasure. This damn succubus, how is she so good at this?
+[595] succubus_battle1_7 :: Sluurp, slurp, Slurrrp～
+[596] succubus_win1_1 :: You were hesitant to start, but you sure gave me a<color=accent><pause=0.3> really<pause=0.3> thick<pause=0.3> load</color>...
+[597] succubus_win1_2 :: Don't tell me you're tired already?
+[598] succubus_win1_3 :: I'm sure your<color=accent><pause=0.3> huge<pause=0.3> cock<pause=0.3></color> can keep on going.
+[599] succubus_win1_4 :: You won't<color=accent> lose</color> so easily to a little succubus, right～?
+[600] succubus_win1_5 :: Hurry up and show me what you can do!
+[601] succubus_lose1_1 :: 》Despite cumming a moment ago, she doesn't stop pleasuring your cock for a moment.
+[602] succubus_lose1_2 :: You sure let out a ton of<color=accent><pause=0.3> thick,<pause=0.3> raunchy<pause=0.3> cum</color>～
+[603] succubus_lose1_3 :: You're still <color=accent>soo～ hard</color>, too...
+[604] succubus_lose1_4 :: Maybe you can satiate me after a few more rounds, big boy～
+[605] succubus_lose1_5 :: 》She continues sucking your cock with all her might.
+[606] succubus_lose1_6 :: C'mon, hold it in～ Give me the <color=accent>tastiest semen</color> you can churn up～
+[607] succubus_lose1_7 :: Eeh, you couldn't hold it in at all...
+[608] succubus_lose1_8 :: I'll have to <color=accent>punish</color> you until you learn some self-control.
+[609] succubus_lose1_9 :: Now get those balls working and churn me up another <color=accent>thick load</color> to drink～
+[610] succubus_battle2_1 :: Ahhn～ You're so rough～
+[611] succubus_battle2_2 :: Did my taunting turn you on that much?
+[612] succubus_battle2_3 :: Mnn, this is amazing!
+[613] succubus_battle2_4 :: Keep it up, keep it up～
+[614] succubus_battle2_5 :: C'mon stud, put that cock to work.
+[615] succubus_battle2_6 :: Hold it in as long as you can～
+[616] succubus_battle2_7 :: And fill me up lots and lots of your <color=accent>delicious semen</color>!
+[617] succubus_win2_1 :: Aaah...
+[618] succubus_win2_2 :: You gave me another <color=accent>huge load</color>～
+[619] succubus_win2_3 :: You must have been really pent-up, or maybe you're just as <color=accent>insatiable</color> as me～?
+[620] succubus_win2_4 :: Not bad for a human.
+[621] succubus_win2_5 :: Thanks for the meal, big boy. Hopefully I didn't take too much of your energy～
+[622] succubus_lose2_1 :: Don't stop yet, that was only round two. I'm sure you can keep going on, right?
+[623] succubus_lose2_2 :: You let out even more the second time, I bet you could give me<color=accent><pause=0.3> soo<pause=0.3> much<pause=0.3></color> more～
+[624] succubus_lose2_3 :: Go on, cum. Cum!
+[625] succubus_lose2_4 :: Haha! More～ more～
+[626] succubus_lose2_5 :: Shoot out your huge loads until you're all dried up!
+[627] succubus_lose2_6 :: You think it's over already? The night's still young, big boy, so churn up more of that<color=accent><pause=0.3> thick<pause=0.3> semen</color>～
+[628] imps_name :: Imps
+[629] imps_description :: Small and curious demons who like to play tricks on others. Frequently found in small groups, they spend most of their time searching for entertainment.
+[630] imps_intro_1 :: 》You find a quiet area in the cave. It looks like a nice place for a rest.
+[631] imps_intro_2 :: 》You close your eyes...
+[632] imps_intro_3 :: <color=AB5555>What is this... it's<pause=0.3> huge!</color>
+[633] imps_intro_4 :: <color=557687>I'm not sure it will fit...</color>
+[634] imps_intro_5 :: <color=63782D>It keeps<pause=0.3> twitching, so gross～</color>
+[635] imps_intro_6 :: <color=846897>Oh! He's waking up!</color>
+[636] imps_intro_7 :: 》You feel something soft and heavy lying on your body. You start to open your eyes...
+[637] imps_intro_8 :: <color=846897>Good morning～</color>
+[638] imps_intro_9 :: <color=557687>It twitched again!</color>
+[639] imps_intro_10 :: <color=AB5555>Hey human, why is your thing so big?</color>
+[640] imps_intro_11 :: <color=63782D>Maybe all humans are like this.</color>
+[641] imps_intro_12 :: 》You're surrounded by a group of imps fawning over your cock.
+[642] imps_intro_13 :: <color=557687>I heard if you rub it enough it lets out a bunch of essence...</color>
+[643] imps_intro_14 :: <color=63782D>It's already leaking some out～</color>
+[644] imps_intro_15 :: <color=846897>Can you give us a<pause=0.3> bunch of your essence～?</color>
+[645] imps_intro_16 :: <color=AB5555>Pleease～</color>
+[646] imps_intro_17 :: <color=63782D>I wanted to go first!</color>
+[647] imps_intro_18 :: <color=557687>I found him first, it should be me.</color>
+[648] imps_intro_19 :: <color=AB5555>You just saw him sleeping in the corner, though...</color>
+[649] imps_intro_20 :: <color=846897>Hey, no fair!</color>
+[650] imps_battle_1 :: <color=846897>He's going so fast!</color>
+[651] imps_battle_2 :: <color=557687>Wow, she's totally out of it after you<pause=0.3> shoved that thing inside her...</color>
+[652] imps_battle_3 :: <color=63782D>Ahnn ahnn aa～</color>
+[653] imps_battle_4 :: <color=557687>It must feel really good～</color>
+[654] imps_battle_5 :: <color=AB5555>Mmm mmm～</color>
+[655] imps_battle_6 :: <color=557687>I wonder if he has enough stamina for all of us.</color>
+[656] imps_battle_7 :: <color=63782D>Mnngg aahhnn ah～</color>
+[657] imps_battle_8 :: <color=846897>I don't know if we could handle it...</color>
+[658] imps_battle_9 :: <color=846897>He's going faster now!</color>
+[659] imps_battle_10 :: <color=557687>C'mon, fill her with as much essence as you can shoot out～!</color>
+[660] imps_battle_11 :: <color=63782D>Ahh! Ahhnn～! Ahh～!</color>
+[661] imps_win_1 :: <color=AB5555>It won't stop flowing out～</color>
+[662] imps_win_2 :: <color=63782D>Haah haah～</color>
+[663] imps_win_3 :: <color=557687>You let out so much, it must have felt<pause=0.3> amazing～</color>
+[664] imps_win_4 :: <color=846897>Humans are kind of scary...</color>
+[665] imps_win_5 :: <color=AB5555>You definitely let out enough for all of us!</color>
+[666] imps_win_6 :: <color=557687>It must be because I encouraged him so much.</color>
+[667] imps_win_7 :: <color=846897>Thanks for the meal～</color>
+[668] imps_loss_1 :: <color=63782D>You filled me up to the brim～</color>
+[669] imps_loss_2 :: <color=AB5555>It's my turn now!</color>
+[670] imps_loss_3 :: <color=846897>I'll help out～</color>
+[671] imps_loss_4 :: <color=557687>I'm sure he has enough for all of us, his cock is still as hard as can be!</color>
+[672] imps_loss_5 :: <color=AB5555>Slurrrp, slurp, sluuurp～</color>
+[673] imps_loss_6 :: <color=63782D>I think he's close...</color>
+[674] imps_loss_7 :: <color=AB5555>Yay!</color>
+[675] imps_loss_8 :: <color=557687>Don't waste it! Make sure to lick up every drop～</color>
+[676] imps_loss_9 :: <color=846897>Do me with that<pause=0.3> huge<pause=0.3> cock<pause=0.3> next～</color>
+[677] imps_loss_10 :: <color=557687>No giving up until we're all satisfied～</color>
+[678] treasure_1 :: 》You find an old looking chest.
+[679] treasure_2 :: 》You decide to open it...
+[680] treasure_3 :: 》You obtained something interesting!
+[681] treasure_4 :: 》You see something inside, but can't find anywhere to store it...
+[682] treasure_5 :: 》There's nothing inside...
+[683] hotspring_1 :: 》You find a large hotspring, with separated pools of various colors.
+[684] hotspring_2 :: 》Most of the pools seem occupied by monsters. You decide to sneak away...
+[685] hotspring_3 :: 》But a few horned girls quickly notice you!
+[686] hotspring_4 :: What's the matter human, do you fear oni that much?
+[687] hotspring_5 :: You should join us, we're just getting started!
+[688] hotspring_6 :: Or do you want to wash off first? Let us help～
+[689] hotspring_7 :: How is it? Enjoying being cleaned by two beautiful girls?
+[690] hotspring_8 :: He seems to be enjoying this a lot, seeing how hard his thing is pressing against me.
+[691] hotspring_9 :: You have quite a large back for a human, almost on par with an oni!
+[692] hotspring_10 :: Maybe we should continue in the bathe.
+[693] hotspring_11 :: 》Which bathe will you enter?
+[694] hotspring_choice_1 :: Sulfur Bath
+[695] hotspring_choice_2 :: Iron Bath
+[696] hotspring_sulfur_1 :: 》You get into the sulfur bath with the two girls.
+[697] hotspring_sulfur_2 :: 》They continue to dote you, but the temperature is too much for a human.
+[698] hotspring_sulfur_3 :: 》You decide to get out after a few minutes.
+[699] hotspring_sulfur_4 :: Aww, already done? I guess you are just a human...
+[700] hotspring_sulfur_5 :: Come visit again soon!
+[701] hotspring_sulfur_6 :: 》Despite the short bath, you feel like your strength is replenished.
+[702] hotspring_iron_1 :: 》You get into the iron bath with the two girls.
+[703] hotspring_iron_2 :: 》It's hotter than any hotspring you've been in before.
+[704] hotspring_iron_3 :: 》The two girls continue to dote you, but the temperature is too much.
+[705] hotspring_iron_4 :: 》You decide to get out after a few minutes.
+[706] hotspring_iron_5 :: 》Before you leave, one of the girls stops you.
+[707] hotspring_iron_6 :: Pretty weak, but I guess you are just a human after all...
+[708] hotspring_iron_7 :: Take this, and maybe you can last a bit longer next time～
+[709] hotspring_iron_8 :: 》She hands you the cup of alcohol that she was drinking from earlier.
+[710] hotspring_iron_9 :: 》Unable to store the cup anywhere, you take a sip and leave it as you exit the hotspring.
+[711] hotspring_iron_10 :: 》You feel like your strength is replenished.
+[712] spirit_girl_1 :: 》You find an abandoned hostel. You decide to enter and rest for the night.
+[713] spirit_girl_2 :: 》Inside you find a bed that has seen better days.
+[714] spirit_girl_3 :: 》You decide to sleep here...
+[715] spirit_girl_4 :: 》You wake up, something cold starts to cover your body.
+[716] spirit_girl_5 :: 》A ghost is sitting on top of you with your pants already pulled down. You can't move at all!
+[717] spirit_girl_6 :: 》She slowly mounts you. You can feel a slight pressure embracing you as she starts to move.
+[718] spirit_girl_7 :: 》She continues to smile at you without talking. You can't control your muscles at all, and start to lose control.
+[719] spirit_girl_8 :: 》Unable to delay it any longer, you shoot ropes of cum into the air, straight through her clear body.
+[720] spirit_girl_9 :: 》Seemingly satisfied, she fades away...
+[721] spirit_girl_10 :: 》You slowly blackout.
+[722] spirit_girl_11 :: 》It's morning, but for some reason you don't feel very well rested.
+[723] spirit_girl_12 :: 》Unable to remember what happened last night, you prepare to leave.
+[724] spirit_girl_13 :: 》You see something sticking to your bed.
+[725] spirit_girl_choice_1 :: Pick it up
+[726] spirit_girl_choice_2 :: Ignore it
+[727] spirit_girl_a_1 :: 》You pick up the slimy substance and put it into your backpack.
+[728] spirit_girl_a_2 :: 》You want to pick up the slimy substance, but can't find any space to store it.
+[729] spirit_girl_b_1 :: 》You feel like something is following you...
+[730] fairies_name :: Great Fairies
+[731] fairies_description :: Gnome, Salamander, Sylph, and Undine act as the guardians of the four elements and the monster's realm. Despite their serious roles, they still enjoy teasing and tricks like most other fairies.
+[732] fairies_intro_1 :: 》The caverns open up to a large forest, covered in unfamiliar trees and foliage.
+[733] fairies_intro_2 :: 》After a few moments of looking around, some fairies appear in front of you.
+[734] fairies_intro_3 :: <color=A36262>It's the human! You finally made it here～</color>
+[735] fairies_intro_4 :: <color=63782D>Ahn, don't touch me there! H-he's looking...</color>
+[736] fairies_intro_5 :: <color=A36262>We've been soo～ excited for you to find us here. Gnome has been thinking about it all day long!</color>
+[737] fairies_intro_6 :: <color=63782D>Wha- don't say that! Ahnn, you're rubbing too much～</color>
+[738] fairies_intro_7 :: <color=A36262>We saw you conquer all those other girls. So much vigor for a human!</color>
+[739] fairies_intro_8 :: <color=63782D>He's just a human, though. T-there no way he could make it past us...</color>
+[740] fairies_intro_9 :: <color=807138>Don't get started without us!</color>
+[741] fairies_intro_10 :: <color=807138>You may be impressive with that huge, twitching, thing... And your infinite stamina, but...</color>
+[742] fairies_intro_11 :: <color=557687>Mnn... He is pretty impressive.</color>
+[743] fairies_intro_12 :: <color=807138>Let's even things out, then we can see how strong you really are～</color>
+[744] fairies_intro_13 :: 》She waves her hand while flying near your chest. You feel a tinge.
+[745] fairies_intro_14 :: <color=807138>Surely you won't need any restarts or help to survive some small fairies like us.</color>
+[746] fairies_intro_15 :: 》Your HP is reduced to one, and can no longer be restored!
+[747] fairies_intro_16 :: <color=557687>Ahn- too hard. You're getting too excited Sylph...</color>
+[748] fairies_intro_17 :: <color=807138>Let's teach this human what kind of pleasures us fairies are capable of～</color>
+[749] fairies_battle_1_1 :: <color=807138>Feeling more sensitive～? That magic I used earlier had some side-effects.</color>
+[750] fairies_battle_1_2 :: <color=A36262>Every little rub and lick on your magnificent cock must be magnified at least three times by now～</color>
+[751] fairies_battle_1_3 :: <color=807138>Hehe, maybe it was a bit too strong for you! You're pulsing so hard that it's difficult to not fall off this thing.</color>
+[752] fairies_battle_1_4 :: <color=63782D>Mnn...</color>
+[753] fairies_battle_1_5 :: <color=557687>Ahhhn～ Faster...</color>
+[754] fairies_battle_1_6 :: <color=A36262>Hang on a bit more～</color>
+[755] fairies_battle_1_7 :: <color=807138>Build up a big load for us～</color>
+[756] fairies_win_1_1 :: <color=A36262>Did that feel good? You let out so much, even after being milked by all those other monsters before us.</color>
+[757] fairies_win_1_2 :: <color=807138>See, I knew he was the perfect choice.</color>
+[758] fairies_win_1_3 :: 》Even while talking, they don't stop rubbing your cock with their tiny bodies.
+[759] fairies_win_1_4 :: <color=807138>You can still go on, right?</color>
+[760] fairies_win_1_5 :: <color=A36262>We still have plenty of stamina left. We can use it to drain you of all that pent-up cum～</color>
+[761] fairies_win_1_6 :: <color=807138>Gnome and Undine seem to be at their limits too, let's change positions.</color>
+[762] fairies_win_1_7 :: 》The fairies glide around your sensitive cock, making sure you feel every little motion.
+[763] fairies_win_1_8 :: <color=557687>I was soo close from your finger, but you had to cum all over us before I was finished...</color>
+[764] fairies_win_1_9 :: <color=63782D>I-I've been masturbating all day thinking about this, you better not disappoint me!</color>
+[765] fairies_win_1_10 :: <color=A36262>See, it pays off to not hide your feelings. Now this human can show you the pleasure you've been missing out on～</color>
+[766] fairies_win_1_11 :: <color=63782D>I'm sure I can take it...</color>
+[767] fairies_win_1_12 :: <color=557687>This relentless cock hasn't gone down at all after cumming, though...</color>
+[768] fairies_win_1_13 :: <color=807138>That just means we'll have to keep going. We'll milk rope after rope out of him until he can finally be satisfied～!</color>
+[769] fairies_loss_1_1 :: <color=63782D>Eeeh, already?</color>
+[770] fairies_loss_1_2 :: <color=557687>I'm disappointed in you, I was looking forward to much more...</color>
+[771] fairies_loss_1_3 :: <color=807138>All that build up, and you couldn't even survive one round...</color>
+[772] fairies_loss_1_4 :: <color=A36262>I guess we'll have to force you to give us what we want～</color>
+[773] fairies_loss_1_5 :: <color=63782D>You're twitching so much already, is your masochistic cock going to blast us with more ropes of cum?</color>
+[774] fairies_loss_1_6 :: <color=557687>He must really enjoy being insulted...</color>
+[775] fairies_loss_1_7 :: <color=807138>Maybe we went a bit too hard on him.</color>
+[776] fairies_loss_1_8 :: <color=A36262>Or maybe we should punish him a lot more～</color>
+[777] fairies_loss_1_9 :: <color=63782D>Useless human～</color>
+[778] fairies_loss_1_10 :: <color=63782D>A-again?!</color>
+[779] fairies_loss_1_11 :: <color=A36262>There's no helping him at this point...</color>
+[780] fairies_loss_1_12 :: <color=557687>Get ready, we're going to put that useless cock to much more work.</color>
+[781] fairies_loss_1_13 :: <color=807138>Let's find out if he truly has the infinite amount of stamina we expected!</color>
+[782] fairies_battle_2_1 :: <color=557687>I can barely wrap my arms around this giant thing...</color>
+[783] fairies_battle_2_2 :: <color=63782D>And he's pressing his tip against me soo hard～</color>
+[784] fairies_battle_2_3 :: <color=557687>You must be feeling even more sensitive than before. Every little movement I make, you twitch like you're about to explode all over us again.</color>
+[785] fairies_battle_2_4 :: <color=63782D>You just came earlier, so hold it in a bit more...</color>
+[786] fairies_battle_2_5 :: <color=807138>Mmmn... Yeah, you'll need to try more to satisfy us～</color>
+[787] fairies_battle_2_6 :: <color=A36262>Haah... don't stop yet...</color>
+[788] fairies_battle_2_7 :: <color=557687>Hold it in, hold it in～</color>
+[789] fairies_battle_2_8 :: <color=63782D>Not yet～</color>
+[790] fairies_battle_2_9a :: <color=A36262>4...</color>
+[791] fairies_battle_2_9 :: <color=807138>3...</color>
+[792] fairies_battle_2_10 :: <color=557687>2...</color>
+[793] fairies_battle_2_11 :: <color=63782D>1!</color>
+[794] fairies_win_2_1 :: <color=63782D>Again, so much～</color>
+[795] fairies_win_2_2 :: <color=557687>He really does have infinite stamina...</color>
+[796] fairies_win_2_3 :: <color=A36262>You covered us even more the second time～ You really are relentless.</color>
+[797] fairies_win_2_4 :: <color=807138>You'll be busy from now on, human～</color>
+[798] fairies_win_2_5 :: <color=63782D>Let's play with him a bit more first!</color>
+[799] fairies_win_2_6 :: <color=A36262>You managed to conquer all those other monster girls, and now you've added us to your harem～</color>
+[800] fairies_win_2_7 :: <color=807138>I bet keeping us all satisfied would be no trouble at all～</color>
+[801] fairies_win_2_8 :: <color=63782D>He's such a beast...</color>
+[802] fairies_win_2_9 :: <color=557687>And we'll have to keep him thoroughly satisfied as payment～</color>
+[803] fairies_win_2_10 :: <color=63782D>A-ahnn～ You're rubbing me so much with that giant dick...</color>
+[804] fairies_win_2_11 :: <color=807138>Are you going to cover us in ropes of thick cum again～?</color>
+[805] fairies_win_2_12 :: <color=A36262>Amazing...</color>
+[806] fairies_win_2_13 :: <color=557687>His never-ending libido is hard to resist～</color>
+[807] fairies_win_2_14 :: <color=63782D>Do you want to keep going?</color>
+[808] fairies_win_2_15 :: <color=807138>Hehe, we'll have a lot of fun from now on～</color>
+[809] fairies_loss_2_1 :: <color=63782D>More...</color>
+[810] fairies_loss_2_2 :: 》The fairies look at you with hunger in their eyes.
+[811] fairies_loss_2_3 :: <color=557687>You let out so much...</color>
+[812] fairies_loss_2_4 :: <color=807138>You want to keep going, right?</color>
+[813] fairies_loss_2_5 :: <color=A36262>We can test his infinite stamina to its limits～</color>
+[814] fairies_loss_2_6 :: <color=807138>How did you let out even more than before?</color>
+[815] fairies_loss_2_7 :: <color=63782D>Amazing～</color>
+[816] fairies_loss_2_8 :: <color=A36262>It must feel amazing letting out all of that thick cum over and over with your heightened sensitivty～</color>
+[817] fairies_loss_2_9 :: <color=557687>We're not going to stop, human.</color>
+[818] fairies_loss_2_10 :: <color=807138>Wow!</color>
+[819] fairies_loss_2_11 :: <color=557687>You're ours now.</color>
+[820] fairies_loss_2_12 :: <color=63782D>Let's keep going～</color>
+[821] ending_1 :: Another monster girl conquered.
+[822] ending_2 :: Maybe you can finally find some time to rest...
+[823] ending_3 :: But it seems the others have already caught up to you.
+[824] ending_4 :: Just a few more rounds...

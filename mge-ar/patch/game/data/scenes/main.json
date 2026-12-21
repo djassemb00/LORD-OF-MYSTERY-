@@ -1,0 +1,908 @@
+{
+    "name": "main",
+    "size": {
+        "x": 675,
+        "y": 540
+    },
+    "components": [
+        {
+            "type": "image",
+            "sprite": "data/sprites/ui/main.png"
+        }
+    ],
+    "children": [
+        {
+            "name": "menuButton",
+            "prefab": "data/scenes/exit_button.json",
+            "position": {
+                "x": 8,
+                "y": 4
+            }
+        },
+        {
+            "name": "hearts",
+            "position": {
+                "x": 588,
+                "y": 6
+            },
+            "pivot": {
+                "x": 0.5,
+                "y": 0
+            },
+            "size": {
+                "x": 157,
+                "y": 24
+            },
+            "components": [
+                {
+                    "type": "horizontalLayoutGroup",
+                    "spacing": 2,
+                    "controlObjectSize": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "position": {
+                "x": 511,
+                "y": 506
+            },
+            "size": {
+                "x": 156,
+                "y": 24
+            },
+            "children": [
+                {
+                    "name": "sprite",
+                    "size": {
+                        "x": 24,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "image"
+                        },
+                        {
+                            "type": "animator",
+                            "initialAnimation": "data/animations/coin/data.json"
+                        }
+                    ]
+                },
+                {
+                    "name": "shadow",
+                    "position": {
+                        "x": 27,
+                        "y": 1
+                    },
+                    "size": {
+                        "x": 127,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "left",
+                            "text": "0 G",
+                            "color": "242538",
+                            "forceColor": true
+                        }
+                    ]
+                },
+                {
+                    "name": "text",
+                    "position": {
+                        "x": 27,
+                        "y": 0
+                    },
+                    "size": {
+                        "x": 127,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "left",
+                            "text": "0 G",
+                            "color": "6d6d87"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "level",
+            "position": {
+                "x": 511,
+                "y": 506
+            },
+            "size": {
+                "x": 151,
+                "y": 24
+            },
+            "children": [
+                {
+                    "name": "shadow",
+                    "position": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "size": {
+                        "x": 151,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "right",
+                            "text": "LV 1",
+                            "color": "242538",
+                            "forceColor": true
+                        }
+                    ]
+                },
+                {
+                    "name": "text",
+                    "size": {
+                        "x": 151,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "right",
+                            "text": "LV 1",
+                            "color": "6d6d87"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "buffs",
+            "position": {
+                "x": 8,
+                "y": 36
+            },
+            "size": {
+                "x": 76,
+                "y": 491
+            },
+            "components": [
+                {
+                    "type": "button"
+                },
+                {
+                    "type": "scrollView"
+                }
+            ],
+            "children": [
+                {
+                    "name": "viewport",
+                    "position": {
+                        "x": 0,
+                        "y": 2
+                    },
+                    "size": {
+                        "x": 76,
+                        "y": 492
+                    },
+                    "components": [
+                        {
+                            "type": "mask"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "name": "content",
+                            "position": {
+                                "x": 0,
+                                "y": 492
+                            },
+                            "size": {
+                                "x": 76,
+                                "y": 0
+                            },
+                            "pivot": {
+                                "x": 0,
+                                "y": 1
+                            },
+                            "components": [
+                                {
+                                    "type": "gridLayoutGroup",
+                                    "spacing": {
+                                        "x": 1,
+                                        "y": 1
+                                    },
+                                    "cellSize": {
+                                        "x": 24,
+                                        "y": 24
+                                    },
+                                    "startCorner": "lowerLeft",
+                                    "constraint": "fixedColumnCount",
+                                    "constraintCount": 3,
+                                    "controlVerticalSize": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "scrollbar",
+                    "position": {
+                        "x": -5,
+                        "y": 0
+                    },
+                    "size": {
+                        "x": 1,
+                        "y": 491
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "12131c"
+                        },
+                        {
+                            "type": "scrollbar"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "name": "handle",
+                            "size": {
+                                "x": 0,
+                                "y": 0
+                            },
+                            "components": [
+                                {
+                                    "type": "image",
+                                    "color": "414162"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "inventoryHolder",
+            "position": {
+                "x": 510,
+                "y": 0
+            },
+            "size": {
+                "x": 157,
+                "y": 540
+            },
+            "components": [
+                {
+                    "type": "mask",
+                    "sprite": "data/sprites/dither/0.png",
+                    "imageType": "tiled"
+                }
+            ],
+            "children": [
+                {
+                    "name": "inventory",
+                    "position": {
+                        "x": 0,
+                        "y": 495
+                    },
+                    "size": {
+                        "x": 157,
+                        "y": 0
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "sprite": "data/sprites/ui/inventory_background.png",
+                            "imageType": "tiled"
+                        },
+                        {
+                            "type": "verticalLayoutGroup",
+                            "controlObjectSize": true
+                        }
+                    ],
+                    "children": [
+                        {
+                            "name": "header",
+                            "size": {
+                                "x": 157,
+                                "y": 32
+                            },
+                            "components": [
+                                {
+                                    "type": "image",
+                                    "sprite": "data/sprites/ui/inventory_header.png"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "name": "epp",
+                                    "position": {
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    "size": {
+                                        "x": 100,
+                                        "y": 32
+                                    },
+                                    "components": [
+                                        {
+                                            "type": "button"
+                                        }
+                                    ],
+                                    "children": [
+                                        {
+                                            "name": "shadow",
+                                            "position": {
+                                                "x": 0,
+                                                "y": -1
+                                            },
+                                            "size": {
+                                                "x": 130,
+                                                "y": 32
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "left",
+                                                    "color": "2a2a41",
+                                                    "text": "EPP: 0",
+                                                    "forceColor": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "name": "text",
+                                            "size": {
+                                                "x": 130,
+                                                "y": 32
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "left",
+                                                    "color": "6d6d87",
+                                                    "text": "EPP: 0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "current",
+                                    "position": {
+                                        "x": 0,
+                                        "y": 2
+                                    },
+                                    "size": {
+                                        "x": 152,
+                                        "y": 28
+                                    },
+                                    "children": [
+                                        {
+                                            "name": "shadow",
+                                            "position": {
+                                                "x": 0,
+                                                "y": -1
+                                            },
+                                            "size": {
+                                                "x": 152,
+                                                "y": 28
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "right",
+                                                    "verticalAlignment": "top",
+                                                    "color": "2a2a41",
+                                                    "text": "0",
+                                                    "forceColor": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "name": "text",
+                                            "size": {
+                                                "x": 152,
+                                                "y": 28
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "right",
+                                                    "verticalAlignment": "top",
+                                                    "color": "6d6d87",
+                                                    "text": "0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "separator",
+                                    "position": {
+                                        "x": 137,
+                                        "y": 15
+                                    },
+                                    "size": {
+                                        "x": 15,
+                                        "y": 2
+                                    },
+                                    "children": [
+                                        {
+                                            "name": "shadow",
+                                            "size": {
+                                                "x": 15,
+                                                "y": 1
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "image",
+                                                    "color": "2a2a41"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "name": "sprite",
+                                            "position": {
+                                                "x": 0,
+                                                "y": 1
+                                            },
+                                            "size": {
+                                                "x": 15,
+                                                "y": 1
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "image",
+                                                    "color": "6d6d87"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "limit",
+                                    "position": {
+                                        "x": 0,
+                                        "y": 1
+                                    },
+                                    "size": {
+                                        "x": 152,
+                                        "y": 28
+                                    },
+                                    "children": [
+                                        {
+                                            "name": "shadow",
+                                            "position": {
+                                                "x": 0,
+                                                "y": -1
+                                            },
+                                            "size": {
+                                                "x": 152,
+                                                "y": 28
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "right",
+                                                    "verticalAlignment": "bottom",
+                                                    "color": "2a2a41",
+                                                    "text": "0",
+                                                    "forceColor": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "name": "text",
+                                            "size": {
+                                                "x": 152,
+                                                "y": 28
+                                            },
+                                            "components": [
+                                                {
+                                                    "type": "text",
+                                                    "size": 12,
+                                                    "horizontalAlignment": "right",
+                                                    "verticalAlignment": "bottom",
+                                                    "color": "6d6d87",
+                                                    "text": "0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "content",
+                            "size": {
+                                "x": 155,
+                                "y": 0
+                            },
+                            "components": [
+                                {
+                                    "type": "gridLayoutGroup",
+                                    "spacing": {
+                                        "x": 1,
+                                        "y": 1
+                                    },
+                                    "cellSize": {
+                                        "x": 38,
+                                        "y": 38
+                                    },
+                                    "startCorner": "upperLeft",
+                                    "constraint": "fixedColumnCount",
+                                    "constraintCount": 4,
+                                    "controlVerticalSize": true
+                                }
+                            ]
+                        },
+                        {
+                            "name": "footer",
+                            "size": {
+                                "x": 157,
+                                "y": 2
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "pumpTimer",
+            "position": {
+                "x": 509,
+                "y": 497
+            },
+            "size": {
+                "x": 160,
+                "y": 1
+            },
+            "components": [
+                {
+                    "type": "slider"
+                }
+            ],
+            "children": [
+                {
+                    "name": "background",
+                    "size": {
+                        "x": 160,
+                        "y": 1
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "242538"
+                        }
+                    ]
+                },
+                {
+                    "name": "fill",
+                    "size": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "88354a"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "timer",
+            "position": {
+                "x": 90,
+                "y": 410
+            },
+            "size": {
+                "x": 412,
+                "y": 1
+            },
+            "components": [
+                {
+                    "type": "slider"
+                }
+            ],
+            "children": [
+                {
+                    "name": "background",
+                    "size": {
+                        "x": 412,
+                        "y": 1
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "242538"
+                        }
+                    ]
+                },
+                {
+                    "name": "fill",
+                    "size": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "88354a"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "progress1",
+            "position": {
+                "x": 89,
+                "y": 0
+            },
+            "size": {
+                "x": 2,
+                "y": 410
+            },
+            "components": [
+                {
+                    "type": "slider",
+                    "direction": "bottomToTop"
+                }
+            ],
+            "children": [
+                {
+                    "name": "background",
+                    "size": {
+                        "x": 2,
+                        "y": 410
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "242538"
+                        }
+                    ]
+                },
+                {
+                    "name": "fill",
+                    "position": {
+                        "x": 0,
+                        "y": 410
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "size": {
+                        "x": 2,
+                        "y": 0
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "88354a"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "progress2",
+            "position": {
+                "x": 501,
+                "y": 0
+            },
+            "size": {
+                "x": 2,
+                "y": 410
+            },
+            "components": [
+                {
+                    "type": "slider",
+                    "direction": "bottomToTop"
+                }
+            ],
+            "children": [
+                {
+                    "name": "background",
+                    "size": {
+                        "x": 2,
+                        "y": 410
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "242538"
+                        }
+                    ]
+                },
+                {
+                    "name": "fill",
+                    "position": {
+                        "x": 0,
+                        "y": 410
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 1
+                    },
+                    "size": {
+                        "x": 2,
+                        "y": 0
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "88354a"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "dialogueBox",
+            "position": {
+                "x": 92,
+                "y": 0
+            },
+            "size": {
+                "x": 408,
+                "y": 530
+            },
+            "components": [
+                {
+                    "type": "button"
+                }
+            ],
+            "children": [
+                {
+                    "name": "shadow",
+                    "position": {
+                        "x": 7,
+                        "y": 425
+                    },
+                    "size": {
+                        "x": 395,
+                        "y": 105
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "right",
+                            "verticalAlignment": "top",
+                            "color": "12131c",
+                            "wrap": true,
+                            "forceColor": true
+                        }
+                    ]
+                },
+                {
+                    "name": "text",
+                    "position": {
+                        "x": 7,
+                        "y": 424
+                    },
+                    "size": {
+                        "x": 395,
+                        "y": 105
+                    },
+                    "components": [
+                        {
+                            "type": "text",
+                            "size": 20,
+                            "horizontalAlignment": "right",
+                            "verticalAlignment": "top",
+                            "color": "6d6d87",
+                            "wrap": true
+                        }
+                    ]
+                },
+                {
+                    "name": "progress",
+                    "position": {
+                        "x": 377,
+                        "y": 500
+                    },
+                    "size": {
+                        "x": 24,
+                        "y": 24
+                    },
+                    "components": [
+                        {
+                            "type": "image",
+                            "color": "00000000"
+                        },
+                        {
+                            "type": "animator",
+                            "initialAnimation": "data/animations/text_indicator/data.json"
+                        }
+                    ]
+                },
+                {
+                    "name": "choices",
+                    "position": {
+                        "x": 204,
+                        "y": 476
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                    },
+                    "size": {
+                        "x": 0,
+                        "y": 0
+                    },
+                    "components": [
+                        {
+                            "type": "gridLayoutGroup",
+                            "spacing": {
+                                "x": 10,
+                                "y": 10
+                            },
+                            "cellSize": {
+                                "x": 177,
+                                "y": 34
+                            },
+                            "startAxis": "vertical",
+                            "constraint": "fixedRowCount",
+                            "constraintCount": 2,
+                            "controlHorizontalSize": true,
+                            "controlVerticalSize": true
+                        },
+                        {
+                            "type": "mask",
+                            "sprite": "data/sprites/dither/0.png",
+                            "imageType": "tiled"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "viewport",
+            "position": {
+                "x": 91,
+                "y": 0
+            },
+            "size": {
+                "x": 410,
+                "y": 410
+            },
+            "components": [
+                {
+                    "type": "mask"
+                }
+            ]
+        },
+        {
+            "name": "viewportCover",
+            "position": {
+                "x": 91,
+                "y": 0
+            },
+            "size": {
+                "x": 410,
+                "y": 410
+            }
+        }
+    ]
+}
