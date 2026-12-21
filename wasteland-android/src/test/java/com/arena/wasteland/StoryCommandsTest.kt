@@ -18,7 +18,7 @@ class StoryCommandsTest {
     }
 
     @Test fun rejectsMissingAndMalformedConditions() {
-        assertNull(StoryCommands.evaluate("<<if \$missing is 1>>Hi<</if>>", emptyMap()))
+        assertNull(StoryCommands.evaluate("<<if \$missing gt 1>>Hi<</if>>", emptyMap()))
         assertNull(StoryCommands.evaluate("<<if \$x is 1>>Hi", mapOf("x" to 1)))
     }
     @Test fun printsIntegersAndNormalizesEmptyNavigationButtons() {
@@ -49,5 +49,40 @@ class StoryCommandsTest {
         val source = "<<showmeter 'health' `\$health / \$maxHealth`>>"
         assertNull(StoryCommands.evaluate(source, mapOf("health" to 0, "maxHealth" to 0)))
         assertNull(StoryCommands.evaluate(source, mapOf("health" to 0)))
+    }
+    @Test fun preparesOnlyActiveTextFields() {
+        val source = "<<textbox \"\$name\" \"\">><<if \$show is 1>><<textbox '\$surname' 'Example'>><</if>>"
+        assertEquals(listOf(StoryField("name", "")), StoryCommands.evaluate(source, mapOf("show" to 0))?.fields)
+        assertEquals(listOf(StoryField("name", ""), StoryField("surname", "Example")),
+            StoryCommands.evaluate(source, mapOf("show" to 1))?.fields)
+        assertNull(StoryCommands.evaluate("<<textbox '\$name' ''>><<textbox '\$name' ''>>", emptyMap()))
+    }
+    @Test fun adjustsIntegerValuesInSourceOrder() {
+        val source = "<<set \$x to 6, \$x++, \$x -= 3, \$x--, \$x += -2>>"
+        assertEquals(mapOf("x" to 1), StoryCommands.evaluate(source, emptyMap())?.variables)
+    }
+
+    @Test fun rejectsArithmeticOverflowAndUnknownVariables() {
+        assertNull(StoryCommands.evaluate("<<set \$x++>>", mapOf("x" to Int.MAX_VALUE)))
+        assertNull(StoryCommands.evaluate("<<set \$x -= 1>>", emptyMap()))
+    }
+    @Test fun computesInPlaceActionWithoutMutatingTheCurrentPassage() {
+        val source = "Points: <<print \$x>> <<if \$x lt 2>><<link 'Increase'>><<set \$x++>><</link>><</if>>"
+        val before = requireNotNull(StoryCommands.evaluate(source, mapOf("x" to 1)))
+        assertEquals(1, before.variables["x"])
+        val after = requireNotNull(StoryCommands.evaluate(source, before.actions.single().variables))
+        assertEquals("Points: 2 ", after.text)
+        assertEquals(emptyList<StoryAction>(), after.actions)
+    }
+
+    @Test fun blocksActionPagesNeedingReplayProtection() {
+        val source = "<<set \$x to 1>><<link 'Increase'>><<set \$x++>><</link>>"
+        assertNull(StoryCommands.evaluate(source, emptyMap()))
+    }
+    @Test fun combinesConditionsWithPrecedenceAndShortCircuiting() {
+        val vars = mapOf("points" to 5, "score" to 10)
+        val source = "<<if \$points gt 0 and \$score lt 10 or \$score is 10 or \$unknown gt 0>>yes<<else>>no<</if>>"
+        assertEquals("yes", StoryCommands.evaluate(source, vars)?.text)
+        assertNull(StoryCommands.evaluate("<<if \$points gt 0 or nonsense>>yes<</if>>", vars))
     }
 }

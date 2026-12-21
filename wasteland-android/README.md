@@ -29,7 +29,7 @@ The separate `Wasteland Android prototype` GitHub Actions workflow installs JDK 
 
 ### Preview on Android
 
-From the prototype start screen, **Import story pack (preview)** opens a local JSON document through Android's picker. The separate, read-only viewer can open a passage by ID and navigate plain links. Passages with unsupported macros, HTML, link setters, or unresolved targets are blocked rather than displaying potentially conditional choices. The original start passage requires SugarCube behavior and is blocked. The viewer does not replace the hand-ported prologue or share its save state.
+From the prototype start screen, **Import story pack (preview)** opens a local JSON document through Android's picker. The separate, read-only viewer can open a passage by ID and navigate plain links. Passages with unsupported macros, unsupported HTML, unsupported link setters, or unresolved targets are blocked rather than displaying potentially conditional choices. The original start passage requires SugarCube behavior and is blocked. The viewer does not replace the hand-ported prologue or share its save state.
 
 The preview now interprets a strict integer-only subset of SugarCube: `set` with literal assignments and nested `if`/`else` with integer comparisons. State follows supported links in memory. Opening a passage by ID or returning to the entry resets preview state. Any unsupported command rejects the passage rather than applying a partial state change. The original opening is still blocked by other macros and HTML.
 
@@ -42,3 +42,28 @@ The native preview renders `showmeter` and `updatemeter` as per-passage progress
 See [the ten-stage migration roadmap](ROADMAP.md) for deliverables, exit criteria, and current verification status.
 
 Stage 1 CI also installs the APK on an API 35 emulator, clears the app data, starts `MainActivity`, and confirms the native start button appears via UI Automator. The artifact is uploaded only after the smoke test passes. With a local device/emulator connected, run `bash wasteland-android/smoke-test.sh` after `assembleDebug` (it clears this prototype's app data).
+
+### Stage 2 source audit
+
+```sh
+python3 wasteland-android/audit_story.py wasteland-android/local-story/story.json \
+  > wasteland-android/local-story/audit.json
+```
+
+Optionally add `--assets-root /path/to/Assets` to verify which referenced files exist locally. On the original export the audit recognized 4,261 static links to unique passages and 167 dynamic candidates; 1,557 link matches include setters (an overlapping count). It inventoried 308 quoted Assets paths and 9 cached audio track names. This is a static scan: runtime-generated links, arbitrary JavaScript, and interpolated asset paths are not fully covered. Actual asset files were not checked.
+
+Stage 2 Drive comparison: 307 of 308 literal paths matched the names listed in all six image ZIPs and the Drive audio folder. The only mismatch was `Assets/img/items/lake.png` (passages 2106–2108); `locations.zip` contains `locations/lake.png`. Treat `Assets/img/locations/lake.png` as a candidate migration alias and verify visually in stage 4. No archive was extracted or packaged. This checks names, not file integrity or runtime-computed references.
+
+Stage 3: the preview supports integer `elseif` branches and selected-link setters such as `[[Continue|Next][$flag to 1]]`. Each choice computes a separate destination state; rendering and unselected links do not apply it. Arbitrary expressions and JavaScript setters remain blocked. The original opening still requires additional audio and markup support.
+
+The imported preview projects simple headings, paragraphs, line breaks, and emphasis into plain native text. Local `Assets/img/` image references become labelled placeholders until the media integration stage. Unsupported tags, remote images and event attributes are rejected; arbitrary HTML is not rendered.
+
+The preview recognizes the opening's `audio :all stop` and literal track play/loop/volume forms as inert media cues, and projects HTTPS anchor labels to plain text. It does not play tracks or open links. A synthetic opening-style fixture checks the combined rendering, audio cues and navigation state. The original opening requires a build and device test; its character-creation destination still uses unsupported form commands.
+
+The preview renders simple `textbox` commands as native editable fields. Entered text is retained in memory while following links and reset on a manual passage jump or a new import. This is form UI only: string values are not yet available to SugarCube comparisons, interpolation, or saves. Character creation still depends on action links, replacements and popups.
+
+The integer evaluator supports `++`, `--`, `+=` and `-=` with literal operands, both in `set` and link setters. Statements execute in source order, require initialized arithmetic targets, and reject integer overflow without committing partial updates. Compound JavaScript expressions remain unsupported.
+
+Simple in-place `link` actions with one `set` macro now expose a native button and refresh the current passage after a click. In this first subset, action passages cannot also contain entry mutations, audio events, or time advances: rejecting that combination prevents replaying entry effects. Nested action conditions, `replace` and popups are still unsupported.
+
+Integer conditions can combine literal comparisons with `and` / `or` or their `&&` / `||` spellings (whitespace-separated). AND binds more tightly, and evaluation short-circuits. Parentheses, arbitrary arithmetic expressions, and character-creation macros that remain unsupported are still blocked.

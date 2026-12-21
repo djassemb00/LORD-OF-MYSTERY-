@@ -1,0 +1,41 @@
+package com.arena.wasteland
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class StoryChoiceTest {
+    private fun pack(source: String) = StoryPack("1", mapOf(
+        "1" to PackedPassage("1", "Start", source),
+        "2" to PackedPassage("2", "Next", "Done")
+    ))
+
+    @Test fun choicesCarryIndependentStateThroughElseif() {
+        val source = "<<set \$x to 2>><<if \$x is 1>>Wrong<<elseif \$x is 2>>" +
+            "[[Left|Next][\$x to 7]] [[Right|Next][\$x to 9]]<<else>>Wrong<</if>>"
+        val view = requireNotNull(pack(source).staticPassage("1"))
+        assertEquals(mapOf("x" to 2), view.variables)
+        assertEquals(listOf("Left", "Right"), view.choices.map { it.label })
+        assertEquals(listOf(7, 9), view.choices.map { it.entryVariables["x"] })
+    }
+
+    @Test fun rejectsUnsupportedSetterRatherThanShowingBrokenChoice() {
+        assertNull(pack("[[Next][\$x *= 2]]").staticPassage("1"))
+    }
+    @Test fun projectsOpeningWithInertLinkAndLoopingAudioCue() {
+        val source = "<h1>Start</h1><a href=\"https://example.com\" target=\"_blank\">Support</a>" +
+            "<<button [[Begin|Next]]>><</button>>" +
+            "<<if \$playing isnot 1>><<audio \":all\" stop>>" +
+            "<<audio \"theme\" volume 0.3 loop play>><<set \$playing to 1>><</if>>"
+        val view = requireNotNull(pack(source).staticPassage("1"))
+        assertEquals("Start\nSupport", view.text)
+        assertEquals(listOf("Begin"), view.choices.map { it.label })
+        assertEquals(listOf(StoryAudioCue(null), StoryAudioCue("theme", 0.3, true)), view.audio)
+        assertEquals(1, view.choices.single().entryVariables["playing"])
+    }
+    @Test fun arithmeticSetterChangesOnlyChosenState() {
+        val view = requireNotNull(pack("<<set \$x to 5>>[[Next][\$x += 2, \$x--]]").staticPassage("1"))
+        assertEquals(5, view.variables["x"])
+        assertEquals(6, view.choices.single().entryVariables["x"])
+    }
+}

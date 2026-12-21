@@ -27,6 +27,7 @@ internal fun PackPreview() {
     var pack by remember { mutableStateOf<StoryPack?>(null) }
     var id by remember { mutableStateOf("") }
     var entryVariables by remember { mutableStateOf(StoryCommands.initialClock) }
+    var fieldValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var lookup by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -50,7 +51,7 @@ internal fun PackPreview() {
                     StoryPack.parse(bytes.toString(Charsets.UTF_8))
                 }
                 Handler(Looper.getMainLooper()).post {
-                    result.onSuccess { pack = it; id = it.startId; entryVariables = StoryCommands.initialClock; lookup = "" }
+                    result.onSuccess { pack = it; id = it.startId; entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); lookup = "" }
                         .onFailure { error = it.message ?: "Unable to read story pack" }
                     loading = false
                 }
@@ -65,10 +66,10 @@ internal fun PackPreview() {
         pack?.let { currentPack ->
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
             OutlinedTextField(lookup, { lookup = it }, label = { Text("Passage ID") }, singleLine = true)
-            TextButton(onClick = { entryVariables = StoryCommands.initialClock; id = lookup.trim() }, enabled = lookup.trim() in currentPack.passages) {
+            TextButton(onClick = { entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); id = lookup.trim() }, enabled = lookup.trim() in currentPack.passages) {
                 Text("Open passage")
             }
-            TextButton(onClick = { entryVariables = StoryCommands.initialClock; id = currentPack.startId }) { Text("Return to entry") }
+            TextButton(onClick = { entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); id = currentPack.startId }) { Text("Return to entry") }
             Text(currentPack.passages.getValue(id).name)
             val passage = remember(currentPack, id, entryVariables) { currentPack.staticPassage(id, entryVariables) }
             if (passage == null) Text(currentPack.blockedHint(id, entryVariables))
@@ -79,9 +80,24 @@ internal fun PackPreview() {
                     Text("$name: ${meter.current} / ${meter.max}")
                     LinearProgressIndicator(progress = { (meter.current.toFloat() / meter.max).coerceIn(0f, 1f) })
                 }
+                passage.audio.lastOrNull()?.track?.let { Text("Audio not loaded: $it") }
+                passage.images.forEach { image ->
+                    Text("Image not loaded: ${image.description.ifBlank { image.path }}")
+                }
                 if (passage.text.isNotBlank()) Text(passage.text)
+                passage.fields.forEach { field ->
+                    OutlinedTextField(
+                        value = fieldValues[field.key] ?: field.default,
+                        onValueChange = { fieldValues = fieldValues + (field.key to it) },
+                        label = { Text(field.key) },
+                        singleLine = true
+                    )
+                }
+                passage.actions.forEach { action ->
+                    TextButton(onClick = { entryVariables = action.variables }) { Text(action.label) }
+                }
                 passage.choices.forEach { choice ->
-                    TextButton(onClick = { entryVariables = passage.variables; id = choice.targetId }) { Text(choice.label) }
+                    TextButton(onClick = { entryVariables = choice.entryVariables; id = choice.targetId }) { Text(choice.label) }
                 }
             }
         }

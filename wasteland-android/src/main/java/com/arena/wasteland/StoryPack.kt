@@ -18,7 +18,8 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
 
     fun staticPassage(id: String, initial: Map<String, Int> = emptyMap()): StaticPassage? {
         val result = StoryCommands.evaluate(passages.getValue(id).source, initial) ?: return null
-        val source = result.text
+        val markup = projectStoryMarkup(result.text) ?: return null
+        val source = markup.text
         // Don't expose choices hidden by macros, setters, or other Twine markup.
         if (listOf("<<", ">>", "{{", "@@", "[img[", "''", "//", "``", "^^", "~~")
                 .any { source.contains(it, ignoreCase = true) }) return null
@@ -26,26 +27,30 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         var unsupported = false
         val text = LINKS.replace(source) { match ->
             val raw = match.groupValues[1]
+            val setter = match.groups[2]?.value
+            val nextVariables = if (setter == null) result.variables
+                else if (setter.contains('<') || setter.contains('>')) null
+                else StoryCommands.evaluate("<<set $setter>>", result.variables)?.variables
             val operator = listOf("->", "<-", "|").filter { raw.contains(it) }
             val delimiter = operator.singleOrNull()
             val parts = delimiter?.let { raw.split(it) } ?: listOf(raw)
             val label = if (delimiter == "<-") parts.last() else parts.first()
             val name = if (delimiter == "<-") parts.first() else parts.last()
             val target = byName[name.trim()]?.singleOrNull()
-            if (operator.size > 1 || parts.size > 2 || target == null || label.isBlank() || raw.contains('<') && delimiter != "<-") {
+            if (operator.size > 1 || parts.size > 2 || target == null || nextVariables == null || label.isBlank() || raw.contains('<') && delimiter != "<-") {
                 unsupported = true
             } else {
-                choices += StoryChoice(label.trim(), target.id)
+                choices += StoryChoice(label.trim(), target.id, nextVariables)
             }
             ""
         }.trim()
         if (unsupported || text.contains("[[") || text.contains("]]") || text.contains('<')) return null
-        return StaticPassage(text, choices, result.variables, result.meters)
+        return StaticPassage(text, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions)
     }
 
     companion object {
         private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
-        private val LINKS = Regex("\\[\\[([^\\[\\]\\n]+)\\]\\]")
+        private val LINKS = Regex("""\[\[([^\[\]\n]+?)(?:\]\[([^\[\]\n]*))?\]\]""")
         fun parse(source: String): StoryPack {
             val root = JSONObject(source)
             require(root.getInt("schema_version") == 1) { "Unsupported story pack version" }
@@ -66,5 +71,5 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
     }
 }
 
-internal data class StoryChoice(val label: String, val targetId: String)
-internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>)
+internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>)
+internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>)

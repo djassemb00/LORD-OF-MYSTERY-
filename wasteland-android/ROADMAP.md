@@ -4,8 +4,8 @@ Goal: preserve the original Wasteland Lewdness 0.78.0 experience in a native Kot
 
 | Stage | Deliverable | Exit criteria | Status |
 | --- | --- | --- | --- |
-| 1. Baseline build | Repeatable JDK 17 / SDK 35 build and debug APK | Kotlin tests and `assembleDebug` pass in CI; APK installs and starts on an emulator or device | CI workflow written; no verified build yet |
-| 2. Source inventory | Versioned pack for all 2,119 passages and migration reports | Passage IDs and entry are verified; compiler reports unresolved links, asset references and script blockers; source and generated pack stay out of Git | Passage export done; asset and link auditing partial |
+| 1. Baseline build | Repeatable JDK 17 / SDK 35 build and debug APK | Kotlin tests and `assembleDebug` pass in CI; APK installs and starts on an emulator or device | Complete — API 35 emulator verified; debug APK archived |
+| 2. Source inventory | Versioned pack for all 2,119 passages and migration reports | Passage IDs and entry are verified; compiler reports unresolved links, asset references and script blockers; source and generated pack stay out of Git | Static inventory verified against Drive listings: 307 of 308 paths match; one candidate alias documented; dynamic targets remain outside static audit |
 | 3. Native story engine | One renderer with typed state, commands, setters, links and history | Imported opening and character creation run without manual duplicate screens; unsupported syntax fails explicitly; parity fixtures pass | Integer/clock/meter subset implemented; imported opening blocked |
 | 4. Assets and presentation | Native text formatting, image loading and audio lifecycle | A representative route shows its images, plays the expected audio, and works offline; loading errors are visible and no browser is used | Not integrated |
 | 5. Certified prologue | Character creation through arrival in Nogas | Original choices, branches, conditions, state changes and checkpoints in the prologue pass parity checks | Some paths hand-ported; not certified |
@@ -19,4 +19,4 @@ Goal: preserve the original Wasteland Lewdness 0.78.0 experience in a native Kot
 
 - Separate passage extraction, command/argument compatibility, verified playable routes, and build status. Matching an opcode name is not proof that a passage works.
 - A stage is complete only when its exit criteria pass. Do not count synthetic tests as Android device verification.
-- Immediate gates: verify the APK build (stage 1), then demonstrate an imported opening route powered by the shared engine and assets (stages 3–4). Use that route to validate the batch approach before expanding manually ported scenes.
+- Stage 1 passed in [CI run 50695925173](https://github.com/djassemb00/LORD-OF-MYSTERY-/actions/runs/50695925173): Kotlin unit tests, debug APK build, emulator installation, and the native start-screen check succeeded. The next gate is to finish the source audit (stage 2), then demonstrate an imported opening route powered by the shared engine and assets (stages 3–4). Use that route to validate the batch approach before expanding manually ported scenes.
