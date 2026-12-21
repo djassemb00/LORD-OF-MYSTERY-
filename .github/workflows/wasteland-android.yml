@@ -69,7 +69,12 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          script: bash wasteland-android/smoke-test.sh
+          script: |
+            adb shell cmd connectivity airplane-mode enable
+            adb shell svc wifi disable
+            adb shell svc data disable
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            bash wasteland-android/smoke-test.sh
       - uses: actions/upload-artifact@v4
         with:
           name: wasteland-prototype-debug

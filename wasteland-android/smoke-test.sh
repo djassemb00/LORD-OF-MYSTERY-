@@ -22,6 +22,11 @@ ui_file=/sdcard/wasteland-smoke.xml
 report=${GITHUB_STEP_SUMMARY:-/dev/null}
 trap 'status=$?; if ((status)); then printf "\nAndroid smoke failed (exit %s).\n" "$status" >> "$report"; fi' EXIT
 adb install -r "$apk"
+permissions=$(adb shell dumpsys package "$package")
+if grep -Fq android.permission.INTERNET <<< "$permissions"; then
+    echo 'Offline prototype unexpectedly requests INTERNET permission.' >&2
+    exit 1
+fi
 if [[ -z $original_pack ]]; then
     adb shell pm clear "$package"
 else
@@ -142,6 +147,7 @@ tap_label 'picker-smoke.json' down
 wait_for_label 'Picked story' down >/dev/null
 tap_label 'Check imported route' down
 wait_for_label 'Document picker import verified.' down >/dev/null
+wait_for_label 'Select Assets to load image: Smoke fixture image' up >/dev/null
 echo 'Document picker, JSON decoder and imported navigation verified.'
 
 # Generate a small valid PNG without fetching or packaging original game media.
