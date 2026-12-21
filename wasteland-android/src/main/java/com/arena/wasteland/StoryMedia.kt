@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.provider.DocumentsContract
 import androidx.compose.foundation.Image
@@ -133,6 +134,7 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
             val player = MediaPlayer()
             var ready = false
             var failed = false
+            var finished = false
             fun failPlayback() {
                 failed = true
                 status = "Could not play audio: ${cue.track}"
@@ -144,10 +146,10 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
                 } catch (_: IllegalStateException) { failPlayback() }
             }
             val observer = LifecycleEventObserver { _, event ->
-                if (ready && !failed) when (event) {
+                if (ready && !failed && !finished) when (event) {
                     Lifecycle.Event.ON_RESUME -> startPlayback()
                     Lifecycle.Event.ON_PAUSE -> try {
-                        player.pause()
+                        if (player.isPlaying) player.pause()
                         status = "Audio paused: ${cue.track}"
                     } catch (_: IllegalStateException) { failPlayback() }
                     else -> Unit
@@ -155,6 +157,10 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
             }
             owner.lifecycle.addObserver(observer)
             try {
+                player.setAudioAttributes(AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build())
                 player.setDataSource(context, selected)
                 player.isLooping = cue.loop
                 val volume = cue.volume.toFloat()
@@ -165,7 +171,10 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
                     if (owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) startPlayback()
                     else status = "Audio ready: ${cue.track}"
                 }
-                player.setOnCompletionListener { status = "Audio finished: ${cue.track}" }
+                player.setOnCompletionListener {
+                    finished = true
+                    status = "Audio finished: ${cue.track}"
+                }
                 player.prepareAsync()
             } catch (_: Exception) {
                 failPlayback()
