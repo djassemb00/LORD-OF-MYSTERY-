@@ -219,6 +219,17 @@ tap_label 'Check imported route' down
 wait_for_label 'Smoke fixture image' down >/dev/null
 echo 'Saved story and asset permissions survive an app restart.'
 
+# A completed non-looping cue must not restart when the same activity resumes.
+tap_label 'Return to entry' up
+tap_label 'Check one-shot audio' down
+tap_label 'Enable story audio' up
+wait_for_label 'Audio finished: fixture' down >/dev/null
+adb shell input keyevent KEYCODE_HOME
+adb shell am start -W -n "$component" >/dev/null
+wait_for_label 'One-shot audio' up >/dev/null
+find_label 'Audio finished: fixture' >/dev/null
+tap_label 'Mute story audio' up
+
 # Confirm a selected folder with a missing file reports a different error from no selection.
 adb shell rm /sdcard/Download/WastelandSmokeAssets/img/smoke.png
 tap_label 'Return to entry' up

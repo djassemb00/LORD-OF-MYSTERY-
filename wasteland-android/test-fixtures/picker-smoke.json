@@ -3,8 +3,25 @@
   "format": "SugarCube",
   "start_id": "start",
   "passages": [
-    {"id": "audio", "name": "Test audio declarations", "source": "<<cacheaudio \"fixture\" \"./Assets/audio/smoke.mp3\">>"},
-    {"id": "start", "name": "Picked story", "source": "[[Check imported route|Result][$points to 3]]"},
-    {"id": "result", "name": "Result", "source": "<img src=\"Assets/img/smoke.png\" alt=\"Smoke fixture image\"><<audio \"fixture\" volume 0.1 loop play>><<if $points is 3>>Document picker import verified.<</if>>"}
+    {
+      "id": "audio",
+      "name": "Test audio declarations",
+      "source": "<<cacheaudio \"fixture\" \"./Assets/audio/smoke.mp3\">>"
+    },
+    {
+      "id": "start",
+      "name": "Picked story",
+      "source": "[[Check imported route|Result][$points to 3]]\n[[Check one-shot audio|One-shot audio]]"
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "source": "<img src=\"Assets/img/smoke.png\" alt=\"Smoke fixture image\"><<audio \"fixture\" volume 0.1 loop play>><<if $points is 3>>Document picker import verified.<</if>>"
+    },
+    {
+      "id": "once",
+      "name": "One-shot audio",
+      "source": "<<audio \"fixture\" volume 0.1 play>>"
+    }
   ]
 }
