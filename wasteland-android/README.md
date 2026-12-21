@@ -71,3 +71,5 @@ Integer conditions can combine literal comparisons with `and` / `or` or their `&
 The start screen now offers a bundled synthetic **Run engine demo**, independent of the original content and Drive. It demonstrates link setters, conditionals and clock advancement. **Previous passage** restores the incoming variables and text fields for up to 32 in-memory transitions; resetting or manually jumping clears this history. This is not a persistent save or an original-story route.
 
 The emulator smoke script now exercises the demo end to end: it checks the conditional result and 00:05 clock after advancing, then verifies that returning restores 00:00. No downloaded assets or original story files are required by CI.
+
+In-place actions can now execute multiple integer assignments under nested `if` / `elseif` / `else` guards. Re-rendering at an allocation cap leaves scores unchanged. Non-state commands inside actions (including `replace`, popups, and arbitrary JavaScript) are rejected rather than silently discarded.

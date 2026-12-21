@@ -13,7 +13,8 @@ internal data class CommandResult(
 
 /** Strict integer-only subset. No JavaScript evaluation or side effects outside the returned state. */
 internal object StoryCommands {
-    private val simpleAction = Regex("""<<link\s+(['"])([^'"<>\r\n]+)\1\s*>>\s*<<set\s+([^<>]+)>>\s*<</link>>""")
+    private val actionBlock = Regex("""<<link\s+(['"])([^'"<>\r\n]+)\1\s*>>([\s\S]*?)<</link>>""")
+    private val actionCommand = Regex("""(?:set|if|elseif)\s+.+|else|/if""")
     private val emptyLinkButton = Regex("""<<button\s+(\[\[[^\[\]\n]+\]\])\s*>>\s*<</button>>""")
     val initialClock = mapOf("GameDay" to 1, "CurHr" to 0, "CurMn" to 0, "CurSc" to 0)
     private val time = Regex("""IncTime\s+(\d+)(?:\.(\d{1,2}))?(?:\s+minutes)?""")
@@ -109,7 +110,7 @@ internal object StoryCommands {
         // A synthetic command is internal to this evaluator and cannot be injected by a pack.
         if (rawSource.contains("__previewAction")) return null
         val definitions = mutableListOf<Pair<String, String>>()
-        val prepared = simpleAction.replace(rawSource) { match ->
+        val prepared = actionBlock.replace(rawSource) { match ->
             definitions += match.groupValues[2] to match.groupValues[3]
             "<<__previewAction ${definitions.lastIndex}>>"
         }
@@ -211,9 +212,10 @@ internal object StoryCommands {
         if (definitions.isNotEmpty() && hasEntrySet) return null
         val actions = activeActions.map { index ->
             val (label, statements) = definitions[index]
-            val next = variables.toMutableMap()
-            for (part in statements.split(',')) if (!applySet(part.trim(), next, true)) return null
-            StoryAction(label, next.toMap())
+            if (command.replace(statements, "").isNotBlank() ||
+                command.findAll(statements).any { !actionCommand.matches(it.groupValues[1].trim()) }) return null
+            val next = evaluate(statements, variables) ?: return null
+            StoryAction(label, next.variables)
         }
         return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions)
     }

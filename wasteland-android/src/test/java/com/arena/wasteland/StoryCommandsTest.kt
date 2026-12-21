@@ -85,4 +85,15 @@ class StoryCommandsTest {
         assertEquals("yes", StoryCommands.evaluate(source, vars)?.text)
         assertNull(StoryCommands.evaluate("<<if \$points gt 0 or nonsense>>yes<</if>>", vars))
     }
+    @Test fun actionCanApplySeveralGuardedAssignmentsWithoutLeakingState() {
+        val source = "<<link 'Increase'>><<if \$points gt 0 and \$score lt 10>>" +
+            "<<set \$score++>><<set \$points-->><</if>><</link>>"
+        val vars = mapOf("points" to 1, "score" to 9)
+        val before = requireNotNull(StoryCommands.evaluate(source, vars))
+        val after = mapOf("points" to 0, "score" to 10)
+        assertEquals(vars, before.variables)
+        assertEquals(after, before.actions.single().variables)
+        assertEquals(after, StoryCommands.evaluate(source, after)?.actions?.single()?.variables)
+        assertNull(StoryCommands.evaluate("<<link 'Unsafe'>><<run unknown()>><</link>>", vars))
+    }
 }
