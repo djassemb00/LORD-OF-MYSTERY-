@@ -34,7 +34,23 @@ jobs:
             "$sdkmanager" --install 'platforms;android-35' 'build-tools;35.0.0'
           fi
       - run: python3 -m unittest discover -s wasteland-android
-      - run: ./gradlew :wasteland-android:testDebugUnitTest :wasteland-android:assembleDebug
+      - name: Build and run Kotlin tests
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/wasteland-gradle.log"
+          if ./gradlew --console=plain :wasteland-android:testDebugUnitTest :wasteland-android:assembleDebug > "$log" 2>&1; then
+            tail -50 "$log"
+          else
+            tail -150 "$log"
+            python3 - "$log" <<'PY'
+          import pathlib, re, sys
+          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          useful = [line for line in lines if re.search(r"^e: |FAILED|^> Could not|^Execution failed|^FAILURE:", line)]
+          for line in (useful or lines[-12:])[-15:]:
+              print("::error::" + line.replace("%", "%25"))
+          PY
+            exit 1
+          fi
       - name: Preserve Kotlin test results for diagnosis
         if: always()
         uses: actions/upload-artifact@v4

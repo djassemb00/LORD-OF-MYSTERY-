@@ -9,6 +9,7 @@ class StoryMarkupTest {
         val source = "<img src=\"./Assets/img/events/cover.png\" width=\"630\" alt=\"Cover\"><h1>Title</h1>''Bold'' [[Next]]"
         val projected = requireNotNull(projectStoryMarkup(source))
         assertEquals("Title\nBold [[Next]]", projected.text.trim())
+        assertEquals(listOf(StoryHeading("Title", 1)), projected.headings)
         assertEquals(listOf(StoryImage("Assets/img/events/cover.png", "Cover")), projected.images)
     }
 

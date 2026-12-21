@@ -7,6 +7,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -207,7 +208,27 @@ internal fun PackPreview() {
                 passage.images.forEach { image ->
                     StoryImagePreview(image, assetsRoot)
                 }
-                if (passage.text.isNotBlank()) Text(passage.text)
+                if (passage.headings.isEmpty()) {
+                    if (passage.text.isNotBlank()) Text(passage.text)
+                } else {
+                    val headings = passage.headings.toMutableList()
+                    val paragraph = mutableListOf<String>()
+                    passage.text.lines().forEach { line ->
+                        val heading = headings.firstOrNull()?.takeIf { it.text == line.trim() }
+                        if (heading == null) paragraph += line
+                        else {
+                            if (paragraph.any { it.isNotBlank() }) Text(paragraph.joinToString("\n").trim())
+                            paragraph.clear()
+                            headings.removeAt(0)
+                            Text(heading.text, style = when (heading.level) {
+                                1 -> MaterialTheme.typography.headlineLarge
+                                2 -> MaterialTheme.typography.headlineMedium
+                                else -> MaterialTheme.typography.titleLarge
+                            })
+                        }
+                    }
+                    if (paragraph.any { it.isNotBlank() }) Text(paragraph.joinToString("\n").trim())
+                }
                 passage.fields.forEach { field ->
                     OutlinedTextField(
                         value = fieldValues[field.key] ?: field.default,

@@ -94,7 +94,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
             val key = match.groupValues[1]
             inputs[key] ?: result.variables[key]?.toString() ?: result.strings[key] ?: match.value
         }.replace("&emsp;", " ")
-        return StaticPassage(displayText, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals, result.strings)
+        return StaticPassage(displayText, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals, result.strings, markup.headings)
     }
 
     companion object {
@@ -130,6 +130,6 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
 }
 
 internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>, val strings: Map<String, String>)
-internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>, val strings: Map<String, String>)
+internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>, val strings: Map<String, String>, val headings: List<StoryHeading>)
 
 internal data class PopupView(val text: String, val variables: Map<String, Int>)
