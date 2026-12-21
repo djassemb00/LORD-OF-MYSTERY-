@@ -118,7 +118,7 @@ internal fun PackPreview() {
                 }
             }, enabled = history.isNotEmpty()) { Text("Previous passage") }
             Text(currentPack.passages.getValue(id).name)
-            val passage = remember(currentPack, id, entryVariables) { currentPack.staticPassage(id, entryVariables) }
+            val passage = remember(currentPack, id, entryVariables, fieldValues) { currentPack.staticPassage(id, entryVariables, fieldValues) }
             if (passage == null) Text(currentPack.blockedHint(id, entryVariables))
             else {
                 val clock = passage.variables

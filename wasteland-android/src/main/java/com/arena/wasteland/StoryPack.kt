@@ -20,8 +20,9 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
     // This is not execution of StoryInit or any of its macros.
     val initialVariables: Map<String, Int> by lazy {
         val init = byName["StoryInit"]?.singleOrNull()?.source ?: return@lazy StoryCommands.initialClock
-        val found = INITIALIZER.findAll(init).filter { it.groupValues[1] in START_KEYS }
-            .groupBy { it.groupValues[1] }
+        val found = INITIALIZER.findAll(init).flatMap { line ->
+            line.groupValues[1].split(',').asSequence().mapNotNull { INT_ASSIGNMENT.matchEntire(it.trim()) }
+        }.filter { it.groupValues[1] in START_KEYS }.groupBy { it.groupValues[1] }
         StoryCommands.initialClock + found.mapNotNull { (key, matches) ->
             val value = matches.singleOrNull()?.groupValues?.get(2)?.toIntOrNull()
             value?.let { key to it }
@@ -43,7 +44,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         return PopupView(view.text, view.variables)
     }
 
-    fun staticPassage(id: String, initial: Map<String, Int> = emptyMap()): StaticPassage? {
+    fun staticPassage(id: String, initial: Map<String, Int> = emptyMap(), inputs: Map<String, String> = emptyMap()): StaticPassage? {
         val result = StoryCommands.evaluate(passages.getValue(id).source, initial) ?: return null
         val markup = projectStoryMarkup(result.text) ?: return null
         val source = markup.text
@@ -72,14 +73,19 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
             ""
         }.trim()
         if (unsupported || text.contains("[[") || text.contains("]]") || text.contains('<')) return null
-        return StaticPassage(text, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals)
+        val displayText = INLINE_VALUE.replace(text) { match ->
+            val key = match.groupValues[1]
+            inputs[key] ?: result.variables[key]?.toString() ?: match.value
+        }.replace("&emsp;", " ")
+        return StaticPassage(displayText, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals)
     }
 
     companion object {
         private val START_KEYS = setOf("GameDay", "CurHr", "CurMn", "CurSc", "strength", "intelligence",
-            "dexterity", "charisma", "constitution", "keensense", "totalPoints")
-        private val INITIALIZER = Regex("""^[ \t]*<<set[ \t]+\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)>>[ \t]*\r?$""",
-            RegexOption.MULTILINE)
+            "dexterity", "charisma", "constitution", "keensense", "totalPoints", "health", "maxHealth", "gunpowder")
+        private val INITIALIZER = Regex("""^[ \t]*<<set[ \t]+([^<>\r\n]+)>>[ \t]*\r?$""", RegexOption.MULTILINE)
+        private val INT_ASSIGNMENT = Regex("""\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)""")
+        private val INLINE_VALUE = Regex("""\$([A-Za-z_]\w*)""")
         private val POPUP_MACRO = Regex("""<<set\s+\$[A-Za-z_]\w*\s+(?:to|=)\s+-?\d+\s*>>""")
         private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
         private val LINKS = Regex("""\[\[([^\[\]\n]+?)(?:\]\[([^\[\]\n]*))?\]\]""")

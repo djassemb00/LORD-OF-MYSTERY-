@@ -53,5 +53,12 @@ class OriginalOpeningTest {
         assertEquals(2, disabled.variables["thsystem"])
         assertEquals(6, disabled.variables["dexterity"])
         assertTrue(survival.variables["thsystem"] != 2)
+        val continueLink = survival.choices.single { pack.passages.getValue(it.targetId).name == "choose trait" }
+        val traits = requireNotNull(pack.staticPassage(continueLink.targetId, disabled.variables))
+        assertEquals(10, traits.choices.size)
+        val money = traits.choices.single { it.label == "Hedge Your Bets" }
+        val summary = requireNotNull(pack.staticPassage(money.targetId, money.entryVariables, mapOf("name" to "Tester")))
+        assertEquals(100, summary.variables["gunpowder"])
+        assertTrue(summary.text.contains("Tester"))
     }
 }

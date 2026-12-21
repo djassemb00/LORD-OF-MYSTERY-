@@ -31,11 +31,11 @@ internal object StoryCommands {
     private val meter = Regex("""(?:showmeter|updatemeter)\s+(['"])([A-Za-z][\w-]*)\1\s+`\$([A-Za-z_]\w*)\s*/\s*\$([A-Za-z_]\w*)`""")
     private val textbox = Regex("""textbox\s+(['"])\$([A-Za-z_]\w*)\1\s+(['"])([^'"\r\n]*)\3""")
     private val printVariable = Regex("""\$([A-Za-z_]\w*)""")
-    private val command = Regex("<<([^<>]*)>>")
+    private val command = Regex("""<<((?:(?!<<|>>)[\s\S])*)>>""")
     private val assignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(-?\d+)""")
     private val adjustment = Regex("""\$([A-Za-z_]\w*)\s*(\+=|-=)\s*(-?\d+)""")
     private val increment = Regex("""\$([A-Za-z_]\w*)\s*(\+\+|--)""")
-    private val condition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|gte|lte|gt|lt)\s+(-?\d+)""")
+    private val condition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|gte|lte|gt|lt|===|!==|==|!=|>=|<=|>|<)\s+(-?\d+)""")
     private data class ActionDefinition(val label: String, val statements: String, val updatedSlots: Set<String>)
     private data class Frame(val parentActive: Boolean, var matched: Boolean, var inElse: Boolean = false)
 
@@ -55,12 +55,12 @@ internal object StoryCommands {
                 val left = variables[name]
                 if (left == null && op != "is" && op != "isnot") return null
                 matched = when (op) {
-                    "is", "eq" -> left == right
-                    "isnot", "neq" -> left != right
-                    "gt" -> left != null && left > right
-                    "lt" -> left != null && left < right
-                    "gte" -> left != null && left >= right
-                    "lte" -> left != null && left <= right
+                    "is", "eq", "==", "===" -> left == right
+                    "isnot", "neq", "!=", "!==" -> left != right
+                    "gt", ">" -> left != null && left > right
+                    "lt", "<" -> left != null && left < right
+                    "gte", ">=" -> left != null && left >= right
+                    "lte", "<=" -> left != null && left <= right
                     else -> return null
                 }
                 if (!matched) break
