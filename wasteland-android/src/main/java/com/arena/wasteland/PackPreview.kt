@@ -24,10 +24,18 @@ private const val MAX_PACK_BYTES = 12 * 1024 * 1024
 
 private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>, val strings: Map<String, String>)
 
-private val demoPack = StoryPack("1", listOf(
-    PackedPassage("1", "Engine check", "<<set \$points to 1>>[[Advance the clock|Result][\$points += 2]]"),
-    PackedPassage("2", "Result", "<<IncTime 5 minutes>><<if \$points is 3>>Engine state verified.<</if>>")
-).associateBy { it.id })
+private const val DEMO_JSON = """
+{
+  "schema_version": 1,
+  "format": "SugarCube",
+  "start_id": "1",
+  "passages": [
+    {"id": "1", "name": "Engine check", "source": "<<set ${'$'}points to 1>>[[Advance the clock|Result][${'$'}points += 2]]"},
+    {"id": "2", "name": "Result", "source": "<<IncTime 5 minutes>><<if ${'$'}points is 3>>Engine state verified.<</if>>"}
+  ]
+}
+"""
+private val demoPack by lazy { StoryPack.parse(DEMO_JSON) }
 
 private val fieldLabels = mapOf(
     "name" to "Name", "surname" to "Surname", "skincolour" to "Skin colour", "haircolour" to "Hair colour",

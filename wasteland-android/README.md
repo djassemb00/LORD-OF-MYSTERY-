@@ -119,3 +119,5 @@ bash wasteland-android/smoke-test.sh path/to/debug.apk wasteland-android/local-s
 ```
 
 This pushes the ignored pack to the device's Downloads without erasing app data. When prompted, use the app's standard Android picker to select `wasteland-story.json`. The script then checks the imported passage count, taps the real opening link and the Dexterity control, and checks both counters. Original content stays off CI. On a device with an existing game, return to the start screen before running; the script deliberately does not reset your save in original-pack mode. Delete the copy from Downloads afterward if you no longer need it.
+
+The built-in emulator demo is now decoded from JSON by the same `StoryPack.parse` path as imported files. CI can check the decoder and navigation without exposing the original pack. Separate format tests cover Unicode passage labels and rejection of duplicate IDs, missing entry IDs, and unsupported formats. Android's document picker with the original pack still requires the opt-in device smoke test.
