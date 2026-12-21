@@ -75,5 +75,18 @@ class OriginalOpeningTest {
         assertEquals(1, questIntro.variables["questfindparents"])
         assertEquals(1, questIntro.variables["questtowercpu"])
         assertEquals("Clean Clothes", questIntro.strings["equipedarmour"])
+
+        fun follow(from: StaticPassage, targetId: String): StaticPassage {
+            val choice = from.choices.single { it.targetId == targetId }
+            return requireNotNull(pack.staticPassage(targetId, choice.entryVariables, strings = choice.strings)) {
+                pack.blockedHint(targetId, choice.entryVariables)
+            }
+        }
+        val waste = follow(questIntro, "8")
+        assertEquals(10, waste.variables["CurHr"])
+        assertEquals(23, waste.variables["CurMn"])
+        assertTrue(waste.choices.isNotEmpty())
+        assertEquals(1, waste.variables["questfindparents"])
+        assertEquals(1, waste.variables["questtowercpu"])
     }
 }
