@@ -78,6 +78,10 @@ internal fun PackPreview() {
         popupDialog = null
     }
     var lookup by remember { mutableStateOf("") }
+    var assetsRoot by remember { mutableStateOf<Uri?>(null) }
+    val chooseAssets = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) assetsRoot = uri
+    }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -124,6 +128,9 @@ internal fun PackPreview() {
         error?.let { Text(it) }
         pack?.let { currentPack ->
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
+            if (currentPack !== demoPack) TextButton(onClick = { chooseAssets.launch(assetsRoot) }) {
+                Text(if (assetsRoot == null) "Select Assets folder" else "Change Assets folder")
+            }
             if (currentPack !== demoPack) {
                 OutlinedTextField(lookup, { lookup = it }, label = { Text("Passage ID") }, singleLine = true)
             TextButton(onClick = { start(currentPack, lookup.trim()) }, enabled = lookup.trim() in currentPack.passages) {
@@ -152,7 +159,7 @@ internal fun PackPreview() {
                 }
                 passage.audio.lastOrNull()?.track?.let { Text("Audio not loaded: $it") }
                 passage.images.forEach { image ->
-                    Text("Image not loaded: ${image.description.ifBlank { image.path }}")
+                    StoryImagePreview(image, assetsRoot)
                 }
                 if (passage.text.isNotBlank()) Text(passage.text)
                 passage.fields.forEach { field ->
