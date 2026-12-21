@@ -67,3 +67,5 @@ The integer evaluator supports `++`, `--`, `+=` and `-=` with literal operands, 
 Simple in-place `link` actions with one `set` macro now expose a native button and refresh the current passage after a click. In this first subset, action passages cannot also contain entry mutations, audio events, or time advances: rejecting that combination prevents replaying entry effects. Nested action conditions, `replace` and popups are still unsupported.
 
 Integer conditions can combine literal comparisons with `and` / `or` or their `&&` / `||` spellings (whitespace-separated). AND binds more tightly, and evaluation short-circuits. Parentheses, arbitrary arithmetic expressions, and character-creation macros that remain unsupported are still blocked.
+
+The start screen now offers a bundled synthetic **Run engine demo**, independent of the original content and Drive. It demonstrates link setters, conditionals and clock advancement. **Previous passage** restores the incoming variables and text fields for up to 32 in-memory transitions; resetting or manually jumping clears this history. This is not a persistent save or an original-story route.

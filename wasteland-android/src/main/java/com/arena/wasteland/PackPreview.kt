@@ -21,6 +21,13 @@ import android.os.Looper
 private val storyReader = Executors.newSingleThreadExecutor()
 private const val MAX_PACK_BYTES = 12 * 1024 * 1024
 
+private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>)
+
+private val demoPack = StoryPack("1", listOf(
+    PackedPassage("1", "Engine check", "<<set \$points to 1>>[[Advance the clock|Result][\$points += 2]]"),
+    PackedPassage("2", "Result", "<<IncTime 5 minutes>><<if \$points is 3>>Engine state verified.<</if>>")
+).associateBy { it.id })
+
 @Composable
 internal fun PackPreview() {
     val resolver = LocalContext.current.contentResolver
@@ -28,6 +35,14 @@ internal fun PackPreview() {
     var id by remember { mutableStateOf("") }
     var entryVariables by remember { mutableStateOf(StoryCommands.initialClock) }
     var fieldValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var history by remember { mutableStateOf<List<PreviewSnapshot>>(emptyList()) }
+    fun start(next: StoryPack, target: String = next.startId) {
+        pack = next
+        id = target
+        entryVariables = StoryCommands.initialClock
+        fieldValues = emptyMap()
+        history = emptyList()
+    }
     var lookup by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -51,7 +66,7 @@ internal fun PackPreview() {
                     StoryPack.parse(bytes.toString(Charsets.UTF_8))
                 }
                 Handler(Looper.getMainLooper()).post {
-                    result.onSuccess { pack = it; id = it.startId; entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); lookup = "" }
+                    result.onSuccess { start(it); lookup = "" }
                         .onFailure { error = it.message ?: "Unable to read story pack" }
                     loading = false
                 }
@@ -61,15 +76,24 @@ internal fun PackPreview() {
     Column {
         Button(onClick = { picker.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) },
             enabled = !loading) { Text("Import story pack (preview)") }
+        TextButton(onClick = { error = null; start(demoPack) }, enabled = !loading) { Text("Run engine demo") }
         if (loading) Text("Reading story pack…")
         error?.let { Text(it) }
         pack?.let { currentPack ->
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
             OutlinedTextField(lookup, { lookup = it }, label = { Text("Passage ID") }, singleLine = true)
-            TextButton(onClick = { entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); id = lookup.trim() }, enabled = lookup.trim() in currentPack.passages) {
+            TextButton(onClick = { start(currentPack, lookup.trim()) }, enabled = lookup.trim() in currentPack.passages) {
                 Text("Open passage")
             }
-            TextButton(onClick = { entryVariables = StoryCommands.initialClock; fieldValues = emptyMap(); id = currentPack.startId }) { Text("Return to entry") }
+            TextButton(onClick = { start(currentPack) }) { Text("Return to entry") }
+            TextButton(onClick = {
+                history.lastOrNull()?.let { previous ->
+                    entryVariables = previous.integers
+                    fieldValues = previous.fields
+                    id = previous.id
+                    history = history.dropLast(1)
+                }
+            }, enabled = history.isNotEmpty()) { Text("Previous passage") }
             Text(currentPack.passages.getValue(id).name)
             val passage = remember(currentPack, id, entryVariables) { currentPack.staticPassage(id, entryVariables) }
             if (passage == null) Text(currentPack.blockedHint(id, entryVariables))
@@ -97,7 +121,11 @@ internal fun PackPreview() {
                     TextButton(onClick = { entryVariables = action.variables }) { Text(action.label) }
                 }
                 passage.choices.forEach { choice ->
-                    TextButton(onClick = { entryVariables = choice.entryVariables; id = choice.targetId }) { Text(choice.label) }
+                    TextButton(onClick = {
+                        history = (history + PreviewSnapshot(id, entryVariables, fieldValues)).takeLast(32)
+                        entryVariables = choice.entryVariables
+                        id = choice.targetId
+                    }) { Text(choice.label) }
                 }
             }
         }
