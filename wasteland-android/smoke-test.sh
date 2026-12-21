@@ -177,18 +177,17 @@ PYPNG
 adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/img
 adb push "$fixture" /sdcard/Download/WastelandSmokeAssets/img/smoke.png
 rm -f "$fixture"
-wav=$(mktemp)
-python3 - "$wav" <<'PYWAV'
-import math, struct, sys, wave
-rate = 8000
-with wave.open(sys.argv[1], 'wb') as target:
-    target.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
-    target.writeframes(b''.join(struct.pack('<h', round(900 * math.sin(2 * math.pi * 440 * i / rate)))
-                                for i in range(rate)))
-PYWAV
+if ! command -v ffmpeg >/dev/null; then
+    echo 'Synthetic media smoke requires FFmpeg with libmp3lame.' >&2
+    exit 2
+fi
+mp3=$(mktemp)
+ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi \
+    -i 'sine=frequency=440:sample_rate=44100:duration=1' \
+    -c:a libmp3lame -b:a 64k -f mp3 "$mp3"
 adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/audio
-adb push "$wav" /sdcard/Download/WastelandSmokeAssets/audio/smoke.wav
-rm -f "$wav"
+adb push "$mp3" /sdcard/Download/WastelandSmokeAssets/audio/smoke.mp3
+rm -f "$mp3"
 tap_label 'Select Assets folder' up
 if ! wait_for_label 'WastelandSmokeAssets' down exact 6 >/dev/null; then
     # Some system picker versions ignore the initial folder and start at the storage root.
@@ -225,3 +224,8 @@ adb shell rm /sdcard/Download/WastelandSmokeAssets/img/smoke.png
 tap_label 'Return to entry' up
 tap_label 'Check imported route' down
 wait_for_label 'Image unavailable: Smoke fixture image' down >/dev/null
+
+# Missing audio is distinct from a pending lookup or a muted player.
+adb shell rm /sdcard/Download/WastelandSmokeAssets/audio/smoke.mp3
+tap_label 'Enable story audio' up
+wait_for_label 'Audio file not available: fixture' down >/dev/null

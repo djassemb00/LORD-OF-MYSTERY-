@@ -132,7 +132,7 @@ The extended emulator test generates a small PNG, selects its containing Assets 
 
 The media preview reports native audio preparation, playback, pause, completion, or decoder failure. Folder picking suggests the local Downloads directory through the external-storage provider; the emulator script accepts differently capitalized system controls and can open Downloads explicitly when the initial location is ignored.
 
-The media smoke test now also creates a short synthetic WAV, selects it from the same local Assets tree, enables audio, and waits for the `Playing audio` status from Android MediaPlayer before checking the mute control. This verifies decoder/start state, not sound output on a listener's physical device. A missing synthetic UI label is emitted as a GitHub Actions error annotation to help isolate picker or playback failures.
+The media smoke test now also uses FFmpeg with libmp3lame to create a short synthetic MP3, selects it from the same local Assets tree, enables audio, and waits for the `Playing audio` status from Android MediaPlayer before checking the mute control. This verifies decoder/start state, not sound output on a listener's physical device. A missing synthetic UI label is emitted as a GitHub Actions error annotation to help isolate picker or playback failures.
 
 ### Prepare private originals for stage 4
 
