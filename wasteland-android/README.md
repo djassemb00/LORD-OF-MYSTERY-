@@ -79,3 +79,15 @@ A narrow `replace` pattern is now supported for the original attribute-counter l
 The preview supports `link` actions whose sole body is a literal `popup` command targeting a read-only passage. Popups never apply story state. Action pages may also contain unconditional literal entry assignments when actions preserve those values; conditional/arithmetic entry mutations and time/audio effects remain blocked on action pages.
 
 The preview reads the audited standalone clock and seven attribute/point integer initializers directly from the imported `StoryInit` passage. It does not execute StoryInit or seed unrelated keys. A synthetic integration fixture covers the original-shaped opening button, initial stats, text field and conditional attribute update as one path. The full original pack still needs an on-device test.
+
+### Verify the actual original opening (opt-in)
+
+On a machine with JDK 17 and Android SDK 35, generate the ignored pack and run:
+
+```sh
+WASTELAND_STORY_PACK="$PWD/wasteland-android/local-story/story.json" \
+  ./gradlew :wasteland-android:testDebugUnitTest --rerun-tasks \
+  --tests com.arena.wasteland.OriginalOpeningTest
+```
+
+The test parses the actual pack, follows the opening choice into character creation, and checks the Dexterity and point counters before and after clicking the corresponding action. It skips when no pack is supplied, so published CI verifies synthetic fixtures only. A passing JVM test does not replace importing the actual pack in the Android UI.
