@@ -131,3 +131,5 @@ Audio preview is opt-in: choose the extracted Assets tree and tap **Enable story
 The extended emulator test generates a small PNG, selects its containing Assets tree through Android's folder picker, and verifies that the native image is rendered using its accessibility description. No original images are used by CI. This test does not measure audio playback.
 
 The media preview reports native audio preparation, playback, pause, completion, or decoder failure. Folder picking suggests the local Downloads directory through the external-storage provider; the emulator script accepts differently capitalized system controls and can open Downloads explicitly when the initial location is ignored.
+
+The media smoke test now also creates a short synthetic WAV, selects it from the same local Assets tree, enables audio, and waits for the `Playing audio` status from Android MediaPlayer before checking the mute control. This verifies decoder/start state, not sound output on a listener's physical device. A missing synthetic UI label is emitted as a GitHub Actions error annotation to help isolate picker or playback failures.

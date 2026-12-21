@@ -66,6 +66,9 @@ wait_for_label() {
         sleep 1
     done
     printf 'Label not visible: %s\n' "$label" >&2
+    if [[ -n ${GITHUB_ACTIONS:-} && -z $original_pack ]]; then
+        printf '::error::Android smoke could not find: %s\n' "$label"
+    fi
     adb logcat -d -s AndroidRuntime:E >&2
     return 1
 }
@@ -130,6 +133,18 @@ PYPNG
 adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/img
 adb push "$fixture" /sdcard/Download/WastelandSmokeAssets/img/smoke.png
 rm -f "$fixture"
+wav=$(mktemp)
+python3 - "$wav" <<'PYWAV'
+import math, struct, sys, wave
+rate = 8000
+with wave.open(sys.argv[1], 'wb') as target:
+    target.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
+    target.writeframes(b''.join(struct.pack('<h', round(900 * math.sin(2 * math.pi * 440 * i / rate)))
+                                for i in range(rate)))
+PYWAV
+adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/audio
+adb push "$wav" /sdcard/Download/WastelandSmokeAssets/audio/smoke.wav
+rm -f "$wav"
 tap_label 'Select Assets folder' up
 if ! wait_for_label 'WastelandSmokeAssets' down exact 6 >/dev/null; then
     # Some system picker versions ignore the initial folder and start at the storage root.
@@ -140,3 +155,9 @@ tap_label 'Use this folder'
 tap_label 'Allow'
 wait_for_label 'Smoke fixture image' down >/dev/null
 echo 'Android folder selection and native image rendering verified.'
+
+tap_label 'Enable story audio' up
+wait_for_label 'Playing audio: fixture' down >/dev/null
+tap_label 'Mute story audio' up
+wait_for_label 'Enable story audio' up >/dev/null
+echo 'Native MediaPlayer started and the mute control responded.'
