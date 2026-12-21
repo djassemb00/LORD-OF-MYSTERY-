@@ -76,4 +76,11 @@ class StoryChoiceTest {
         assertEquals("Next", view.choices.single().label)
         assertNull(pack("<<linkreplace 'Run'>><<set \$x to 1>><</linkreplace>>").staticPassage("1"))
     }
+    @Test fun popupCanSetALiteralWithoutChangingTheCallerMap() {
+        val before = mapOf("thsystem" to 1)
+        val game = pack("Disabled.<<set \$thsystem to 2>>")
+        assertEquals(PopupView("Disabled.", mapOf("thsystem" to 2)), game.popupView("Start", before))
+        assertEquals(mapOf("thsystem" to 1), before)
+        assertNull(pack("<<IncTime 5 minutes>>").popupView("Start", StoryCommands.initialClock))
+    }
 }

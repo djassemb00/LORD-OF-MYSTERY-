@@ -147,8 +147,16 @@ internal fun PackPreview() {
                 }
                 passage.popups.forEach { popup ->
                     TextButton(onClick = {
-                        popupDialog = popup.title to (currentPack.popupText(popup.passage)
-                            ?: "This popup contains unsupported content.")
+                        val view = currentPack.popupView(popup.passage, passage.variables)
+                        // The enclosing passage is replayed on state change; reject changes it would overwrite.
+                        val compatible = view != null && currentPack.staticPassage(id, view.variables)
+                            ?.variables == view.variables
+                        if (compatible && view != null) {
+                            entryVariables = view.variables
+                            popupDialog = popup.title to view.text
+                        } else {
+                            popupDialog = popup.title to "This popup contains unsupported content."
+                        }
                     }) { Text(popup.label) }
                 }
                 popupDialog?.let { (title, text) ->

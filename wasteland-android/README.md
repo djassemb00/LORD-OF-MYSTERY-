@@ -95,3 +95,5 @@ The test parses the actual pack, follows the opening choice into character creat
 The imported character form labels known inputs and uses numeric replacement targets to distinguish the original identical `[+]` / `[-]` links (for example, **Increase Dexterity**). Actions whose guard would make no change are disabled. Labels are presentation only; they do not change pack choices, guard rules, or counter state.
 
 The preview supports `linkreplace` as native expandable information for static prose, including the original hunger/thirst information block. It rejects executable content, nested links and images in the reveal body. Survival-setting popups that modify story state are still unsupported.
+
+A popup may also contain unconditional literal integer assignments. The preview applies them only when the player opens the popup and only if re-rendering the parent preserves the updated state. This supports the original survival opt-out flag (`thsystem = 2`); it does not implement the full survival simulation inside the imported runtime.

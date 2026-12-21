@@ -28,13 +28,19 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         }.toMap()
     }
 
-    fun popupText(name: String): String? {
+    fun popupText(name: String): String? = popupView(name, emptyMap())?.takeIf { it.variables.isEmpty() }?.text
+
+    fun popupView(name: String, initial: Map<String, Int>): PopupView? {
         val target = byName[name]?.singleOrNull() ?: return null
-        val view = staticPassage(target.id) ?: return null
+        // State-changing popups can only set unconditional integer literals. No navigation,
+        // timers, media, nested calls or user code run in a popup.
+        val plain = POPUP_MACRO.replace(target.source, "")
+        if (plain.contains("<<") || plain.contains(">>")) return null
+        val view = staticPassage(target.id, initial) ?: return null
         if (view.choices.isNotEmpty() || view.actions.isNotEmpty() || view.popups.isNotEmpty() ||
-            view.fields.isNotEmpty() || view.reveals.isNotEmpty() || view.images.isNotEmpty() || view.audio.isNotEmpty() ||
-            view.meters.isNotEmpty() || view.variables.isNotEmpty()) return null
-        return view.text
+            view.fields.isNotEmpty() || view.reveals.isNotEmpty() || view.images.isNotEmpty() ||
+            view.audio.isNotEmpty() || view.meters.isNotEmpty()) return null
+        return PopupView(view.text, view.variables)
     }
 
     fun staticPassage(id: String, initial: Map<String, Int> = emptyMap()): StaticPassage? {
@@ -74,6 +80,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
             "dexterity", "charisma", "constitution", "keensense", "totalPoints")
         private val INITIALIZER = Regex("""^[ \t]*<<set[ \t]+\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)>>[ \t]*\r?$""",
             RegexOption.MULTILINE)
+        private val POPUP_MACRO = Regex("""<<set\s+\$[A-Za-z_]\w*\s+(?:to|=)\s+-?\d+\s*>>""")
         private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
         private val LINKS = Regex("""\[\[([^\[\]\n]+?)(?:\]\[([^\[\]\n]*))?\]\]""")
         fun parse(source: String): StoryPack {
@@ -98,3 +105,5 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
 
 internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>)
 internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>)
+
+internal data class PopupView(val text: String, val variables: Map<String, Int>)

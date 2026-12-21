@@ -45,5 +45,13 @@ class OriginalOpeningTest {
         assertEquals(5, reset.variables["totalPoints"])
         assertTrue(pack.popupText(form.popups.single().passage)?.contains("Dexterity") == true)
         assertTrue(updated.text.contains("Dexterity: 6"))
+        val next = updated.choices.single { pack.passages.getValue(it.targetId).name == "hunger and thirst system" }
+        val survival = requireNotNull(pack.staticPassage(next.targetId, next.entryVariables))
+        assertTrue(survival.reveals.single().content.contains("hunger", ignoreCase = true))
+        val popup = survival.popups.single()
+        val disabled = requireNotNull(pack.popupView(popup.passage, survival.variables))
+        assertEquals(2, disabled.variables["thsystem"])
+        assertEquals(6, disabled.variables["dexterity"])
+        assertTrue(survival.variables["thsystem"] != 2)
     }
 }
