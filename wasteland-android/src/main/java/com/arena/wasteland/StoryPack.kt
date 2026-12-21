@@ -16,6 +16,18 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         return "Unsupported formatting or link target. No state change was applied."
     }
 
+    // Read only the audited standalone initializers needed by the opening and character form.
+    // This is not execution of StoryInit or any of its macros.
+    val initialVariables: Map<String, Int> by lazy {
+        val init = byName["StoryInit"]?.singleOrNull()?.source ?: return@lazy StoryCommands.initialClock
+        val found = INITIALIZER.findAll(init).filter { it.groupValues[1] in START_KEYS }
+            .groupBy { it.groupValues[1] }
+        StoryCommands.initialClock + found.mapNotNull { (key, matches) ->
+            val value = matches.singleOrNull()?.groupValues?.get(2)?.toIntOrNull()
+            value?.let { key to it }
+        }.toMap()
+    }
+
     fun popupText(name: String): String? {
         val target = byName[name]?.singleOrNull() ?: return null
         val view = staticPassage(target.id) ?: return null
@@ -58,6 +70,10 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
     }
 
     companion object {
+        private val START_KEYS = setOf("GameDay", "CurHr", "CurMn", "CurSc", "strength", "intelligence",
+            "dexterity", "charisma", "constitution", "keensense", "totalPoints")
+        private val INITIALIZER = Regex("""^[ \t]*<<set[ \t]+\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)>>[ \t]*\r?$""",
+            RegexOption.MULTILINE)
         private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
         private val LINKS = Regex("""\[\[([^\[\]\n]+?)(?:\]\[([^\[\]\n]*))?\]\]""")
         fun parse(source: String): StoryPack {

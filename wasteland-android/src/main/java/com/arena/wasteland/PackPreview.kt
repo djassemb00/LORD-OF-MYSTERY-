@@ -41,7 +41,7 @@ internal fun PackPreview() {
     fun start(next: StoryPack, target: String = next.startId) {
         pack = next
         id = target
-        entryVariables = StoryCommands.initialClock
+        entryVariables = next.initialVariables
         fieldValues = emptyMap()
         history = emptyList()
         popupDialog = null

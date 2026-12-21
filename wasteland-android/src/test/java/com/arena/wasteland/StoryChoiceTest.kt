@@ -50,4 +50,24 @@ class StoryChoiceTest {
         val view = requireNotNull(pack(source).staticPassage("1", mapOf("score" to 5)))
         assertEquals(mapOf("menu" to 1, "score" to 6), view.actions.single().variables)
     }
+    @Test fun openingChoiceCarriesOriginalShapedInitializersIntoTheForm() {
+        val init = "<<set \$dexterity to 5>>\n<<set \$totalPoints to 5>>\n<<set \$unrelated to 99>>"
+        val start = "<<set \$Hunger to 20>><<button [[Begin|Create]]>><</button>>"
+        val create = "<<set \$inmenu to 1>><<textbox '\$name' ''>>" +
+            "Dexterity: <span id=\"dexStat\">5</span>" +
+            "<<link 'Increase'>><<if \$totalPoints gt 0 and \$dexterity lt 10>>" +
+            "<<set \$dexterity++, \$totalPoints-->><<replace '#dexStat'>><<print \$dexterity>><</replace>>" +
+            "<</if>><</link>>"
+        val pack = StoryPack("1", listOf(PackedPassage("0", "StoryInit", init),
+            PackedPassage("1", "Start", start), PackedPassage("2", "Create", create)).associateBy { it.id })
+        val opening = requireNotNull(pack.staticPassage(pack.startId, pack.initialVariables))
+        val begin = opening.choices.single()
+        val form = requireNotNull(pack.staticPassage(begin.targetId, begin.entryVariables))
+        assertEquals(listOf(StoryField("name", "")), form.fields)
+        assertEquals(20, form.variables["Hunger"])
+        assertNull(form.variables["unrelated"])
+        val changed = requireNotNull(pack.staticPassage(begin.targetId, form.actions.single().variables))
+        assertEquals("Dexterity: 6", changed.text)
+        assertEquals(4, changed.variables["totalPoints"])
+    }
 }
