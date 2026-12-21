@@ -75,3 +75,5 @@ The emulator smoke script now exercises the demo end to end: it checks the condi
 In-place actions can now execute multiple integer assignments under nested `if` / `elseif` / `else` guards. Re-rendering at an allocation cap leaves scores unchanged. Non-state commands inside actions (including `replace`, popups, and arbitrary JavaScript) are rejected rather than silently discarded.
 
 A narrow `replace` pattern is now supported for the original attribute-counter layout: `replace '#id'` containing only `print $integer`, with a matching numeric `<span id="id">`. The preview binds the slot to that variable and redraws it after actions without a DOM. Missing, duplicate, or conflicting bindings are rejected. Other replacements and popup forms remain unsupported.
+
+The preview supports `link` actions whose sole body is a literal `popup` command targeting a read-only passage. Popups never apply story state. Action pages may also contain unconditional literal entry assignments when actions preserve those values; conditional/arithmetic entry mutations and time/audio effects remain blocked on action pages.

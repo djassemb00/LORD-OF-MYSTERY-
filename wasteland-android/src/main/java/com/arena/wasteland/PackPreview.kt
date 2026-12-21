@@ -3,6 +3,7 @@ package com.arena.wasteland
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.LinearProgressIndicator
@@ -35,6 +36,7 @@ internal fun PackPreview() {
     var id by remember { mutableStateOf("") }
     var entryVariables by remember { mutableStateOf(StoryCommands.initialClock) }
     var fieldValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var popupDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
     var history by remember { mutableStateOf<List<PreviewSnapshot>>(emptyList()) }
     fun start(next: StoryPack, target: String = next.startId) {
         pack = next
@@ -42,6 +44,7 @@ internal fun PackPreview() {
         entryVariables = StoryCommands.initialClock
         fieldValues = emptyMap()
         history = emptyList()
+        popupDialog = null
     }
     var lookup by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
@@ -118,6 +121,17 @@ internal fun PackPreview() {
                         label = { Text(field.key) },
                         singleLine = true
                     )
+                }
+                passage.popups.forEach { popup ->
+                    TextButton(onClick = {
+                        popupDialog = popup.title to (currentPack.popupText(popup.passage)
+                            ?: "This popup contains unsupported content.")
+                    }) { Text(popup.label) }
+                }
+                popupDialog?.let { (title, text) ->
+                    AlertDialog(onDismissRequest = { popupDialog = null }, title = { Text(title) },
+                        text = { Text(text) },
+                        confirmButton = { TextButton(onClick = { popupDialog = null }) { Text("Close") } })
                 }
                 passage.actions.forEach { action ->
                     TextButton(onClick = { entryVariables = action.variables }) { Text(action.label) }

@@ -38,4 +38,16 @@ class StoryChoiceTest {
         assertEquals(5, view.variables["x"])
         assertEquals(6, view.choices.single().entryVariables["x"])
     }
+    @Test fun resolvesTextPopupWithoutChangingTheCurrentState() {
+        val view = requireNotNull(pack("<<link 'Help'>><<popup 'Instructions' 'Next'>><</link>>").staticPassage("1"))
+        assertEquals(listOf(StoryPopup("Help", "Instructions", "Next")), view.popups)
+        assertEquals("Done", pack("").popupText("Next"))
+        assertNull(pack("<<set \$x to 1>>").popupText("Start"))
+    }
+
+    @Test fun entryConstantDoesNotPreventIndependentInPlaceAction() {
+        val source = "<<set \$menu to 1>><<link 'Increase'>><<set \$score++>><</link>>"
+        val view = requireNotNull(pack(source).staticPassage("1", mapOf("score" to 5)))
+        assertEquals(mapOf("menu" to 1, "score" to 6), view.actions.single().variables)
+    }
 }

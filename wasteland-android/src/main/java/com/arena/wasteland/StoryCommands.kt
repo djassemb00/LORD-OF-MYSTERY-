@@ -3,12 +3,14 @@ package com.arena.wasteland
 internal data class StoryMeter(val current: Int, val max: Int)
 internal data class StoryAudioCue(val track: String?, val volume: Double = 1.0, val loop: Boolean = false)
 internal data class StoryAction(val label: String, val variables: Map<String, Int>)
+internal data class StoryPopup(val label: String, val title: String, val passage: String)
 internal data class StoryField(val key: String, val default: String)
 internal data class CommandResult(
     val text: String, val variables: Map<String, Int>, val meters: Map<String, StoryMeter> = emptyMap(),
     val audio: List<StoryAudioCue> = emptyList(),
     val fields: List<StoryField> = emptyList(),
-    val actions: List<StoryAction> = emptyList()
+    val actions: List<StoryAction> = emptyList(),
+    val popups: List<StoryPopup> = emptyList()
 )
 
 /** Strict integer-only subset. No JavaScript evaluation or side effects outside the returned state. */
@@ -16,6 +18,7 @@ internal object StoryCommands {
     private val actionBlock = Regex("""<<link\s+(['"])([^'"<>\r\n]+)\1\s*>>([\s\S]*?)<</link>>""")
     private val numericReplacement = Regex("""<<replace\s+(['"])#([A-Za-z][\w-]*)\1\s*>>\s*<<print\s+\$([A-Za-z_]\w*)\s*>>\s*<</replace>>""")
     private val numericSlot = Regex("""<span\s+id=(['"])([A-Za-z][\w-]*)\1\s*>\s*(-?\d+)\s*</span>""")
+    private val popup = Regex("""\s*<<popup\s+(['"])([^'"<>]+)\1\s+(['"])([^'"<>]+)\3\s*>>\s*""")
     private val actionCommand = Regex("""(?:set|if|elseif)\s+.+|else|/if""")
     private val emptyLinkButton = Regex("""<<button\s+(\[\[[^\[\]\n]+\]\])\s*>>\s*<</button>>""")
     val initialClock = mapOf("GameDay" to 1, "CurHr" to 0, "CurMn" to 0, "CurSc" to 0)
@@ -137,7 +140,8 @@ internal object StoryCommands {
         if (inconsistentBinding || seenSlots != bindings.keys) return null
         val source = emptyLinkButton.replace(bound) { it.groupValues[1] }
         val activeActions = mutableListOf<Int>()
-        var hasEntrySet = false
+        var hasEntryEffect = false
+        val entryConstants = mutableSetOf<String>()
         val variables = initial.toMutableMap()
         val meters = mutableMapOf<String, StoryMeter>()
         val audio = mutableListOf<StoryAudioCue>()
@@ -158,19 +162,24 @@ internal object StoryCommands {
                     if (active) activeActions += index
                 }
                 body.startsWith("set ") -> {
-                    hasEntrySet = true
                     val assignments = body.removePrefix("set ").split(',')
-                    for (part in assignments) if (!applySet(part.trim(), variables, active)) return null
+                    for (part in assignments) {
+                        val statement = part.trim()
+                        val constant = assignment.matchEntire(statement)
+                        if (constant == null || stack.isNotEmpty()) hasEntryEffect = true
+                        else entryConstants += constant.groupValues[1]
+                        if (!applySet(statement, variables, active)) return null
+                    }
                 }
                 body.startsWith("IncTime ") || body.startsWith("IncTime\t") -> {
-                    hasEntrySet = true
+                    hasEntryEffect = true
                     val match = time.matchEntire(body) ?: return null
                     val whole = match.groupValues[1].toIntOrNull() ?: return null
                     val fraction = match.groupValues[2].padEnd(2, '0').toInt()
                     if (active && !advanceTime(variables, whole, fraction)) return null
                 }
                 body.startsWith("audio ") -> {
-                    hasEntrySet = true
+                    hasEntryEffect = true
                     val match = playAudio.matchEntire(body)
                     when {
                         stopAudio.matches(body) -> if (active) audio += StoryAudioCue(null)
@@ -230,14 +239,20 @@ internal object StoryCommands {
         if (stack.isNotEmpty() || tail.contains("<<") || tail.contains(">>")) return null
         text.append(tail)
         // Repainting an action page must not replay entry assignments, events, or time advances.
-        if (definitions.isNotEmpty() && hasEntrySet) return null
-        val actions = activeActions.map { index ->
+        if (definitions.isNotEmpty() && hasEntryEffect) return null
+        val popups = mutableListOf<StoryPopup>()
+        val actions = activeActions.mapNotNull { index ->
             val (label, statements) = definitions[index]
+            popup.matchEntire(statements)?.let { match ->
+                popups += StoryPopup(label, match.groupValues[2], match.groupValues[4])
+                return@mapNotNull null
+            }
             if (command.replace(statements, "").isNotBlank() ||
                 command.findAll(statements).any { !actionCommand.matches(it.groupValues[1].trim()) }) return null
             val next = evaluate(statements, variables) ?: return null
+            if (entryConstants.any { next.variables[it] != variables[it] }) return null
             StoryAction(label, next.variables)
         }
-        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions)
+        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups)
     }
 }
