@@ -17,6 +17,9 @@ class OriginalOpeningTest {
         val entry = requireNotNull(pack.staticPassage(pack.startId, pack.initialVariables)) {
             pack.blockedHint(pack.startId, pack.initialVariables)
         }
+        assertTrue(entry.images.any { it.path == "Assets/img/events/cover.png" && it.description == "cover" })
+        assertTrue(entry.audio.contains(StoryAudioCue("ghost_town", volume = 0.3, loop = true)))
+        assertTrue("Assets/audio/ghost_town.mp3" in pack.audioTracks["ghost_town"].orEmpty())
         val begin = entry.choices.single { pack.passages.getValue(it.targetId).name == "character creation" }
         val form = requireNotNull(pack.staticPassage(begin.targetId, begin.entryVariables)) {
             pack.blockedHint(begin.targetId, begin.entryVariables)
