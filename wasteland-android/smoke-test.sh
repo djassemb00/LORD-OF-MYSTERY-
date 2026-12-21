@@ -161,3 +161,13 @@ wait_for_label 'Playing audio: fixture' down >/dev/null
 tap_label 'Mute story audio' up
 wait_for_label 'Enable story audio' up >/dev/null
 echo 'Native MediaPlayer started and the mute control responded.'
+
+# Restart the activity process and verify saved document grants without selecting files again.
+adb shell am force-stop "$package"
+adb shell am start -W -n "$component" >/dev/null
+tap_label 'Open last imported pack'
+wait_for_label 'Picked story' down >/dev/null
+wait_for_label 'Change Assets folder' up >/dev/null
+tap_label 'Check imported route' down
+wait_for_label 'Smoke fixture image' down >/dev/null
+echo 'Saved story and asset permissions survive an app restart.'

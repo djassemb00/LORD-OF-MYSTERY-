@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import java.util.concurrent.Executors
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -60,7 +61,24 @@ private fun StoryAction.displayLabel(): String {
 
 @Composable
 internal fun PackPreview() {
-    val resolver = LocalContext.current.contentResolver
+    val context = LocalContext.current
+    val resolver = context.contentResolver
+    val access = remember(context) { context.getSharedPreferences("preview_documents", Context.MODE_PRIVATE) }
+    fun savedUri(key: String): Uri? = access.getString(key, null)?.let(Uri::parse)?.takeIf { uri ->
+        resolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission }
+    }
+    fun rememberUri(key: String, uri: Uri) {
+        val previous = savedUri(key)
+        try {
+            resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            access.edit().putString(key, uri.toString()).apply()
+            if (previous != null && previous != uri) {
+                resolver.releasePersistableUriPermission(previous, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        } catch (_: SecurityException) {
+            // Providers without persistent grants still work for the active preview session.
+        }
+    }
     var pack by remember { mutableStateOf<StoryPack?>(null) }
     var id by remember { mutableStateOf("") }
     var entryVariables by remember { mutableStateOf(StoryCommands.initialClock) }
@@ -81,39 +99,49 @@ internal fun PackPreview() {
         popupDialog = null
     }
     var lookup by remember { mutableStateOf("") }
-    var assetsRoot by remember { mutableStateOf<Uri?>(null) }
+    var assetsRoot by remember { mutableStateOf(savedUri("assets")) }
+    var recentPack by remember { mutableStateOf(savedUri("pack")) }
     val chooseAssets = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == android.app.Activity.RESULT_OK) result.data?.data?.let { assetsRoot = it }
+        if (result.resultCode == android.app.Activity.RESULT_OK) result.data?.data?.let { uri ->
+            assetsRoot = uri
+            rememberUri("assets", uri)
+        }
     }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val uri = result.data?.data?.takeIf { result.resultCode == android.app.Activity.RESULT_OK }
-        if (uri != null) {
-            loading = true
-            error = null
-            storyReader.execute {
-                val result = runCatching {
-                    val bytes = resolver.openInputStream(uri)?.use { input ->
-                        val output = java.io.ByteArrayOutputStream()
-                        val buffer = ByteArray(8192)
-                        while (true) {
-                            val length = input.read(buffer)
-                            if (length == -1) break
-                            require(output.size() + length <= MAX_PACK_BYTES) { "Story pack exceeds 12 MiB" }
-                            output.write(buffer, 0, length)
-                        }
-                        output.toByteArray()
-                    } ?: kotlin.error("Unable to open story pack")
-                    StoryPack.parse(bytes.toString(Charsets.UTF_8))
-                }
-                Handler(Looper.getMainLooper()).post {
-                    result.onSuccess { start(it); lookup = "" }
-                        .onFailure { error = it.message ?: "Unable to read story pack" }
-                    loading = false
-                }
+    fun loadPack(uri: Uri, newlyPicked: Boolean) {
+        loading = true
+        error = null
+        storyReader.execute {
+            val result = runCatching {
+                val bytes = resolver.openInputStream(uri)?.use { input ->
+                    val output = java.io.ByteArrayOutputStream()
+                    val buffer = ByteArray(8192)
+                    while (true) {
+                        val length = input.read(buffer)
+                        if (length == -1) break
+                        require(output.size() + length <= MAX_PACK_BYTES) { "Story pack exceeds 12 MiB" }
+                        output.write(buffer, 0, length)
+                    }
+                    output.toByteArray()
+                } ?: kotlin.error("Unable to open story pack")
+                StoryPack.parse(bytes.toString(Charsets.UTF_8))
+            }
+            Handler(Looper.getMainLooper()).post {
+                result.onSuccess {
+                    if (newlyPicked) {
+                        rememberUri("pack", uri)
+                        recentPack = savedUri("pack")
+                    }
+                    start(it)
+                    lookup = ""
+                }.onFailure { error = it.message ?: "Unable to read story pack" }
+                loading = false
             }
         }
+    }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) result.data?.data?.let { loadPack(it, true) }
     }
     Column {
         Button(onClick = {
@@ -126,6 +154,11 @@ internal fun PackPreview() {
             })
         },
             enabled = !loading) { Text("Import story pack (preview)") }
+        recentPack?.let { uri ->
+            if (pack == null) TextButton(onClick = { loadPack(uri, false) }, enabled = !loading) {
+                Text("Open last imported pack")
+            }
+        }
         TextButton(onClick = { error = null; start(demoPack) }, enabled = !loading) { Text("Run engine demo") }
         if (loading) Text("Reading story pack…")
         error?.let { Text(it) }
