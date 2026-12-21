@@ -35,6 +35,7 @@ internal object StoryCommands {
     private val command = Regex("""<<((?:(?!<<|>>)[\s\S])*)>>""")
     private val clampedLoss = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+Math\.clamp\(\s*\$([A-Za-z_]\w*)\s*-=\s*(\d+)\s*,\s*0\s*,\s*\$([A-Za-z_]\w*)\s*\)""")
     private val stringAssignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(['"])([^'"<>,\r\n]*)\2""")
+    private val incGameDay = Regex("""IncGameDay(?:\s+(\d+))?""")
     private val setDay = Regex("""SetDay\s+(\d+)""")
     private val assignment = Regex("""\$([A-Za-z_]\w*)\s+(?:to|=)\s+(-?\d+)""")
     private val adjustment = Regex("""\$([A-Za-z_]\w*)\s*(\+=|-=)\s*(-?\d+)""")
@@ -157,7 +158,18 @@ internal object StoryCommands {
         return true
     }
 
-    private fun advanceTime(variables: MutableMap<String, Int>, minutes: Int, fraction: Int): Boolean {
+    private fun updateCalendar(day: Int, variables: MutableMap<String, Int>, strings: MutableMap<String, String>) {
+        val startDays = listOf(0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334)
+        val month = startDays.indexOfLast { it < day }
+        val date = day - startDays[month]
+        val suffix = when (date) { 1, 21, 31 -> "st"; 2, 22 -> "nd"; 3, 23 -> "rd"; else -> "th" }
+        val weekday = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")[day % 7]
+        val monthName = listOf("Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")[month]
+        strings["DateDescription"] = "$weekday, $monthName $date$suffix"
+        variables.putAll(mapOf("SunriseHour" to 6, "SunriseMinute" to 0, "SunsetHour" to 18, "SunsetMinute" to 0))
+    }
+
+    private fun advanceTime(variables: MutableMap<String, Int>, strings: MutableMap<String, String>, minutes: Int, fraction: Int): Boolean {
         val day = variables["GameDay"] ?: return false
         val hour = variables["CurHr"] ?: return false
         val minute = variables["CurMn"] ?: return false
@@ -165,11 +177,12 @@ internal object StoryCommands {
         if (day < 1 || hour !in 0..23 || minute !in 0..59 || subMinute !in 0..99) return false
         val sum = (hour * 60L + minute + minutes) * 100 + subMinute + fraction
         val nextDay = day + sum / 144_000
-        if (nextDay > Int.MAX_VALUE) return false
+        if (nextDay !in 1..365) return false
         variables["GameDay"] = nextDay.toInt()
         variables["CurHr"] = (sum / 6000 % 24).toInt()
         variables["CurMn"] = (sum / 100 % 60).toInt()
         variables["CurSc"] = (sum % 100).toInt()
+        if (nextDay != day.toLong()) updateCalendar(nextDay.toInt(), variables, strings)
         return true
     }
 
@@ -250,19 +263,24 @@ internal object StoryCommands {
                         if (!applySet(statement, variables, strings, active)) return null
                     }
                 }
+                body == "IncGameDay" || body.startsWith("IncGameDay ") -> {
+                    hasEntryEffect = true
+                    val match = incGameDay.matchEntire(body) ?: return null
+                    val days = (match.groups[1]?.value ?: "1").toIntOrNull() ?: return null
+                    if (active) {
+                        val day = variables["GameDay"] ?: return null
+                        val next = day.toLong() + days
+                        if (next !in 1..365) return null
+                        variables["GameDay"] = next.toInt()
+                        updateCalendar(next.toInt(), variables, strings)
+                    }
+                }
                 body.startsWith("SetDay ") -> {
                     hasEntryEffect = true
                     val day = setDay.matchEntire(body)?.groupValues?.get(1)?.toIntOrNull() ?: return null
                     if (day !in 1..365) return null
                     if (active) {
-                        val startDays = listOf(0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334)
-                        val month = startDays.indexOfLast { it < day }
-                        val date = day - startDays[month]
-                        val suffix = when (date) { 1, 21, 31 -> "st"; 2, 22 -> "nd"; 3, 23 -> "rd"; else -> "th" }
-                        val weekday = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")[day % 7]
-                        val monthName = listOf("Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")[month]
-                        strings["DateDescription"] = "$weekday, $monthName $date$suffix"
-                        variables.putAll(mapOf("SunriseHour" to 6, "SunriseMinute" to 0, "SunsetHour" to 18, "SunsetMinute" to 0))
+                        updateCalendar(day, variables, strings)
                     }
                 }
                 body.startsWith("IncTime ") || body.startsWith("IncTime\t") -> {
@@ -270,7 +288,7 @@ internal object StoryCommands {
                     val match = time.matchEntire(body) ?: return null
                     val whole = match.groupValues[1].toIntOrNull() ?: return null
                     val fraction = match.groupValues[2].padEnd(2, '0').toInt()
-                    if (active && !advanceTime(variables, whole, fraction)) return null
+                    if (active && !advanceTime(variables, strings, whole, fraction)) return null
                 }
                 body.startsWith("audio ") -> {
                     hasEntryEffect = true

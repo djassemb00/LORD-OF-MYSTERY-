@@ -30,7 +30,9 @@ class StoryCommandsTest {
     @Test fun advancesTimeAcrossMidnightAndCarriesFraction() {
         val before = mapOf("GameDay" to 1, "CurHr" to 23, "CurMn" to 59, "CurSc" to 80)
         val result = StoryCommands.evaluate("<<IncTime 0.25 minutes>><<IncTime 5 minutes>>", before)
-        assertEquals(mapOf("GameDay" to 2, "CurHr" to 0, "CurMn" to 5, "CurSc" to 5), result?.variables)
+        assertEquals(mapOf("GameDay" to 2, "CurHr" to 0, "CurMn" to 5, "CurSc" to 5,
+            "SunriseHour" to 6, "SunriseMinute" to 0, "SunsetHour" to 18, "SunsetMinute" to 0), result?.variables)
+        assertEquals("Tuesday, Jan. 2nd", result?.strings?.get("DateDescription"))
     }
 
     @Test fun rejectsCalculatedTimeAndDoesNotAdvanceInactiveBranches() {
@@ -104,5 +106,14 @@ class StoryCommandsTest {
         assertEquals("Score: 5 ", before.text)
         assertEquals("Score: 6 ", StoryCommands.evaluate(source, before.actions.single().variables)?.text)
         assertNull(StoryCommands.evaluate(source.replace("id=\"scoreStat\"", "id=\"wrong\""), mapOf("score" to 5)))
+    }
+    @Test fun incrementsGameDayWithoutOverwritingTimeOfDay() {
+        val vars = StoryCommands.initialClock + mapOf("CurHr" to 1, "CurMn" to 50)
+        val result = requireNotNull(StoryCommands.evaluate("<<IncGameDay>>", vars))
+        assertEquals(2, result.variables["GameDay"])
+        assertEquals(1, result.variables["CurHr"])
+        assertEquals(50, result.variables["CurMn"])
+        assertEquals("Tuesday, Jan. 2nd", result.strings["DateDescription"])
+        assertNull(StoryCommands.evaluate("<<IncGameDay>>", vars + ("GameDay" to 365)))
     }
 }
