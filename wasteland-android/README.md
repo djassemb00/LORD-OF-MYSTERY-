@@ -109,3 +109,13 @@ The imported encounter now supports literal string equality guards and carries t
 The original successful-hide route now runs through the imported Nogas arrival and first meeting with Frank in local Kotlin checks. `IncGameDay` updates the audited calendar without overwriting the explicitly assigned clock time, and literal time advances refresh the calendar on midnight rollover. The test confirmed the day-two 06:20 state, hide outcome flag, and Frank recognizing the entered name. This does not verify the other outcomes, town gameplay, or original-pack import on an Android device.
 
 After the first introduction, the imported Nogas Bar hub, Frank's dialogue menu, and the order menu render from the original pack in local Kotlin checks. Numeric conditions can compare two variables; a missing operand makes ordering comparisons false. The one Nogas investment timer is explicitly inactive in this preview, and its clearing command is accepted only inside the inactive branch. Actual investment scheduling, purchases in the imported runtime, and original-pack UI verification remain pending.
+
+### Original-pack Android smoke test
+
+With a device or emulator connected over ADB and the prototype at its start screen:
+
+```sh
+bash wasteland-android/smoke-test.sh path/to/debug.apk wasteland-android/local-story/story.json
+```
+
+This pushes the ignored pack to the device's Downloads without erasing app data. When prompted, use the app's standard Android picker to select `wasteland-story.json`. The script then checks the imported passage count, taps the real opening link and the Dexterity control, and checks both counters. Original content stays off CI. On a device with an existing game, return to the start screen before running; the script deliberately does not reset your save in original-pack mode. Delete the copy from Downloads afterward if you no longer need it.

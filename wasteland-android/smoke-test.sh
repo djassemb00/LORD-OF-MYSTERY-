@@ -2,19 +2,26 @@
 set -euo pipefail
 
 apk="${1:-wasteland-android/build/outputs/apk/debug/wasteland-android-debug.apk}"
+original_pack=${2:-}
 package=com.arena.wasteland
 component="$package/.MainActivity"
 ui_file=/sdcard/wasteland-smoke.xml
 report=${GITHUB_STEP_SUMMARY:-/dev/null}
 trap 'status=$?; if ((status)); then printf "\nAndroid smoke failed (exit %s).\n" "$status" >> "$report"; fi' EXIT
 adb install -r "$apk"
-adb shell pm clear "$package"
+if [[ -z $original_pack ]]; then
+    adb shell pm clear "$package"
+else
+    test -f "$original_pack"
+    adb push "$original_pack" /sdcard/Download/wasteland-story.json
+    adb shell am force-stop "$package"
+fi
 launch=$(adb shell am start -W -n "$component" | tr -d '\r')
 printf '%s\n' "$launch"
 grep -q '^Status: ok$' <<< "$launch"
 
 find_label() {
-    local label=$1 xml
+    local label=$1 mode=${2:-exact} xml
     adb shell rm -f "$ui_file" >/dev/null || return 1
     adb shell uiautomator dump "$ui_file" >/dev/null || return 1
     xml=$(adb shell cat "$ui_file") || return 1
@@ -22,37 +29,40 @@ find_label() {
 import re, sys
 from xml.etree import ElementTree as ET
 for node in ET.fromstring(sys.stdin.read()).iter("node"):
-    if node.get("text") == sys.argv[1]:
+    text = node.get("text", "")
+    if (sys.argv[2] == "contains" and sys.argv[1] in text) or text == sys.argv[1]:
         coords = list(map(int, re.findall(r"\d+", node.get("bounds", ""))))
         if len(coords) == 4 and coords[2] > coords[0] and coords[3] > coords[1]:
             print((coords[0] + coords[2]) // 2, (coords[1] + coords[3]) // 2)
             break
 else:
     sys.exit(1)
-' "$label" <<< "$xml"
+' "$label" "$mode" <<< "$xml"
 }
 
 scroll_view() {
-    local width height size
+    local width height size from=3 to=1
+    if [[ ${1:-down} == up ]]; then from=1; to=3; fi
     size=$(adb shell wm size | tr -d '\r' | tail -1)
     if [[ $size =~ ([0-9]+)x([0-9]+) ]]; then
         width=${BASH_REMATCH[1]}
         height=${BASH_REMATCH[2]}
-        adb shell input swipe "$((width * 3 / 4))" "$((height * 3 / 4))" \
-            "$((width * 3 / 4))" "$((height / 3))" 300
+        adb shell input swipe "$((width * 3 / 4))" "$((height * from / 4))" \
+            "$((width * 3 / 4))" "$((height * to / 4))" 300
     fi
 }
 
 wait_for_label() {
-    local label=$1 position
+    local label=$1 direction=${2:-} mode=${3:-exact} attempts=${4:-8} position
     printf '\nLooking for `%s`.\n' "$label" >> "$report"
-    for attempt in {1..8}; do
-        if position=$(find_label "$label"); then
+    for ((attempt = 1; attempt <= attempts; attempt++)); do
+        if position=$(find_label "$label" "$mode"); then
             printf 'Found `%s`.\n' "$label" >> "$report"
             printf '%s\n' "$position"
             return 0
         fi
-        if (( attempt == 3 )) && [[ ${2:-} == scroll ]]; then scroll_view; fi
+        if [[ $direction == scroll ]] && (( attempt == 3 )); then scroll_view; fi
+        if [[ $direction == down || $direction == up ]] && (( attempt % 2 == 0 )); then scroll_view "$direction"; fi
         sleep 1
     done
     printf 'Label not visible: %s\n' "$label" >&2
@@ -62,10 +72,22 @@ wait_for_label() {
 
 tap_label() {
     local position x y
-    position=$(wait_for_label "$1" "${2:-}")
+    position=$(wait_for_label "$1" "${2:-}" exact 22)
     read -r x y <<< "$position"
     adb shell input tap "$x" "$y"
 }
+
+if [[ -n $original_pack ]]; then
+    printf '%s\n' 'In the app, open Import story pack (preview) and choose Download/wasteland-story.json.'
+    wait_for_label '2119 passages · preview (state is not saved)' '' exact 60 >/dev/null
+    tap_label 'Click here to begin your adventures in the wasteland' down
+    wait_for_label 'Dexterity: 5' up contains 18 >/dev/null
+    tap_label 'Increase Dexterity' down
+    wait_for_label 'Dexterity: 6' up contains 24 >/dev/null
+    wait_for_label 'Remaining Points: 4' up contains 16 >/dev/null
+    echo 'Original opening, imported character screen, and attribute allocation verified on Android.'
+    exit 0
+fi
 
 wait_for_label 'Begin your adventure' >/dev/null
 tap_label 'Run engine demo'
