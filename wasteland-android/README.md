@@ -146,3 +146,14 @@ Supply any authorized local ZIPs or audio files, and choose a new output directo
 When the provider offers persistent read access, the preview remembers the last successfully imported story URI and selected Assets tree. After restarting the app, **Open last imported pack** starts the story from its entry without picking files again. This does not save gameplay state. Providers without persistent grants work only in the current session. The smoke test restarts the process and verifies that a previously selected synthetic image is still readable.
 
 Imported HTML headings are now shown in native Compose typography instead of flattened into the same paragraph style. The app still does not execute arbitrary markup or load remote media. CI annotates key Gradle diagnostics when a build fails before test result files exist.
+
+To add the original offline cover and opening music checks to the private Android smoke, stage `events.zip` and `ghost_town.mp3` into a fresh directory, turn off Wi-Fi and mobile data on the test device, then pass the staged Assets directory:
+
+```sh
+python3 wasteland-android/prepare_assets.py --archive google_drive/events.zip \
+  --audio google_drive/ghost_town.mp3 wasteland-android/local-story/staged/Assets
+bash wasteland-android/smoke-test.sh path/to/debug.apk \
+  wasteland-android/local-story/story.json wasteland-android/local-story/staged/Assets
+```
+
+The script copies only the two original media files needed for the opening, asks you to select the local folder, and checks image rendering and playback state before continuing to character creation. Confirm audible output on the device separately.

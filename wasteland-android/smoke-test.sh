@@ -3,6 +3,19 @@ set -euo pipefail
 
 apk="${1:-wasteland-android/build/outputs/apk/debug/wasteland-android-debug.apk}"
 original_pack=${2:-}
+original_assets=${3:-}
+if [[ -n $original_assets ]]; then
+    if [[ -z $original_pack || -n ${GITHUB_ACTIONS:-} ]]; then
+        echo 'Original media smoke requires a story pack and a local Android device.' >&2
+        exit 2
+    fi
+    test -s "$original_assets/img/events/cover.png"
+    test -s "$original_assets/audio/ghost_town.mp3"
+fi
+if [[ -n $original_pack && -n ${GITHUB_ACTIONS:-} ]]; then
+    echo 'Original pack smoke must not run on hosted CI.' >&2
+    exit 2
+fi
 package=com.arena.wasteland
 component="$package/.MainActivity"
 ui_file=/sdcard/wasteland-smoke.xml
@@ -14,6 +27,12 @@ if [[ -z $original_pack ]]; then
 else
     test -f "$original_pack"
     adb push "$original_pack" /sdcard/Download/wasteland-story.json
+    if [[ -n $original_assets ]]; then
+        destination=/sdcard/Download/WastelandOriginalAssets
+        adb shell mkdir -p "$destination/img/events" "$destination/audio"
+        adb push "$original_assets/img/events/cover.png" "$destination/img/events/cover.png"
+        adb push "$original_assets/audio/ghost_town.mp3" "$destination/audio/ghost_town.mp3"
+    fi
     adb shell am force-stop "$package"
 fi
 launch=$(adb shell am start -W -n "$component" | tr -d '\r')
@@ -83,6 +102,15 @@ tap_label() {
 if [[ -n $original_pack ]]; then
     printf '%s\n' 'In the app, open Import story pack (preview) and choose Download/wasteland-story.json.'
     wait_for_label '2119 passages · preview (state is not saved)' '' exact 60 >/dev/null
+    if [[ -n $original_assets ]]; then
+        printf '%s\n' 'With Wi-Fi and mobile data disabled, select Download/WastelandOriginalAssets as the Assets folder.'
+        wait_for_label 'cover' down exact 60 >/dev/null
+        if ! find_label 'Mute story audio' >/dev/null; then
+            tap_label 'Enable story audio' up
+        fi
+        wait_for_label 'Playing audio: ghost_town' down exact 22 >/dev/null
+        echo 'Original cover rendered and ghost_town playback started on Android.'
+    fi
     tap_label 'Click here to begin your adventures in the wasteland' down
     wait_for_label 'Dexterity: 5' up contains 18 >/dev/null
     tap_label 'Increase Dexterity' down
