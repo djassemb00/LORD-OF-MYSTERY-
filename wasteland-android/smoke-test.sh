@@ -21,6 +21,16 @@ component="$package/.MainActivity"
 ui_file=/sdcard/wasteland-smoke.xml
 report=${GITHUB_STEP_SUMMARY:-/dev/null}
 trap 'status=$?; if ((status)); then printf "\nAndroid smoke failed (exit %s).\n" "$status" >> "$report"; fi' EXIT
+if [[ ${WASTELAND_OFFLINE_SMOKE:-0} == 1 ]]; then
+    echo 'Disabling Android network connectivity.'
+    adb shell cmd connectivity airplane-mode enable
+    adb shell svc wifi disable
+    adb shell svc data disable
+    if [[ $(adb shell settings get global airplane_mode_on | tr -d '\r') != 1 ]]; then
+        echo '::error::Android emulator did not enter airplane mode.'
+        exit 1
+    fi
+fi
 adb install -r "$apk"
 permissions=$(adb shell dumpsys package "$package")
 if grep -Fq android.permission.INTERNET <<< "$permissions"; then

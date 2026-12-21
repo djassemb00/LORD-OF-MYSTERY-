@@ -108,7 +108,7 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
         return
     }
     val context = LocalContext.current
-    val (resolved, uri) by key(assets, paths) {
+    val lookup by key(assets, paths) {
         produceState<Pair<Boolean, Uri?>>(false to null) {
             value = false to null
             val selected = withContext(Dispatchers.IO) {
@@ -119,6 +119,7 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
             value = true to selected
         }
     }
+    val (resolved, uri) = lookup
     if (!resolved) {
         Text("Finding audio file: ${cue.track}")
         return
