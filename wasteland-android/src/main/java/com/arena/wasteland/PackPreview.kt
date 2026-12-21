@@ -62,7 +62,7 @@ internal fun PackPreview() {
         id = target
         entryVariables = next.initialVariables
         fieldValues = emptyMap()
-        storyStrings = emptyMap()
+        storyStrings = next.initialStrings
         history = emptyList()
         popupDialog = null
     }
@@ -166,6 +166,18 @@ internal fun PackPreview() {
                     AlertDialog(onDismissRequest = { popupDialog = null }, title = { Text(title) },
                         text = { Text(text) },
                         confirmButton = { TextButton(onClick = { popupDialog = null }) { Text("Close") } })
+                }
+                if ((passage.variables["getpipegun"] ?: 0) > 0 && passage.strings["equipedweapon"] in setOf("None", "Pipe Gun")) {
+                    val equipped = passage.strings["equipedweapon"] == "Pipe Gun"
+                    val nextWeapon = if (equipped) "None" else "Pipe Gun"
+                    val nextStrings = storyStrings + ("equipedweapon" to nextWeapon)
+                    val canChange = remember(currentPack, id, entryVariables, nextStrings) {
+                        currentPack.staticPassage(id, entryVariables, strings = nextStrings)
+                            ?.strings?.get("equipedweapon") == nextWeapon
+                    }
+                    TextButton(onClick = { storyStrings = nextStrings }, enabled = canChange) {
+                        Text(if (equipped) "Unequip pipe gun" else "Equip pipe gun")
+                    }
                 }
                 passage.actions.forEach { action ->
                     TextButton(onClick = { entryVariables = action.variables; storyStrings = action.strings }, enabled = action.variables != passage.variables || action.strings != passage.strings) {

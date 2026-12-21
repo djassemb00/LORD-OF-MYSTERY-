@@ -29,6 +29,13 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         }.toMap()
     }
 
+    val initialStrings: Map<String, String> by lazy {
+        val init = byName["StoryInit"]?.singleOrNull()?.source ?: return@lazy emptyMap()
+        val weapons = INITIALIZER.findAll(init).flatMap { line -> line.groupValues[1].split(',').asSequence() }
+            .mapNotNull { WEAPON_INITIALIZER.matchEntire(it.trim())?.groupValues?.get(2) }.toList()
+        weapons.singleOrNull()?.let { mapOf("equipedweapon" to it) }.orEmpty()
+    }
+
     fun popupText(name: String): String? = popupView(name, emptyMap())?.takeIf { it.variables.isEmpty() }?.text
 
     fun popupView(name: String, initial: Map<String, Int>): PopupView? {
@@ -84,6 +91,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         private val START_KEYS = setOf("GameDay", "CurHr", "CurMn", "CurSc", "strength", "intelligence",
             "dexterity", "charisma", "constitution", "keensense", "totalPoints", "health", "maxHealth", "gunpowder")
         private val INITIALIZER = Regex("""^[ \t]*<<set[ \t]+([^<>\r\n]+)>>[ \t]*\r?$""", RegexOption.MULTILINE)
+        private val WEAPON_INITIALIZER = Regex("""\${'$'}equipedweapon\s+(?:to|=)\s+(['"])(None)\1""")
         private val INT_ASSIGNMENT = Regex("""\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)""")
         private val INLINE_VALUE = Regex("""\$([A-Za-z_]\w*)""")
         private val POPUP_MACRO = Regex("""<<set\s+\$[A-Za-z_]\w*\s+(?:to|=)\s+-?\d+\s*>>""")

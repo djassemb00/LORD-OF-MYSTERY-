@@ -43,19 +43,33 @@ internal object StoryCommands {
     private data class ActionDefinition(val label: String, val statements: String, val updatedSlots: Set<String>)
     private data class Frame(val parentActive: Boolean, var matched: Boolean, var inElse: Boolean = false)
 
-    private data class Comparison(val name: String, val operator: String, val right: Int)
-    private fun evaluateCondition(expression: String, variables: Map<String, Int>, active: Boolean): Boolean? {
+    private val stringCondition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|===|!==|==|!=)\s+(['"])([^'"<>\r\n]*)\3""")
+    private data class Comparison(val name: String, val operator: String, val right: Int? = null, val text: String? = null)
+    private fun evaluateCondition(expression: String, variables: Map<String, Int>, strings: Map<String, String>, active: Boolean): Boolean? {
         val alternatives = expression.split(Regex("""\s+(?:or|\|\|)\s+""")).map { group ->
             group.split(Regex("""\s+(?:and|&&)\s+""")).map { clause ->
-                val match = condition.matchEntire(clause.trim()) ?: return null
-                val (name, op, rhs) = match.destructured
-                Comparison(name, op, rhs.toIntOrNull() ?: return null)
+                val raw = clause.trim()
+                val match = condition.matchEntire(raw)
+                if (match != null) {
+                    val (name, op, rhs) = match.destructured
+                    Comparison(name, op, rhs.toIntOrNull() ?: return null)
+                } else {
+                    val text = stringCondition.matchEntire(raw) ?: return null
+                    Comparison(text.groupValues[1], text.groupValues[2], text = text.groupValues[4])
+                }
             }
         }
         if (!active) return false
         for (group in alternatives) {
             var matched = true
-            for ((name, op, right) in group) {
+            for ((name, op, number, text) in group) {
+                if (text != null) {
+                    val equal = strings[name] == text
+                    matched = if (op in setOf("isnot", "neq", "!=", "!==")) !equal else equal
+                    if (!matched) break
+                    continue
+                }
+                val right = number ?: return null
                 val left = variables[name]
                 if (left == null && op != "is" && op != "isnot") return null
                 matched = when (op) {
@@ -296,7 +310,7 @@ internal object StoryCommands {
                     val frame = if (alternative) stack.lastOrNull() ?: return null else null
                     if (frame?.inElse == true) return null
                     val eligible = if (frame == null) active else frame.parentActive && !frame.matched
-                    val matches = evaluateCondition(body.substringAfter(' ').trim(), variables, eligible) ?: return null
+                    val matches = evaluateCondition(body.substringAfter(' ').trim(), variables, strings, eligible) ?: return null
                     if (frame == null) stack.addLast(Frame(active, matches))
                     else if (matches) frame.matched = true
                     active = matches

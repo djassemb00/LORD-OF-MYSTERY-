@@ -92,4 +92,10 @@ class StoryChoiceTest {
         assertEquals(0, view.choices.single().entryVariables["inmenu"])
         assertNull(pack("[[Next][\$health to Math.clamp(\$other -= 20, 0, \$maxHealth)]]").staticPassage("1", vars))
     }
+    @Test fun onlyShowsWeaponChoiceWhenMatchingTheStringCondition() {
+        val game = pack("<<if \$equipedweapon is 'Pipe Gun'>>[[Next]]<<else>>No equipped weapon.<</if>>")
+        assertEquals(0, game.staticPassage("1", strings = mapOf("equipedweapon" to "None"))?.choices?.size)
+        val equipped = requireNotNull(game.staticPassage("1", strings = mapOf("equipedweapon" to "Pipe Gun")))
+        assertEquals("Pipe Gun", equipped.choices.single().strings["equipedweapon"])
+    }
 }
