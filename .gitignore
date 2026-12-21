@@ -53,3 +53,7 @@ Thumbs.db
 *.keystore
 *.jks
 
+
+# Python bytecode
+__pycache__/
+*.pyc
