@@ -124,11 +124,11 @@ The built-in emulator demo is now decoded from JSON by the same `StoryPack.parse
 
 The emulator smoke test also pushes a small synthetic JSON file to Downloads and imports it through Android's actual document picker. It verifies that following a link from that file applies its setter and exposes the expected result. The picker initially requests Downloads (the platform may choose another location on a user's device). The private original pack is still not uploaded to CI.
 
-Stage 4 image integration has started: select the extracted `Assets` directory in the imported preview (the folder containing `img`). The app follows only validated local image paths under `img`, reads them via Android's document provider, downsamples large sources off the UI thread, and shows a placeholder for missing files. ZIP files must be extracted first; this does not package, upload, or fetch the images over the network. The selection currently lasts for the preview session. Audio is not wired yet.
+For local images and audio, select the extracted `Assets` directory in the imported preview (the folder containing `img`). The app follows only validated local image paths under `img`, reads them via Android's document provider, downsamples large sources off the UI thread, and shows a placeholder for missing files. ZIP files must be extracted first; this does not package, upload, or fetch the images over the network.
 
 Audio preview is opt-in: choose the extracted Assets tree and tap **Enable story audio**. Local `cacheaudio` declarations map track IDs to audio files, and supported stop/play cues select one track with loop/volume settings. Playback pauses in the background, stops when leaving the preview, and carries the current cue through passage history. This does not implement channel mixing, playlist behavior, or full SugarCube audio commands.
 
-The extended emulator test generates a small PNG, selects its containing Assets tree through Android's folder picker, and verifies that the native image is rendered using its accessibility description. No original images are used by CI. This test does not measure audio playback.
+The extended emulator test generates a small PNG, selects its containing Assets tree through Android's folder picker, and verifies that the native image is rendered using its accessibility description. No original media is used by CI.
 
 The media preview reports native audio preparation, playback, pause, completion, or decoder failure. Folder picking suggests the local Downloads directory through the external-storage provider; the emulator script accepts differently capitalized system controls and can open Downloads explicitly when the initial location is ignored.
 
@@ -141,7 +141,7 @@ python3 wasteland-android/prepare_assets.py wasteland-android/local-story/Assets
   --archive google_drive/events.zip --audio google_drive/ghost_town.mp3
 ```
 
-Supply any authorized local ZIPs or audio files, and choose a new output directory. The tool preserves the original `img/<archive>/<image>` and `audio/<track>` layout, refuses traversal, symlinks, duplicates, and oversized extraction, and publishes the tree only after successful staging. Select that folder in the app. Keep the prepared directory out of the repository. `ghost_town.mp3` was staged locally; an attempted Drive download of the cover's archive returned a file-not-found response, so no cover was staged in that attempt.
+Supply any authorized local ZIPs or audio files, and choose a new output directory. The tool preserves the original `img/<archive>/<image>` and `audio/<track>` layout, refuses traversal, symlinks, duplicates, and oversized extraction, and publishes the tree only after successful staging. Select that folder in the app. Keep the prepared directory out of the repository. The opening uses `img/events/cover.png` and `audio/ghost_town.mp3`.
 
 When the provider offers persistent read access, the preview remembers the last successfully imported story URI and selected Assets tree. After restarting the app, **Open last imported pack** starts the story from its entry without picking files again. This does not save gameplay state. Providers without persistent grants work only in the current session. The smoke test restarts the process and verifies that a previously selected synthetic image is still readable.
 
@@ -157,3 +157,5 @@ bash wasteland-android/smoke-test.sh path/to/debug.apk \
 ```
 
 The script copies only the two original media files needed for the opening, asks you to select the local folder, and checks image rendering and playback state before continuing to character creation. Confirm audible output on the device separately.
+
+The [API 35 smoke run for `601c172`](https://github.com/djassemb00/LORD-OF-MYSTERY-/actions/runs/50841506638) passed in airplane mode. It covers synthetic image loading, the missing-image label, audio start and return from the background, and reuse of document grants after process restart. It does not certify playback of the original files.
