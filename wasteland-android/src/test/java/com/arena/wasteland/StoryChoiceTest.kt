@@ -98,4 +98,11 @@ class StoryChoiceTest {
         val equipped = requireNotNull(game.staticPassage("1", strings = mapOf("equipedweapon" to "Pipe Gun")))
         assertEquals("Pipe Gun", equipped.choices.single().strings["equipedweapon"])
     }
+    @Test fun indexesOnlyLocalAudioAndRejectsAmbiguousTrackNames() {
+        val game = pack("<<cacheaudio \"theme\" \"./Assets/audio/opening.mp3\">>" +
+            "<<cacheaudio \"duplicate\" \"Assets/audio/a.mp3\">>" +
+            "<<cacheaudio \"duplicate\" \"Assets/audio/b.mp3\">>" +
+            "<<cacheaudio \"remote\" \"https://example.com/track.mp3\">>")
+        assertEquals(mapOf("theme" to listOf("Assets/audio/opening.mp3")), game.audioTracks)
+    }
 }

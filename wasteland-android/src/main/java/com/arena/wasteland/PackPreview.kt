@@ -25,7 +25,7 @@ import android.os.Looper
 private val storyReader = Executors.newSingleThreadExecutor()
 private const val MAX_PACK_BYTES = 12 * 1024 * 1024
 
-private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>, val strings: Map<String, String>)
+private data class PreviewSnapshot(val id: String, val integers: Map<String, Int>, val fields: Map<String, String>, val strings: Map<String, String>, val audio: StoryAudioCue?)
 
 private const val DEMO_JSON = """
 {
@@ -67,6 +67,8 @@ internal fun PackPreview() {
     var storyStrings by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var fieldValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var popupDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var carriedAudio by remember { mutableStateOf<StoryAudioCue?>(null) }
+    var audioEnabled by remember { mutableStateOf(false) }
     var history by remember { mutableStateOf<List<PreviewSnapshot>>(emptyList()) }
     fun start(next: StoryPack, target: String = next.startId) {
         pack = next
@@ -75,6 +77,7 @@ internal fun PackPreview() {
         fieldValues = emptyMap()
         storyStrings = next.initialStrings
         history = emptyList()
+        carriedAudio = null
         popupDialog = null
     }
     var lookup by remember { mutableStateOf("") }
@@ -143,12 +146,20 @@ internal fun PackPreview() {
                     entryVariables = previous.integers
                     fieldValues = previous.fields
                     storyStrings = previous.strings
+                    carriedAudio = previous.audio
                     id = previous.id
                     history = history.dropLast(1)
                 }
             }, enabled = history.isNotEmpty()) { Text("Previous passage") }
             Text(currentPack.passages.getValue(id).name)
             val passage = remember(currentPack, id, entryVariables, fieldValues, storyStrings) { currentPack.staticPassage(id, entryVariables, fieldValues, storyStrings) }
+            val activeAudio = passage?.audio?.lastOrNull() ?: carriedAudio
+            if (currentPack !== demoPack) {
+                TextButton(onClick = { audioEnabled = !audioEnabled }, enabled = assetsRoot != null) {
+                    Text(if (audioEnabled) "Mute story audio" else "Enable story audio")
+                }
+                StoryAudioPlayer(activeAudio, activeAudio?.track?.let { currentPack.audioTracks[it] }.orEmpty(), assetsRoot, audioEnabled)
+            }
             if (passage == null) Text(currentPack.blockedHint(id, entryVariables))
             else {
                 val clock = passage.variables
@@ -157,7 +168,6 @@ internal fun PackPreview() {
                     Text("$name: ${meter.current} / ${meter.max}")
                     LinearProgressIndicator(progress = { (meter.current.toFloat() / meter.max).coerceIn(0f, 1f) })
                 }
-                passage.audio.lastOrNull()?.track?.let { Text("Audio not loaded: $it") }
                 passage.images.forEach { image ->
                     StoryImagePreview(image, assetsRoot)
                 }
@@ -213,7 +223,8 @@ internal fun PackPreview() {
                 }
                 passage.choices.forEach { choice ->
                     TextButton(onClick = {
-                        history = (history + PreviewSnapshot(id, entryVariables, fieldValues, storyStrings)).takeLast(32)
+                        history = (history + PreviewSnapshot(id, entryVariables, fieldValues, storyStrings, carriedAudio)).takeLast(32)
+                        carriedAudio = activeAudio
                         entryVariables = choice.entryVariables
                         storyStrings = choice.strings
                         id = choice.targetId

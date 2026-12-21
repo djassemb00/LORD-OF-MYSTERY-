@@ -36,6 +36,16 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         weapons.singleOrNull()?.let { mapOf("equipedweapon" to it) }.orEmpty()
     }
 
+    val audioTracks: Map<String, List<String>> by lazy {
+        passages.values.asSequence().flatMap { CACHE_AUDIO.findAll(it.source) }
+            .mapNotNull { command ->
+                val paths = AUDIO_PATH.findAll(command.groupValues[2]).map { it.groupValues[1] }.toList()
+                if (paths.isEmpty()) null else command.groupValues[1] to paths
+            }.groupBy({ it.first }, { it.second }).mapNotNull { (name, definitions) ->
+                definitions.singleOrNull()?.let { name to it }
+            }.toMap()
+    }
+
     fun popupText(name: String): String? = popupView(name, emptyMap())?.takeIf { it.variables.isEmpty() }?.text
 
     fun popupView(name: String, initial: Map<String, Int>): PopupView? {
@@ -95,6 +105,8 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         private val INT_ASSIGNMENT = Regex("""\$([A-Za-z_]\w*)[ \t]+(?:to|=)[ \t]+(-?\d+)""")
         private val INLINE_VALUE = Regex("""\$([A-Za-z_]\w*)""")
         private val POPUP_MACRO = Regex("""<<set\s+\$[A-Za-z_]\w*\s+(?:to|=)\s+-?\d+\s*>>""")
+        private val CACHE_AUDIO = Regex("""<<cacheaudio\s+["']([A-Za-z][\w-]*)["']([^<>]*)>>""")
+        private val AUDIO_PATH = Regex("""["'](?:\./)?(Assets/audio/[A-Za-z0-9_ .-]+\.(?:mp3|ogg|wav))["']""", RegexOption.IGNORE_CASE)
         private val MACROS = Regex("""<<\s*/?([A-Za-z_][\w-]*)""")
         private val LINKS = Regex("""\[\[([^\[\]\n]+?)(?:\]\[([^\[\]\n]*))?\]\]""")
         fun parse(source: String): StoryPack {
