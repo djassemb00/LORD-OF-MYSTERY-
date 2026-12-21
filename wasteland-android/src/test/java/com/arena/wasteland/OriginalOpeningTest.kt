@@ -21,6 +21,7 @@ class OriginalOpeningTest {
         val form = requireNotNull(pack.staticPassage(begin.targetId, begin.entryVariables)) {
             pack.blockedHint(begin.targetId, begin.entryVariables)
         }
+        assertEquals(7, form.fields.size)
         assertTrue(form.fields.any { it.key == "name" })
         assertEquals(5, form.variables["dexterity"])
         assertEquals(5, form.variables["totalPoints"])
@@ -29,6 +30,19 @@ class OriginalOpeningTest {
         assertEquals(6, updated.variables["dexterity"])
         assertEquals(4, updated.variables["totalPoints"])
         assertEquals(5, form.variables["dexterity"])
+        val stats = listOf("dexterity", "intelligence", "charisma", "constitution", "keensense", "strength")
+        for (stat in stats) {
+            val plus = form.actions.single { it.variables[stat] == 6 && it.variables["totalPoints"] == 4 }
+            val minus = form.actions.single { it.variables[stat] == 4 && it.variables["totalPoints"] == 6 }
+            for (other in stats.filter { it != stat }) {
+                assertEquals(5, plus.variables[other])
+                assertEquals(5, minus.variables[other])
+            }
+        }
+        val reset = updated.actions.single { it.label == "[Reset Points]" }
+        assertTrue(stats.all { reset.variables[it] == 5 })
+        assertEquals(5, reset.variables["totalPoints"])
+        assertTrue(pack.popupText(form.popups.single().passage)?.contains("Dexterity") == true)
         assertTrue(updated.text.contains("Dexterity: 6"))
     }
 }
