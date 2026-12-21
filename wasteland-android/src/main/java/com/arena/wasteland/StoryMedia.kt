@@ -1,6 +1,7 @@
 package com.arena.wasteland
 
 import android.content.ContentResolver
+import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -13,6 +14,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -109,17 +113,32 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
             } catch (_: Exception) { null }
         }
     }
-    val owner = context as? LifecycleOwner
+    val owner = generateSequence(context) { (it as? ContextWrapper)?.baseContext?.takeIf { base -> base !== it } }
+        .filterIsInstance<LifecycleOwner>().firstOrNull()
     val selected = uri
     if (selected != null && owner != null) {
+        var status by remember(selected, cue) { mutableStateOf("Preparing audio: ${cue.track}") }
         DisposableEffect(selected, cue, owner) {
             val player = MediaPlayer()
             var ready = false
             var failed = false
+            fun failPlayback() {
+                failed = true
+                status = "Could not play audio: ${cue.track}"
+            }
+            fun startPlayback() {
+                try {
+                    player.start()
+                    status = if (player.isPlaying) "Playing audio: ${cue.track}" else "Audio ready: ${cue.track}"
+                } catch (_: IllegalStateException) { failPlayback() }
+            }
             val observer = LifecycleEventObserver { _, event ->
                 if (ready && !failed) when (event) {
-                    Lifecycle.Event.ON_RESUME -> player.start()
-                    Lifecycle.Event.ON_PAUSE -> player.pause()
+                    Lifecycle.Event.ON_RESUME -> startPlayback()
+                    Lifecycle.Event.ON_PAUSE -> try {
+                        player.pause()
+                        status = "Audio paused: ${cue.track}"
+                    } catch (_: IllegalStateException) { failPlayback() }
                     else -> Unit
                 }
             }
@@ -129,19 +148,22 @@ internal fun StoryAudioPlayer(cue: StoryAudioCue?, paths: List<String>, assets: 
                 player.isLooping = cue.loop
                 val volume = cue.volume.toFloat()
                 player.setVolume(volume, volume)
-                player.setOnErrorListener { _, _, _ -> failed = true; true }
+                player.setOnErrorListener { _, _, _ -> failPlayback(); true }
                 player.setOnPreparedListener {
                     ready = true
-                    if (owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) it.start()
+                    if (owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) startPlayback()
+                    else status = "Audio ready: ${cue.track}"
                 }
+                player.setOnCompletionListener { status = "Audio finished: ${cue.track}" }
                 player.prepareAsync()
             } catch (_: Exception) {
-                failed = true
+                failPlayback()
             }
             onDispose {
                 owner.lifecycle.removeObserver(observer)
                 player.release()
             }
         }
+        Text(status)
     } else Text("Audio file not available: ${cue.track}")
 }

@@ -133,7 +133,7 @@ internal fun PackPreview() {
             Text("${currentPack.passages.size} passages · preview (state is not saved)")
             if (currentPack !== demoPack) TextButton(onClick = { chooseAssets.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
                 putExtra(DocumentsContract.EXTRA_INITIAL_URI, assetsRoot
-                    ?: Uri.parse("content://com.android.providers.downloads.documents/root/downloads"))
+                    ?: DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download"))
             }) }) {
                 Text(if (assetsRoot == null) "Select Assets folder" else "Change Assets folder")
             }

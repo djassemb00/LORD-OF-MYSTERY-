@@ -30,7 +30,7 @@ import re, sys
 from xml.etree import ElementTree as ET
 for node in ET.fromstring(sys.stdin.read()).iter("node"):
     text = node.get("text", "") or node.get("content-desc", "")
-    if (sys.argv[2] == "contains" and sys.argv[1] in text) or text == sys.argv[1]:
+    if (sys.argv[2] == "contains" and sys.argv[1] in text) or text.casefold() == sys.argv[1].casefold():
         coords = list(map(int, re.findall(r"\d+", node.get("bounds", ""))))
         if len(coords) == 4 and coords[2] > coords[0] and coords[3] > coords[1]:
             print((coords[0] + coords[2]) // 2, (coords[1] + coords[3]) // 2)
@@ -131,6 +131,10 @@ adb shell mkdir -p /sdcard/Download/WastelandSmokeAssets/img
 adb push "$fixture" /sdcard/Download/WastelandSmokeAssets/img/smoke.png
 rm -f "$fixture"
 tap_label 'Select Assets folder' up
+if ! wait_for_label 'WastelandSmokeAssets' down exact 6 >/dev/null; then
+    # Some system picker versions ignore the initial folder and start at the storage root.
+    tap_label 'Download' down
+fi
 tap_label 'WastelandSmokeAssets' down
 tap_label 'Use this folder'
 tap_label 'Allow'

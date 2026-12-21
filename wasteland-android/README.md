@@ -129,3 +129,5 @@ Stage 4 image integration has started: select the extracted `Assets` directory i
 Audio preview is opt-in: choose the extracted Assets tree and tap **Enable story audio**. Local `cacheaudio` declarations map track IDs to audio files, and supported stop/play cues select one track with loop/volume settings. Playback pauses in the background, stops when leaving the preview, and carries the current cue through passage history. This does not implement channel mixing, playlist behavior, or full SugarCube audio commands.
 
 The extended emulator test generates a small PNG, selects its containing Assets tree through Android's folder picker, and verifies that the native image is rendered using its accessibility description. No original images are used by CI. This test does not measure audio playback.
+
+The media preview reports native audio preparation, playback, pause, completion, or decoder failure. Folder picking suggests the local Downloads directory through the external-storage provider; the emulator script accepts differently capitalized system controls and can open Downloads explicitly when the initial location is ignored.
