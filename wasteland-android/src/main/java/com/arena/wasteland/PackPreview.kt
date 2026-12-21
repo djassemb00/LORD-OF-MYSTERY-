@@ -16,6 +16,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import java.util.concurrent.Executors
+import android.content.Intent
+import android.net.Uri
+import android.provider.DocumentsContract
 import android.os.Handler
 import android.os.Looper
 
@@ -77,7 +80,8 @@ internal fun PackPreview() {
     var lookup by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val uri = result.data?.data?.takeIf { result.resultCode == android.app.Activity.RESULT_OK }
         if (uri != null) {
             loading = true
             error = null
@@ -105,7 +109,15 @@ internal fun PackPreview() {
         }
     }
     Column {
-        Button(onClick = { picker.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) },
+        Button(onClick = {
+            picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "application/octet-stream", "text/plain"))
+                putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                    Uri.parse("content://com.android.providers.downloads.documents/root/downloads"))
+            })
+        },
             enabled = !loading) { Text("Import story pack (preview)") }
         TextButton(onClick = { error = null; start(demoPack) }, enabled = !loading) { Text("Run engine demo") }
         if (loading) Text("Reading story pack…")

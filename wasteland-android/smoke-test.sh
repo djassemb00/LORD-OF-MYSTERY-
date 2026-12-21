@@ -99,3 +99,16 @@ tap_label 'Previous passage'
 wait_for_label 'Engine check' >/dev/null
 wait_for_label 'Day 1 · 00:00' >/dev/null
 echo 'Native start screen, story-engine transition and history verified.'
+
+# Exercise the real document picker with synthetic data; never upload the original pack to CI.
+adb push wasteland-android/test-fixtures/picker-smoke.json /sdcard/Download/picker-smoke.json
+tap_label 'Import story pack (preview)' up
+if ! find_label 'picker-smoke.json' >/dev/null; then
+    # Let DocumentsUI settle before looking for the download on the current screen.
+    sleep 2
+fi
+tap_label 'picker-smoke.json' down
+wait_for_label 'Picked story' down >/dev/null
+tap_label 'Check imported route' down
+wait_for_label 'Document picker import verified.' down >/dev/null
+echo 'Document picker, JSON decoder and imported navigation verified.'
