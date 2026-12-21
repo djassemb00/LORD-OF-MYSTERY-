@@ -140,6 +140,11 @@ internal fun PackPreview() {
                         singleLine = true
                     )
                 }
+                var expanded by remember(currentPack, id) { mutableStateOf<Set<Int>>(emptySet()) }
+                passage.reveals.forEachIndexed { index, reveal ->
+                    if (index in expanded) Text(reveal.content)
+                    else TextButton(onClick = { expanded = expanded + index }) { Text(reveal.label) }
+                }
                 passage.popups.forEach { popup ->
                     TextButton(onClick = {
                         popupDialog = popup.title to (currentPack.popupText(popup.passage)

@@ -32,7 +32,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
         val target = byName[name]?.singleOrNull() ?: return null
         val view = staticPassage(target.id) ?: return null
         if (view.choices.isNotEmpty() || view.actions.isNotEmpty() || view.popups.isNotEmpty() ||
-            view.fields.isNotEmpty() || view.images.isNotEmpty() || view.audio.isNotEmpty() ||
+            view.fields.isNotEmpty() || view.reveals.isNotEmpty() || view.images.isNotEmpty() || view.audio.isNotEmpty() ||
             view.meters.isNotEmpty() || view.variables.isNotEmpty()) return null
         return view.text
     }
@@ -66,7 +66,7 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
             ""
         }.trim()
         if (unsupported || text.contains("[[") || text.contains("]]") || text.contains('<')) return null
-        return StaticPassage(text, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups)
+        return StaticPassage(text, choices, result.variables, result.meters, markup.images, result.audio, result.fields, result.actions, result.popups, result.reveals)
     }
 
     companion object {
@@ -97,4 +97,4 @@ internal data class StoryPack(val startId: String, val passages: Map<String, Pac
 }
 
 internal data class StoryChoice(val label: String, val targetId: String, val entryVariables: Map<String, Int>)
-internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>)
+internal data class StaticPassage(val text: String, val choices: List<StoryChoice>, val variables: Map<String, Int>, val meters: Map<String, StoryMeter>, val images: List<StoryImage>, val audio: List<StoryAudioCue>, val fields: List<StoryField>, val actions: List<StoryAction>, val popups: List<StoryPopup>, val reveals: List<StoryReveal>)

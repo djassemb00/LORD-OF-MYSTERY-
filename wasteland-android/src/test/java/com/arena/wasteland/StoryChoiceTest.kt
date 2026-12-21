@@ -70,4 +70,10 @@ class StoryChoiceTest {
         assertEquals("Dexterity: 6", changed.text)
         assertEquals(4, changed.variables["totalPoints"])
     }
+    @Test fun rendersStaticRevealWithoutEvaluatingItsContents() {
+        val view = requireNotNull(pack("<<linkreplace 'Read more' t8n>>''Details''<</linkreplace>>[[Next]]").staticPassage("1"))
+        assertEquals(listOf(StoryReveal("Read more", "Details")), view.reveals)
+        assertEquals("Next", view.choices.single().label)
+        assertNull(pack("<<linkreplace 'Run'>><<set \$x to 1>><</linkreplace>>").staticPassage("1"))
+    }
 }

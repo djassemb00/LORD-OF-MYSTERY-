@@ -3,6 +3,7 @@ package com.arena.wasteland
 internal data class StoryMeter(val current: Int, val max: Int)
 internal data class StoryAudioCue(val track: String?, val volume: Double = 1.0, val loop: Boolean = false)
 internal data class StoryAction(val label: String, val variables: Map<String, Int>, val updatedSlots: Set<String> = emptySet())
+internal data class StoryReveal(val label: String, val content: String)
 internal data class StoryPopup(val label: String, val title: String, val passage: String)
 internal data class StoryField(val key: String, val default: String)
 internal data class CommandResult(
@@ -10,11 +11,13 @@ internal data class CommandResult(
     val audio: List<StoryAudioCue> = emptyList(),
     val fields: List<StoryField> = emptyList(),
     val actions: List<StoryAction> = emptyList(),
-    val popups: List<StoryPopup> = emptyList()
+    val popups: List<StoryPopup> = emptyList(),
+    val reveals: List<StoryReveal> = emptyList()
 )
 
 /** Strict integer-only subset. No JavaScript evaluation or side effects outside the returned state. */
 internal object StoryCommands {
+    private val revealBlock = Regex("""<<linkreplace\s+(['"])([^'"<>\r\n]+)\1(?:\s+t8n)?\s*>>([\s\S]*?)<</linkreplace>>""")
     private val actionBlock = Regex("""<<link\s+(['"])([^'"<>\r\n]+)\1\s*>>([\s\S]*?)<</link>>""")
     private val numericReplacement = Regex("""<<replace\s+(['"])#([A-Za-z][\w-]*)\1\s*>>\s*<<print\s+\$([A-Za-z_]\w*)\s*>>\s*<</replace>>""")
     private val numericSlot = Regex("""<span\s+id=(['"])([A-Za-z][\w-]*)\1\s*>\s*(-?\d+)\s*</span>""")
@@ -114,11 +117,17 @@ internal object StoryCommands {
 
     fun evaluate(rawSource: String, initial: Map<String, Int>): CommandResult? {
         // A synthetic command is internal to this evaluator and cannot be injected by a pack.
-        if (rawSource.contains("__previewAction")) return null
+        if (rawSource.contains("__previewAction") || rawSource.contains("__previewReveal")) return null
         val definitions = mutableListOf<ActionDefinition>()
+        val revealDefinitions = mutableListOf<StoryReveal>()
+        val withReveals = revealBlock.replace(rawSource) { match ->
+            revealDefinitions += StoryReveal(match.groupValues[2], match.groupValues[3])
+            "<<__previewReveal ${revealDefinitions.lastIndex}>>"
+        }
+        val reveals = mutableListOf<StoryReveal>()
         val bindings = mutableMapOf<String, String>()
         var inconsistentBinding = false
-        val prepared = actionBlock.replace(rawSource) { match ->
+        val prepared = actionBlock.replace(withReveals) { match ->
             val updatedSlots = mutableSetOf<String>()
             val statements = numericReplacement.replace(match.groupValues[3]) { replacement ->
                 val slot = replacement.groupValues[2]
@@ -159,6 +168,14 @@ internal object StoryCommands {
             if (active) text.append(literal)
             val body = token.groupValues[1].trim()
             when {
+                body.startsWith("__previewReveal ") -> {
+                    val index = body.substringAfter(' ').toIntOrNull() ?: return null
+                    val reveal = revealDefinitions.getOrNull(index) ?: return null
+                    if (reveal.content.contains("<<") || reveal.content.contains("[[")) return null
+                    val projected = projectStoryMarkup(reveal.content) ?: return null
+                    if (projected.images.isNotEmpty()) return null
+                    if (active) reveals += reveal.copy(content = projected.text.trim())
+                }
                 body.startsWith("__previewAction ") -> {
                     val index = body.substringAfter(' ').toIntOrNull() ?: return null
                     if (index !in definitions.indices) return null
@@ -256,6 +273,6 @@ internal object StoryCommands {
             if (entryConstants.any { next.variables[it] != variables[it] }) return null
             StoryAction(label, next.variables, updatedSlots)
         }
-        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups)
+        return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups, reveals)
     }
 }
