@@ -14,6 +14,8 @@ internal data class CommandResult(
 /** Strict integer-only subset. No JavaScript evaluation or side effects outside the returned state. */
 internal object StoryCommands {
     private val actionBlock = Regex("""<<link\s+(['"])([^'"<>\r\n]+)\1\s*>>([\s\S]*?)<</link>>""")
+    private val numericReplacement = Regex("""<<replace\s+(['"])#([A-Za-z][\w-]*)\1\s*>>\s*<<print\s+\$([A-Za-z_]\w*)\s*>>\s*<</replace>>""")
+    private val numericSlot = Regex("""<span\s+id=(['"])([A-Za-z][\w-]*)\1\s*>\s*(-?\d+)\s*</span>""")
     private val actionCommand = Regex("""(?:set|if|elseif)\s+.+|else|/if""")
     private val emptyLinkButton = Regex("""<<button\s+(\[\[[^\[\]\n]+\]\])\s*>>\s*<</button>>""")
     val initialClock = mapOf("GameDay" to 1, "CurHr" to 0, "CurMn" to 0, "CurSc" to 0)
@@ -110,11 +112,30 @@ internal object StoryCommands {
         // A synthetic command is internal to this evaluator and cannot be injected by a pack.
         if (rawSource.contains("__previewAction")) return null
         val definitions = mutableListOf<Pair<String, String>>()
+        val bindings = mutableMapOf<String, String>()
+        var inconsistentBinding = false
         val prepared = actionBlock.replace(rawSource) { match ->
-            definitions += match.groupValues[2] to match.groupValues[3]
+            val statements = numericReplacement.replace(match.groupValues[3]) { replacement ->
+                val slot = replacement.groupValues[2]
+                val key = replacement.groupValues[3]
+                if (bindings.put(slot, key)?.let { it != key } == true) inconsistentBinding = true
+                ""
+            }
+            definitions += match.groupValues[2] to statements
             "<<__previewAction ${definitions.lastIndex}>>"
         }
-        val source = emptyLinkButton.replace(prepared) { it.groupValues[1] }
+        if (inconsistentBinding) return null
+        val seenSlots = mutableSetOf<String>()
+        val bound = numericSlot.replace(prepared) { slot ->
+            val id = slot.groupValues[2]
+            val variable = bindings[id]
+            if (variable == null) slot.value else {
+                if (!seenSlots.add(id)) inconsistentBinding = true
+                "<<print ${'$'}$variable>>"
+            }
+        }
+        if (inconsistentBinding || seenSlots != bindings.keys) return null
+        val source = emptyLinkButton.replace(bound) { it.groupValues[1] }
         val activeActions = mutableListOf<Int>()
         var hasEntrySet = false
         val variables = initial.toMutableMap()

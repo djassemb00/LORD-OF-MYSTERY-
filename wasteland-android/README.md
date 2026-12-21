@@ -73,3 +73,5 @@ The start screen now offers a bundled synthetic **Run engine demo**, independent
 The emulator smoke script now exercises the demo end to end: it checks the conditional result and 00:05 clock after advancing, then verifies that returning restores 00:00. No downloaded assets or original story files are required by CI.
 
 In-place actions can now execute multiple integer assignments under nested `if` / `elseif` / `else` guards. Re-rendering at an allocation cap leaves scores unchanged. Non-state commands inside actions (including `replace`, popups, and arbitrary JavaScript) are rejected rather than silently discarded.
+
+A narrow `replace` pattern is now supported for the original attribute-counter layout: `replace '#id'` containing only `print $integer`, with a matching numeric `<span id="id">`. The preview binds the slot to that variable and redraws it after actions without a DOM. Missing, duplicate, or conflicting bindings are rejected. Other replacements and popup forms remain unsupported.

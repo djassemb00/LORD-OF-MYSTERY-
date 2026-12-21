@@ -96,4 +96,13 @@ class StoryCommandsTest {
         assertEquals(after, StoryCommands.evaluate(source, after)?.actions?.single()?.variables)
         assertNull(StoryCommands.evaluate("<<link 'Unsafe'>><<run unknown()>><</link>>", vars))
     }
+    @Test fun safelyRefreshesANumericSpanThroughAReplacement() {
+        val source = "Score: <span id=\"scoreStat\">5</span> " +
+            "<<link 'Increase'>><<set \$score++>><<replace '#scoreStat'>>" +
+            "<<print \$score>><</replace>><</link>>"
+        val before = requireNotNull(StoryCommands.evaluate(source, mapOf("score" to 5)))
+        assertEquals("Score: 5 ", before.text)
+        assertEquals("Score: 6 ", StoryCommands.evaluate(source, before.actions.single().variables)?.text)
+        assertNull(StoryCommands.evaluate(source.replace("id=\"scoreStat\"", "id=\"wrong\""), mapOf("score" to 5)))
+    }
 }
