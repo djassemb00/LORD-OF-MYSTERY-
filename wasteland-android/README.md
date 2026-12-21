@@ -133,3 +133,12 @@ The extended emulator test generates a small PNG, selects its containing Assets 
 The media preview reports native audio preparation, playback, pause, completion, or decoder failure. Folder picking suggests the local Downloads directory through the external-storage provider; the emulator script accepts differently capitalized system controls and can open Downloads explicitly when the initial location is ignored.
 
 The media smoke test now also creates a short synthetic WAV, selects it from the same local Assets tree, enables audio, and waits for the `Playing audio` status from Android MediaPlayer before checking the mute control. This verifies decoder/start state, not sound output on a listener's physical device. A missing synthetic UI label is emitted as a GitHub Actions error annotation to help isolate picker or playback failures.
+
+### Prepare private originals for stage 4
+
+```sh
+python3 wasteland-android/prepare_assets.py wasteland-android/local-story/Assets \
+  --archive google_drive/events.zip --audio google_drive/ghost_town.mp3
+```
+
+Supply any authorized local ZIPs or audio files, and choose a new output directory. The tool preserves the original `img/<archive>/<image>` and `audio/<track>` layout, refuses traversal, symlinks, duplicates, and oversized extraction, and publishes the tree only after successful staging. Select that folder in the app. Keep the prepared directory out of the repository. `ghost_town.mp3` was staged locally; an attempted Drive download of the cover's archive returned a file-not-found response, so no cover was staged in that attempt.
