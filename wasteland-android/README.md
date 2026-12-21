@@ -91,3 +91,5 @@ WASTELAND_STORY_PACK="$PWD/wasteland-android/local-story/story.json" \
 ```
 
 The test parses the actual pack, follows the opening choice into character creation, and checks the Dexterity and point counters before and after clicking the corresponding action. It skips when no pack is supplied, so published CI verifies synthetic fixtures only. A passing JVM test does not replace importing the actual pack in the Android UI.
+
+The imported character form labels known inputs and uses numeric replacement targets to distinguish the original identical `[+]` / `[-]` links (for example, **Increase Dexterity**). Actions whose guard would make no change are disabled. Labels are presentation only; they do not change pack choices, guard rules, or counter state.

@@ -29,6 +29,24 @@ private val demoPack = StoryPack("1", listOf(
     PackedPassage("2", "Result", "<<IncTime 5 minutes>><<if \$points is 3>>Engine state verified.<</if>>")
 ).associateBy { it.id })
 
+private val fieldLabels = mapOf(
+    "name" to "Name", "surname" to "Surname", "skincolour" to "Skin colour", "haircolour" to "Hair colour",
+    "eyecolour" to "Eye colour", "height" to "Height (cm)", "penissize" to "Penis length (cm)"
+)
+private val attributeSlots = mapOf(
+    "dexterityStat" to "Dexterity", "intelligenceStat" to "Intelligence", "charismaStat" to "Charisma",
+    "constitutionStat" to "Constitution", "keensenseStat" to "Keen Sense", "strengthStat" to "Strength"
+)
+
+private fun StoryAction.displayLabel(): String {
+    val subject = updatedSlots.mapNotNull(attributeSlots::get).singleOrNull() ?: return label
+    return when (label) {
+        "[+]" -> "Increase $subject"
+        "[-]" -> "Decrease $subject"
+        else -> label
+    }
+}
+
 @Composable
 internal fun PackPreview() {
     val resolver = LocalContext.current.contentResolver
@@ -118,7 +136,7 @@ internal fun PackPreview() {
                     OutlinedTextField(
                         value = fieldValues[field.key] ?: field.default,
                         onValueChange = { fieldValues = fieldValues + (field.key to it) },
-                        label = { Text(field.key) },
+                        label = { Text(fieldLabels[field.key] ?: field.key) },
                         singleLine = true
                     )
                 }
@@ -134,7 +152,9 @@ internal fun PackPreview() {
                         confirmButton = { TextButton(onClick = { popupDialog = null }) { Text("Close") } })
                 }
                 passage.actions.forEach { action ->
-                    TextButton(onClick = { entryVariables = action.variables }) { Text(action.label) }
+                    TextButton(onClick = { entryVariables = action.variables }, enabled = action.variables != passage.variables) {
+                        Text(action.displayLabel())
+                    }
                 }
                 passage.choices.forEach { choice ->
                     TextButton(onClick = {

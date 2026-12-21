@@ -2,7 +2,7 @@ package com.arena.wasteland
 
 internal data class StoryMeter(val current: Int, val max: Int)
 internal data class StoryAudioCue(val track: String?, val volume: Double = 1.0, val loop: Boolean = false)
-internal data class StoryAction(val label: String, val variables: Map<String, Int>)
+internal data class StoryAction(val label: String, val variables: Map<String, Int>, val updatedSlots: Set<String> = emptySet())
 internal data class StoryPopup(val label: String, val title: String, val passage: String)
 internal data class StoryField(val key: String, val default: String)
 internal data class CommandResult(
@@ -33,6 +33,7 @@ internal object StoryCommands {
     private val adjustment = Regex("""\$([A-Za-z_]\w*)\s*(\+=|-=)\s*(-?\d+)""")
     private val increment = Regex("""\$([A-Za-z_]\w*)\s*(\+\+|--)""")
     private val condition = Regex("""\$([A-Za-z_]\w*)\s+(isnot|is|eq|neq|gte|lte|gt|lt)\s+(-?\d+)""")
+    private data class ActionDefinition(val label: String, val statements: String, val updatedSlots: Set<String>)
     private data class Frame(val parentActive: Boolean, var matched: Boolean, var inElse: Boolean = false)
 
     private data class Comparison(val name: String, val operator: String, val right: Int)
@@ -114,17 +115,19 @@ internal object StoryCommands {
     fun evaluate(rawSource: String, initial: Map<String, Int>): CommandResult? {
         // A synthetic command is internal to this evaluator and cannot be injected by a pack.
         if (rawSource.contains("__previewAction")) return null
-        val definitions = mutableListOf<Pair<String, String>>()
+        val definitions = mutableListOf<ActionDefinition>()
         val bindings = mutableMapOf<String, String>()
         var inconsistentBinding = false
         val prepared = actionBlock.replace(rawSource) { match ->
+            val updatedSlots = mutableSetOf<String>()
             val statements = numericReplacement.replace(match.groupValues[3]) { replacement ->
                 val slot = replacement.groupValues[2]
                 val key = replacement.groupValues[3]
+                updatedSlots += slot
                 if (bindings.put(slot, key)?.let { it != key } == true) inconsistentBinding = true
                 ""
             }
-            definitions += match.groupValues[2] to statements
+            definitions += ActionDefinition(match.groupValues[2], statements, updatedSlots.toSet())
             "<<__previewAction ${definitions.lastIndex}>>"
         }
         if (inconsistentBinding) return null
@@ -242,7 +245,7 @@ internal object StoryCommands {
         if (definitions.isNotEmpty() && hasEntryEffect) return null
         val popups = mutableListOf<StoryPopup>()
         val actions = activeActions.mapNotNull { index ->
-            val (label, statements) = definitions[index]
+            val (label, statements, updatedSlots) = definitions[index]
             popup.matchEntire(statements)?.let { match ->
                 popups += StoryPopup(label, match.groupValues[2], match.groupValues[4])
                 return@mapNotNull null
@@ -251,7 +254,7 @@ internal object StoryCommands {
                 command.findAll(statements).any { !actionCommand.matches(it.groupValues[1].trim()) }) return null
             val next = evaluate(statements, variables) ?: return null
             if (entryConstants.any { next.variables[it] != variables[it] }) return null
-            StoryAction(label, next.variables)
+            StoryAction(label, next.variables, updatedSlots)
         }
         return CommandResult(text.toString(), variables.toMap(), meters.toMap(), audio.toList(), fields.values.toList(), actions, popups)
     }

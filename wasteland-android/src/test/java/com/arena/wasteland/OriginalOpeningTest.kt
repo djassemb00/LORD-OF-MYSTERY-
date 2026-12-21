@@ -26,6 +26,7 @@ class OriginalOpeningTest {
         assertEquals(5, form.variables["dexterity"])
         assertEquals(5, form.variables["totalPoints"])
         val increase = form.actions.single { it.variables["dexterity"] == 6 }
+        assertEquals(setOf("dexterityStat", "pointsStat"), increase.updatedSlots)
         val updated = requireNotNull(pack.staticPassage(begin.targetId, increase.variables))
         assertEquals(6, updated.variables["dexterity"])
         assertEquals(4, updated.variables["totalPoints"])
